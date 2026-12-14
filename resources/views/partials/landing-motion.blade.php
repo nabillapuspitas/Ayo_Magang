@@ -112,16 +112,24 @@
         50% { background-position: 0 0; }
     }
 
-    .hero-description,
-    .hero-actions,
-    .hero-badge {
+    .lp-sky-title em.lp-word {
+        animation-name: lpWordIn, lpShine !important;
+    }
+
+    .lp-in-anim {
         opacity: 0;
         animation: lpWordIn .8s cubic-bezier(.2, .7, .2, 1) forwards;
     }
 
-    .hero-badge { animation-delay: .05s; }
-    .hero-description { animation-delay: .55s; }
-    .hero-actions { animation-delay: .7s; }
+    .lp-sky-badge { animation-delay: .05s; }
+    .lp-sky-desc { animation-delay: .55s; }
+    .lp-sky-actions { animation-delay: .7s; }
+    .lp-orbit { animation: lpFadeIn 1.2s ease .5s both; }
+
+    @keyframes lpFadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: none; }
+    }
 
     /* titik "Portal Magang Resmi" berdenyut pelan */
     .hero-badge-dot {
@@ -325,9 +333,8 @@
         }
 
         .lp-word,
-        .hero-description,
-        .hero-actions,
-        .hero-badge,
+        .lp-in-anim,
+        .lp-orbit,
         .lp-stagger {
             opacity: 1 !important;
             transform: none !important;
@@ -365,7 +372,7 @@
     saatGulir();
 
     /* ---------- aurora di hero ---------- */
-    var hero = document.querySelector('.hero');
+    var hero = null; /* hero baru punya latar langit sendiri */
 
     if (hero && !kurangiGerak) {
         var aurora = document.createElement('div');
@@ -376,7 +383,7 @@
     }
 
     /* ---------- judul hero kata per kata ---------- */
-    var judul = document.querySelector('.hero-title');
+    var judul = document.querySelector('.lp-sky-title');
 
     if (judul && !kurangiGerak) {
         var urutan = 0;
@@ -401,7 +408,7 @@
                     anak.parentNode.replaceChild(frag, anak);
                 } else if (anak.nodeType === 1) {
                     /* bagian yang disorot dianimasikan utuh + efek kilau */
-                    anak.classList.add('lp-word', 'lp-shine');
+                    anak.classList.add('lp-word');
                     anak.style.animationDelay = (0.12 + urutan * 0.09) + 's, ' + (1.4 + urutan * 0.09) + 's';
                     anak.style.animationName = 'lpWordIn, lpShine';
                     anak.style.animationDuration = '.8s, 7s';
@@ -415,8 +422,7 @@
 
         pecah(judul);
     } else if (judul) {
-        var sorot = judul.querySelector('span');
-        if (sorot) { sorot.classList.add('lp-shine'); }
+        
     }
 
     /* ---------- muncul bertahap di dalam grid ---------- */
