@@ -251,7 +251,7 @@
 
     .brand-title {
         margin-top: 20px;
-        font-size: clamp(29px, 3.2vw, 42px);
+        font-size: clamp(26px, 2.6vw, 34px);
         line-height: 1.08;
         letter-spacing: -0.02em;
         font-weight: 700;

@@ -503,4 +503,243 @@ body {
             #1d3f91 56%,
             #0F3D7A
         ); }
+
+/* =========================================================
+   HEADER HALAMAN YANG BERSIH & KONSISTEN
+   ---------------------------------------------------------
+   Tanpa kotak/latar biru di belakang judul halaman.
+   Judul 26px (cukup tegas, tidak berlebihan).
+========================================================= */
+
+/* 1. Latar halaman polos, sama dengan kanvas */
+.division-page,
+.laporan-page,
+.notification-page,
+.akun-page,
+.detail-page,
+.registration-page,
+.profile-page,
+.status-page,
+.pendaftaran-page,
+.alumni-page,
+.md-dashboard,
+.dashboard-page {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.division-page::before, .division-page::after,
+.laporan-page::before, .laporan-page::after,
+.notification-page::before, .notification-page::after,
+.detail-page::before, .detail-page::after,
+.registration-page::before, .registration-page::after,
+.profile-page::before, .profile-page::after,
+.status-page::before, .status-page::after,
+.pendaftaran-page::before, .pendaftaran-page::after,
+.alumni-page::before, .alumni-page::after,
+.md-dashboard::before, .md-dashboard::after {
+    display: none !important;
+}
+
+/* 2. Kotak header dihapus: judul langsung di atas kanvas */
+.division-header,
+.laporan-hero,
+.notification-header,
+.notification-hero,
+.notification-hero-wrap,
+.akun-hero,
+.detail-page .detail-hero,
+.division-page .division-hero,
+.registration-header,
+.profile-hero,
+.status-header,
+.pendaftaran-header,
+.alumni-hero,
+.welcome-card,
+.md-hero,
+.dashboard-header {
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+}
+
+.division-header::before, .division-header::after,
+.laporan-hero::before, .laporan-hero::after,
+.notification-hero::before, .notification-hero::after,
+.detail-page .detail-hero::before, .detail-page .detail-hero::after,
+.division-page .division-hero::before, .division-page .division-hero::after,
+.registration-header::before, .registration-header::after,
+.profile-hero::before, .profile-hero::after,
+.alumni-hero::before, .alumni-hero::after,
+.welcome-card::before, .welcome-card::after,
+.md-hero::before, .md-hero::after,
+.notification-hero-shine,
+.profile-hero-decoration,
+.alumni-hero-decoration {
+    display: none !important;
+}
+
+/* Kartu "Halo, Admin" tidak perlu kotak; cukup garis pemisah tipis */
+.welcome-card {
+    margin-bottom: 24px !important;
+    padding-bottom: 20px !important;
+    border-bottom: 1px solid var(--ds-line) !important;
+}
+
+/* 3. Judul halaman: 26px, SemiBold */
+.division-title,
+.laporan-title,
+.notification-header .notification-title,
+.notification-hero .notification-title,
+.akun-title,
+.detail-page .detail-hero-title,
+.division-page .division-hero-title,
+.registration-title,
+.profile-title,
+.status-title,
+.pendaftaran-title,
+.alumni-hero-title,
+.md-hero-title,
+.dashboard-title,
+.welcome-title {
+    margin-top: 4px !important;
+    color: var(--ds-ink) !important;
+    font-size: 26px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.015em !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+.welcome-title {
+    font-size: 18px !important;
+}
+
+/* Deskripsi di bawah judul */
+.division-description,
+.laporan-description,
+.notification-subtitle,
+.notification-description,
+.akun-description,
+.detail-hero-text,
+.division-hero-description,
+.registration-description,
+.profile-description,
+.status-subtitle,
+.pendaftaran-description,
+.alumni-hero-description,
+.md-hero-description,
+.dashboard-description,
+.welcome-text {
+    max-width: 720px !important;
+    margin-top: 6px !important;
+    color: var(--ds-muted) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+/* Label kecil di atas judul: tenang, tidak mencolok */
+.division-eyebrow,
+.laporan-eyebrow,
+.notification-eyebrow,
+.akun-eyebrow,
+.detail-hero-eyebrow,
+.division-hero-label,
+.registration-eyebrow,
+.profile-eyebrow,
+.status-eyebrow,
+.pendaftaran-eyebrow,
+.alumni-hero-eyebrow,
+.md-overline,
+.dashboard-eyebrow,
+.welcome-label {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--ds-primary) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em !important;
+}
+
+/* 4. Header alumni dulu berlatar gelap: warna teks disesuaikan */
+.alumni-hero-icon {
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 14px !important;
+    background: var(--ds-primary-50) !important;
+    border: 1px solid var(--ds-primary-100) !important;
+    color: var(--ds-primary) !important;
+}
+
+.alumni-hero-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.alumni-hero-stat {
+    background: #FFFFFF !important;
+    border: 1px solid var(--ds-line) !important;
+    box-shadow: var(--ds-shadow) !important;
+    backdrop-filter: none !important;
+}
+
+.alumni-hero-stat-icon {
+    background: var(--ds-primary-50) !important;
+    color: var(--ds-primary) !important;
+}
+
+.alumni-hero-stat span {
+    color: var(--ds-muted) !important;
+}
+
+.alumni-hero-stat strong {
+    color: var(--ds-ink) !important;
+}
+
+/* 5. Avatar besar di header dashboard peserta diperkecil */
+.md-hero-profile {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 20px !important;
+    font-size: 28px !important;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .18) !important;
+}
+
+/* 6. Ukuran judul lain yang terlalu besar */
+.detail-hero-title,
+.division-hero-title {
+    font-size: 26px !important;
+}
+
+@media (max-width: 640px) {
+    .division-title,
+    .laporan-title,
+    .notification-header .notification-title,
+    .notification-hero .notification-title,
+    .akun-title,
+    .detail-page .detail-hero-title,
+    .division-page .division-hero-title,
+    .registration-title,
+    .profile-title,
+    .status-title,
+    .pendaftaran-title,
+    .alumni-hero-title,
+    .md-hero-title,
+    .dashboard-title {
+        font-size: 22px !important;
+    }
+}
+
 </style>

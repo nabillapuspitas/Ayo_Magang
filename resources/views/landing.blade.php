@@ -250,7 +250,7 @@
         .hero-title {
             max-width: 650px;
             margin-top: 17px;
-            font-size: clamp(36px, 5vw, 59px);
+            font-size: clamp(32px, 4vw, 46px);
             line-height: 1.06;
             letter-spacing: -0.02em;
             font-weight: 700;
@@ -467,7 +467,7 @@
 
         .section-title {
             margin-top: 8px;
-            font-size: clamp(27px, 4vw, 38px);
+            font-size: clamp(24px, 3vw, 32px);
             line-height: 1.15;
             letter-spacing: -0.02em;
             font-weight: 700;
@@ -1103,7 +1103,7 @@
         }
 
         .cta-title {
-            font-size: clamp(28px, 4vw, 40px);
+            font-size: clamp(24px, 3vw, 32px);
             line-height: 1.15;
             font-weight: 700;
             letter-spacing: -0.02em;
@@ -1276,7 +1276,7 @@
             }
 
             .hero-title {
-                font-size: 39px;
+                font-size: 34px;
             }
 
             .hero-floating {
@@ -1337,7 +1337,7 @@
             }
 
             .hero-title {
-                font-size: 34px;
+                font-size: 28px;
             }
 
             .hero-actions {
