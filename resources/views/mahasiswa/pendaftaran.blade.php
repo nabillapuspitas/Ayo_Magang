@@ -19,7 +19,7 @@
     padding: 32px 34px 55px;
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.065), transparent 27%),
-        radial-gradient(circle at 100% 0%, rgba(99,102,241,.055), transparent 25%),
+        radial-gradient(circle at 100% 0%, rgba(37, 99, 235,.055), transparent 25%),
         linear-gradient(180deg,#f8faff 0%,#f5f7fb 100%);
 }
 
@@ -40,7 +40,7 @@
     margin-bottom:20px;
     color:#94a3b8;
     font-size:13px;
-    font-weight:600;
+    font-weight: 600;
 }
 
 .registration-breadcrumb a {
@@ -55,7 +55,7 @@
 
 .registration-breadcrumb-current {
     color:#2563eb;
-    font-weight:700;
+    font-weight: 700;
 }
 
 .registration-breadcrumb-separator {
@@ -82,7 +82,7 @@
     border-radius:26px;
     background:
         radial-gradient(circle at 86% 12%,rgba(96,165,250,.24),transparent 25%),
-        radial-gradient(circle at 72% 120%,rgba(99,102,241,.10),transparent 28%),
+        radial-gradient(circle at 72% 120%,rgba(37, 99, 235,.10),transparent 28%),
         linear-gradient(125deg,#edf5ff 0%,#ffffff 58%,#f7f9ff 100%);
     box-shadow:0 18px 45px rgba(15,23,42,.055);
     isolation:isolate;
@@ -109,7 +109,7 @@
     right:18%;
     top:-90px;
     border-radius:50%;
-    background:rgba(99,102,241,.05);
+    background:rgba(37, 99, 235,.05);
 }
 
 .registration-eyebrow {
@@ -119,7 +119,7 @@
     margin-bottom:13px;
     color:#2563eb;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
     letter-spacing:.13em;
     text-transform:uppercase;
 }
@@ -137,8 +137,8 @@
     color:#172033;
     font-size:clamp(30px,3vw,42px);
     line-height:1.12;
-    font-weight:900;
-    letter-spacing:-.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .registration-description {
@@ -186,15 +186,15 @@
     border-radius:12px;
     background:#fff;
     color:#94a3b8;
-    font-size:10px;
-    font-weight:900;
+    font-size: 12px;
+    font-weight: 700;
     box-shadow:0 5px 15px rgba(15,23,42,.035);
     transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
 }
 
 .registration-step.active .registration-step-number {
     border-color:#bfdbfe;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    background:var(--ds-gradient);
     color:#fff;
     box-shadow:
         0 8px 20px rgba(37,99,235,.16),
@@ -208,13 +208,13 @@
 .registration-step-title {
     color:#172033;
     font-size:11px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-step-description {
     margin-top:3px;
     color:#94a3b8;
-    font-size:10px;
+    font-size: 12px;
 }
 
 /* =========================================================
@@ -315,10 +315,10 @@
     flex-shrink:0;
     border:1px solid #dbeafe;
     border-radius:12px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     font-size:11px;
-    font-weight:900;
+    font-weight: 700;
     box-shadow:0 7px 18px rgba(37,99,235,.08);
 }
 
@@ -327,7 +327,7 @@
     color:#172033;
     font-size:18px;
     line-height:1.35;
-    font-weight:900;
+    font-weight: 700;
     letter-spacing:-.02em;
 }
 
@@ -361,7 +361,7 @@
     margin-bottom:7px;
     color:#475569;
     font-size:12px;
-    font-weight:800;
+    font-weight: 700;
 }
 
 .registration-required {
@@ -378,7 +378,7 @@
     border-radius:11px;
     background:#fff;
     color:#172033;
-    font-family:inherit;
+    font-family: var(--ds-font);
     font-size:12px;
     outline:none;
     transition:
@@ -427,8 +427,8 @@
 
 .registration-selected-label {
     color:#64748b;
-    font-size:10px;
-    font-weight:900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing:.06em;
     text-transform:uppercase;
 }
@@ -437,7 +437,7 @@
     margin-top:5px;
     color:#172033;
     font-size:17px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-selected-category,
@@ -448,8 +448,8 @@
     border-radius:7px;
     background:#eff6ff;
     color:#2563eb;
-    font-size:10px;
-    font-weight:800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .registration-selected-info,
@@ -465,7 +465,7 @@
 .registration-division-info-title {
     color:#1e3a8a;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-selected-info-description,
@@ -479,8 +479,8 @@
 .registration-division-info-category {
     margin-top:5px;
     color:#2563eb;
-    font-size:10px;
-    font-weight:800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .registration-detail-grid {
@@ -499,8 +499,8 @@
 
 .registration-detail-label {
     color:#94a3b8;
-    font-size:9px;
-    font-weight:900;
+    font-size: 12px;
+    font-weight: 700;
     text-transform:uppercase;
     letter-spacing:.05em;
 }
@@ -509,7 +509,7 @@
     margin:6px 0 0;
     padding-left:15px;
     color:#64748b;
-    font-size:10px;
+    font-size: 12px;
     line-height:1.7;
 }
 
@@ -550,7 +550,7 @@
     flex-shrink:0;
     border:1px solid #dbeafe;
     border-radius:13px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     box-shadow:0 7px 18px rgba(37,99,235,.08);
 }
@@ -563,14 +563,14 @@
 .registration-upload-title {
     color:#172033;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-upload-description,
 .registration-file-help {
     margin-top:4px;
     color:#94a3b8;
-    font-size:10px;
+    font-size: 12px;
     line-height:1.6;
 }
 
@@ -586,8 +586,8 @@
     border-radius:8px;
     background:#eff6ff;
     color:#2563eb;
-    font-size:10px;
-    font-weight:800;
+    font-size: 12px;
+    font-weight: 700;
     cursor:pointer;
 }
 
@@ -627,7 +627,7 @@
 .registration-warning-title {
     color:#92400e;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-warning-text {
@@ -661,7 +661,7 @@
     padding:0 16px;
     border-radius:11px;
     font-size:11px;
-    font-weight:900;
+    font-weight: 700;
     text-decoration:none;
     cursor:pointer;
     transition:
@@ -689,7 +689,7 @@
     position:relative;
     overflow:hidden;
     border:0;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    background:var(--ds-gradient);
     color:#fff;
     box-shadow:0 10px 23px rgba(37,99,235,.17);
 }
@@ -747,7 +747,7 @@
     justify-content:center;
     flex-shrink:0;
     border-radius:13px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     box-shadow:0 8px 20px rgba(37,99,235,.08);
 }
@@ -762,7 +762,7 @@
 .registration-previous-title {
     color:#172033;
     font-size:15px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-active-description,
@@ -783,8 +783,8 @@
 
 .registration-admin-note-label {
     color:#2563eb;
-    font-size:9px;
-    font-weight:900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing:.06em;
     text-transform:uppercase;
 }
@@ -792,7 +792,7 @@
 .registration-admin-note-text {
     margin-top:5px;
     color:#64748b;
-    font-size:10px;
+    font-size: 12px;
     line-height:1.7;
 }
 
@@ -845,7 +845,7 @@
     margin-top:18px;
     color:#2563eb;
     font-size:11px;
-    font-weight:800;
+    font-weight: 700;
     line-height:1.4;
     text-decoration:none;
     transition:
@@ -880,7 +880,7 @@
     margin:0 auto 18px;
     border:1px solid #dbeafe;
     border-radius:20px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     box-shadow:0 10px 25px rgba(37,99,235,.10);
 }
@@ -894,8 +894,8 @@
     margin:0;
     color:#172033;
     font-size:21px;
-    font-weight:900;
-    letter-spacing:-.025em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .registration-empty-description {
@@ -1545,11 +1545,11 @@
 
                     <div class="registration-step-text">
                         <div class="registration-step-title">
-                            Pilih Divisi
+                            Penempatan
                         </div>
 
                         <div class="registration-step-description">
-                            Posisi magang
+                            Sesuai jurusan
                         </div>
                     </div>
                 </div>
@@ -1622,7 +1622,7 @@
 
                 <div>
 
-                    <div style="font-weight:900; margin-bottom:2px;">
+                    <div style="font-weight: 700; margin-bottom:2px;">
                         Pendaftaran Berhasil
                     </div>
 
@@ -1663,7 +1663,7 @@
 
                 <div>
 
-                    <div style="font-weight:900; margin-bottom:3px;">
+                    <div style="font-weight: 700; margin-bottom:3px;">
                         Terdapat Kesalahan
                     </div>
 

@@ -17,7 +17,7 @@
 
 .notification-page {
     --blue: #2563eb;
-    --indigo: #4f46e5;
+    --indigo: #0F3D7A;
     --cyan: #38bdf8;
     --green: #10b981;
     --text: #172033;
@@ -33,7 +33,7 @@
 
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.10), transparent 28%),
-        radial-gradient(circle at 100% 0%, rgba(79,70,229,.08), transparent 25%),
+        radial-gradient(circle at 100% 0%, rgba(15, 61, 122,.08), transparent 25%),
         radial-gradient(circle at 50% 100%, rgba(56,189,248,.055), transparent 30%),
         linear-gradient(180deg, #f8faff 0%, #f3f6fb 100%);
 }
@@ -62,7 +62,7 @@
     height: 340px;
     left: -190px;
     bottom: 80px;
-    background: radial-gradient(circle, rgba(79,70,229,.075), transparent 68%);
+    background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
     animation: notificationFloat 11s ease-in-out infinite reverse;
 }
 
@@ -110,7 +110,7 @@
 
 .notification-breadcrumb-current {
     color: var(--blue);
-    font-weight: 850;
+    font-weight: 700;
 }
 
 /* Wrapper hanya menangani entrance animation.
@@ -145,7 +145,7 @@
         ),
         radial-gradient(
             380px circle at 5% 100%,
-            rgba(79,70,229,.055),
+            rgba(15, 61, 122,.055),
             transparent 70%
         ),
         linear-gradient(
@@ -260,7 +260,7 @@
 
     color: var(--blue);
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
     letter-spacing: .105em;
     text-transform: uppercase;
 }
@@ -284,8 +284,8 @@
     color: var(--text);
     font-size: 36px;
     line-height: 1.08;
-    font-weight: 900;
-    letter-spacing: -.055em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-shadow: 0 2px 12px rgba(15,23,42,.025);
 }
 
@@ -315,8 +315,8 @@
 
     background: rgba(255,255,255,.52);
     color: #64748b;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -453,7 +453,7 @@
 
 .notification-action-info strong {
     color: var(--blue);
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .notification-mark-all {
@@ -478,7 +478,7 @@
 
     color: var(--blue);
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
     cursor: pointer;
 
     box-shadow:
@@ -672,7 +672,7 @@
         linear-gradient(
             180deg,
             #2563eb,
-            #4f46e5,
+            #0F3D7A,
             #38bdf8
         );
 
@@ -796,7 +796,7 @@
     color: var(--text);
     font-size: 14px;
     line-height: 1.45;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: -.015em;
 }
 
@@ -811,8 +811,8 @@
         linear-gradient(135deg, #e0efff, #dbeafe);
 
     color: var(--blue);
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
 
@@ -856,8 +856,8 @@
     padding: 5px 9px;
     border: 1px solid transparent;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.7);
 }
@@ -899,7 +899,7 @@
     align-items: center;
     gap: 7px;
     font-size: 11px;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 .notification-read-status.unread {
@@ -936,15 +936,11 @@
     border-radius: 10px;
 
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
 
     color: #ffffff;
     font-size: 11px;
-    font-weight: 850;
+    font-weight: 700;
     cursor: pointer;
 
     box-shadow:
@@ -1067,7 +1063,7 @@
     margin: 0;
     color: var(--text);
     font-size: 18px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .notification-empty-description {
@@ -1241,7 +1237,7 @@
     }
 
     .notification-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .notification-card-inner {
@@ -1366,7 +1362,7 @@
     }
 
     .notification-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
         letter-spacing: .09em;
     }
 
@@ -1427,7 +1423,7 @@
     .notification-hero-status {
         margin-top: 15px;
         padding: 7px 9px;
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .notification-card-inner {
@@ -1598,7 +1594,7 @@
     .notification-hero-status {
         margin-top: 15px;
         padding: 7px 9px;
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .notification-empty {

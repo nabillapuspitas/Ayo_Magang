@@ -16,7 +16,7 @@
 
 .status-page {
     --blue: #2563eb;
-    --indigo: #4f46e5;
+    --indigo: #0F3D7A;
     --cyan: #38bdf8;
     --green: #059669;
     --red: #dc2626;
@@ -33,7 +33,7 @@
 
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.10), transparent 28%),
-        radial-gradient(circle at 100% 0%, rgba(79,70,229,.08), transparent 26%),
+        radial-gradient(circle at 100% 0%, rgba(15, 61, 122,.08), transparent 26%),
         radial-gradient(circle at 52% 100%, rgba(56,189,248,.055), transparent 31%),
         linear-gradient(180deg, #f8faff 0%, #f3f6fb 100%);
 }
@@ -61,7 +61,7 @@
     height: 390px;
     left: -230px;
     bottom: 20px;
-    background: radial-gradient(circle, rgba(79,70,229,.075), transparent 68%);
+    background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
     animation: statusAmbientFloat 13s ease-in-out infinite reverse;
 }
 
@@ -88,7 +88,7 @@
     margin-bottom: 9px;
     color: var(--blue);
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -109,8 +109,8 @@
     color: var(--text);
     font-size: 36px;
     line-height: 1.12;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .status-subtitle {
@@ -251,7 +251,7 @@
     border-radius: 21px;
 
     background:
-        linear-gradient(145deg,#edf4ff,#e0e7ff);
+        linear-gradient(145deg,#edf4ff,#DBEAFE);
 
     color: var(--blue);
 
@@ -281,7 +281,7 @@
     margin: 0;
     color: var(--text);
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-empty-description {
@@ -307,11 +307,11 @@
     border-radius: 11px;
 
     background:
-        linear-gradient(135deg,#2563eb,#4f46e5);
+        var(--ds-gradient);
 
     color: #fff;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
 
@@ -484,8 +484,8 @@
 
 .status-summary-icon.purple {
     border-color: rgba(196,181,253,.30);
-    background: linear-gradient(145deg,#f5f3ff,#ede9fe);
-    color: #7c3aed;
+    background: linear-gradient(145deg,#EFF6FF,#DBEAFE);
+    color: #0F3D7A;
 }
 
 .status-summary-icon.finished {
@@ -510,8 +510,8 @@
     z-index: 2;
     margin-top: 16px;
     color: var(--soft);
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -523,7 +523,7 @@
     color: var(--text);
     font-size: 17px;
     line-height: 1.45;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: -.02em;
 }
 
@@ -541,8 +541,8 @@
     background: rgba(255,247,214,.90);
     color: #a16207;
 
-    font-size: 8px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: .05em;
     text-transform: uppercase;
 
@@ -632,7 +632,7 @@
     margin: 0;
     color: var(--text);
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-card-description {
@@ -753,8 +753,8 @@
 
 .status-hero-label {
     color: #8b95a5;
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .07em;
     text-transform: uppercase;
 }
@@ -764,7 +764,7 @@
     color: var(--text);
     font-size: 21px;
     line-height: 1.3;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-hero-description {
@@ -857,7 +857,7 @@
 
 .status-step.current .status-step-dot {
     border-color: rgba(147,197,253,.35);
-    background: linear-gradient(135deg,#2563eb,#4f46e5);
+    background: var(--ds-gradient);
     color: #fff;
     box-shadow:
         0 0 0 5px #fff,
@@ -904,7 +904,7 @@
     color: #202938;
     font-size: 12px;
     line-height: 1.45;
-    font-weight: 900;
+    font-weight: 700;
     transition: color .2s ease;
 }
 
@@ -919,7 +919,7 @@
 .status-step-description {
     margin-top: 5px;
     color: #7c8596;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.75;
 }
 
@@ -938,8 +938,8 @@
     background: rgba(236,253,245,.88);
     color: #047857;
 
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.85);
@@ -951,8 +951,8 @@
     gap: 6px;
     margin-top: 8px;
     color: var(--blue);
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .status-step-current::before {
@@ -997,8 +997,8 @@
 
 .status-detail-label {
     color: var(--soft);
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -1008,14 +1008,14 @@
     color: #344054;
     font-size: 11px;
     line-height: 1.65;
-    font-weight: 850;
+    font-weight: 700;
     word-break: break-word;
 }
 
 .status-detail-secondary {
     margin-top: 4px;
     color: var(--soft);
-    font-size: 9px;
+    font-size: 12px;
 }
 
 /* =========================================================
@@ -1030,8 +1030,8 @@
 
 .status-section-label {
     color: var(--soft);
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -1112,8 +1112,8 @@
 
 .status-document-name {
     color: #344054;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .status-document-link {
@@ -1122,8 +1122,8 @@
     gap: 5px;
     margin-top: 4px;
     color: var(--blue);
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -1156,7 +1156,7 @@
         );
 
     color: #475569;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.85;
 
     box-shadow:
@@ -1184,7 +1184,7 @@
     left: 0;
     width: 3px;
     border-radius: 3px;
-    background: linear-gradient(180deg,#2563eb,#4f46e5);
+    background: var(--ds-gradient);
     box-shadow: 0 0 11px rgba(37,99,235,.13);
 }
 
@@ -1499,7 +1499,7 @@
     margin: 0;
     color: #92400e;
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-repair-description {
@@ -1517,8 +1517,8 @@
     display: block;
     margin-bottom: 8px;
     color: #6b4b12;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .status-upload-input {
@@ -1534,15 +1534,15 @@
 .status-upload-hint {
     margin-top: 8px;
     color: #9a6a1c;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.65;
 }
 
 .status-field-error {
     margin-top: 8px;
     color: #b91c1c;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 </style>

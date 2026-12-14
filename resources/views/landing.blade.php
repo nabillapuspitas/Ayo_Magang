@@ -22,6 +22,8 @@
         content="Portal Magang Diskominfo Kabupaten Grobogan untuk informasi divisi dan pendaftaran program magang."
     >
 
+    @include('partials.design-system')
+
     <style>
         :root {
             --blue: #2563eb;
@@ -49,14 +51,7 @@
         }
 
         body {
-            font-family:
-                Inter,
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
+            font-family: var(--ds-font);
             color: var(--text);
             background: var(--white);
             line-height: 1.6;
@@ -111,7 +106,7 @@
             display: inline-flex;
             align-items: center;
             gap: 11px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--blue);
             white-space: nowrap;
         }
@@ -126,7 +121,7 @@
             background: linear-gradient(135deg, #2563eb, #4f7ff0);
             box-shadow: 0 8px 20px rgba(37, 99, 235, .20);
             font-size: 17px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .brand-text {
@@ -137,7 +132,7 @@
         .brand-subtitle {
             display: block;
             margin-top: 2px;
-            font-size: 9px;
+            font-size: 12px;
             font-weight: 600;
             color: #94a3b8;
         }
@@ -240,7 +235,7 @@
             border-radius: 999px;
             color: var(--blue);
             background: #eff6ff;
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
         }
 
@@ -257,8 +252,8 @@
             margin-top: 17px;
             font-size: clamp(36px, 5vw, 59px);
             line-height: 1.06;
-            letter-spacing: -.045em;
-            font-weight: 850;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .hero-title span {
@@ -291,7 +286,7 @@
             padding: 0 19px;
             border-radius: 9px;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
             transition:
                 transform .2s ease,
                 box-shadow .2s ease,
@@ -380,7 +375,7 @@
 
         .hero-floating-label {
             color: #94a3b8;
-            font-size: 9px;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .06em;
@@ -390,7 +385,7 @@
             margin-top: 3px;
             color: var(--blue);
             font-size: 16px;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         /* =====================================================
@@ -432,14 +427,14 @@
             color: var(--blue);
             font-size: 24px;
             line-height: 1.2;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .stat-label {
             margin-top: 4px;
             color: #64748b;
-            font-size: 9px;
-            font-weight: 800;
+            font-size: 12px;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .07em;
         }
@@ -465,7 +460,7 @@
         .section-eyebrow {
             color: var(--blue);
             font-size: 11px;
-            font-weight: 850;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .10em;
         }
@@ -474,8 +469,8 @@
             margin-top: 8px;
             font-size: clamp(27px, 4vw, 38px);
             line-height: 1.15;
-            letter-spacing: -.035em;
-            font-weight: 850;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .section-description {
@@ -529,8 +524,8 @@
             color: var(--blue);
             font-size: 58px;
             line-height: 1;
-            font-weight: 900;
-            letter-spacing: -.06em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
         .about-number-label {
@@ -549,8 +544,8 @@
             margin-top: 8px;
             font-size: 34px;
             line-height: 1.18;
-            letter-spacing: -.04em;
-            font-weight: 850;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .about-text {
@@ -585,7 +580,7 @@
 
         .point-title {
             font-size: 12px;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .point-text {
@@ -652,8 +647,8 @@
 
         .division-category {
             color: var(--blue);
-            font-size: 9px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .06em;
         }
@@ -662,7 +657,7 @@
             margin-top: 7px;
             font-size: 19px;
             line-height: 1.25;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .division-description {
@@ -687,8 +682,8 @@
             align-items: center;
             gap: 6px;
             color: #15803d;
-            font-size: 10px;
-            font-weight: 800;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .division-status-dot {
@@ -774,12 +769,7 @@
             position: absolute;
             inset: 0;
             transform-origin: left;
-            background: linear-gradient(
-                90deg,
-                #2563eb,
-                #60a5fa,
-                #2563eb
-            );
+            background: var(--ds-gradient);
             border-radius: inherit;
             animation: processProgress 4s ease-in-out infinite;
         }
@@ -848,7 +838,7 @@
                 0 12px 28px rgba(37,99,235,.22),
                 0 0 0 1px rgba(37,99,235,.08);
             font-size: 18px;
-            font-weight: 900;
+            font-weight: 700;
             transition: transform .3s ease, box-shadow .3s ease;
         }
 
@@ -879,8 +869,8 @@
             border-radius: 999px;
             color: #2563eb;
             background: #eff6ff;
-            font-size: 9px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .07em;
         }
@@ -888,7 +878,7 @@
         .process-title {
             font-size: 16px;
             line-height: 1.3;
-            font-weight: 850;
+            font-weight: 700;
             letter-spacing: -.02em;
         }
 
@@ -1021,7 +1011,7 @@
         .benefit-title {
             margin-top: 15px;
             font-size: 14px;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .benefit-text {
@@ -1062,7 +1052,7 @@
             text-align: left;
             cursor: pointer;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .faq-icon {
@@ -1114,8 +1104,8 @@
         .cta-title {
             font-size: clamp(28px, 4vw, 40px);
             line-height: 1.15;
-            font-weight: 850;
-            letter-spacing: -.035em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
         .cta-text {
@@ -1132,7 +1122,7 @@
             color: var(--blue);
             background: var(--white);
             font-size: 12px;
-            font-weight: 850;
+            font-weight: 700;
             box-shadow: 0 12px 30px rgba(15, 23, 42, .15);
         }
 
@@ -1155,7 +1145,7 @@
         .footer-brand {
             color: var(--text);
             font-size: 15px;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .footer-description {
@@ -1168,8 +1158,8 @@
 
         .footer-heading {
             color: var(--blue);
-            font-size: 9px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .08em;
         }
@@ -1182,7 +1172,7 @@
 
         .footer-links a {
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
         }
 
         .footer-links a:hover {
@@ -1197,7 +1187,7 @@
             padding-top: 17px;
             border-top: 1px solid var(--border);
             color: #94a3b8;
-            font-size: 9px;
+            font-size: 12px;
         }
 
         /* =====================================================
@@ -1405,7 +1395,7 @@ header{
     background:#eff6ff;
 }
 .nav-register{
-    background:linear-gradient(135deg,#2563eb,#3b82f6)!important;
+    background:var(--ds-gradient)!important;
     box-shadow:0 9px 24px rgba(37,99,235,.18);
     transition:transform .2s ease,box-shadow .2s ease;
 }
@@ -1440,7 +1430,7 @@ header{
     backdrop-filter:blur(12px);
 }
 .hero-title{
-    letter-spacing:-.055em!important;
+    letter-spacing: -0.02em!important;
 }
 .hero-title span{
     background:linear-gradient(135deg,#2563eb,#4f7ff0 60%,#60a5fa);
@@ -1454,7 +1444,7 @@ header{
 .button-primary{
     position:relative;
     overflow:hidden;
-    background:linear-gradient(135deg,#2563eb,#3b82f6)!important;
+    background:var(--ds-gradient)!important;
     box-shadow:0 12px 28px rgba(37,99,235,.18)!important;
     transition:transform .2s ease,box-shadow .2s ease!important;
 }
@@ -1558,14 +1548,14 @@ header{
 }
 .hero-floating-label{
     color:#94a3b8!important;
-    font-size:10px!important;
+    font-size: 12px!important;
     letter-spacing:.08em;
     text-transform:uppercase;
 }
 .hero-floating-value{
     margin-top:5px!important;
     color:#173b9b!important;
-    font-weight:850!important;
+    font-weight: 700!important;
 }
 @keyframes floatingBadge{
     0%,100%{transform:translateY(0)}
@@ -1610,7 +1600,7 @@ header{
 
 /* ---------- section titles ---------- */
 .section-title{
-    letter-spacing:-.045em!important;
+    letter-spacing: -0.02em!important;
 }
 .section-description{
     color:#6b7f9d!important;
@@ -1687,7 +1677,7 @@ header{
     background:#eff6ff;
     color:var(--lp-blue);
     font-size:12px;
-    font-weight:700;
+    font-weight: 700;
     text-decoration:none;
     transition:background .2s ease,transform .2s ease;
 }
@@ -1875,21 +1865,21 @@ header{
     background: linear-gradient(135deg, #2563eb, #4f7ff0);
     box-shadow: 0 12px 28px rgba(37,99,235,.20);
     font-size: 21px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .footer-institution-name {
     color: #172033;
     font-size: 16px;
     line-height: 1.35;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .footer-institution-region {
     margin-top: 3px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .08em;
 }
@@ -1898,7 +1888,7 @@ header{
     max-width: 760px;
     margin-top: 15px;
     color: #64748b;
-    font-size: 10.5px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -1912,8 +1902,8 @@ header{
     border-radius: 999px;
     color: #2563eb;
     background: #eff6ff;
-    font-size: 8.5px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .footer-status-dot {
@@ -1971,8 +1961,8 @@ a.footer-information-card {
 }
 
 .footer-information-icon.email {
-    color: #4f46e5;
-    background: #eef2ff;
+    color: #0F3D7A;
+    background: #EFF6FF;
 }
 
 .footer-information-icon.website {
@@ -1982,8 +1972,8 @@ a.footer-information-card {
 
 .footer-information-label {
     color: #94a3b8;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .07em;
 }
@@ -1991,16 +1981,16 @@ a.footer-information-card {
 .footer-information-value {
     margin-top: 4px;
     color: #1e293b;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
-    font-weight: 800;
+    font-weight: 700;
     word-break: break-word;
 }
 
 .footer-information-sub {
     margin-top: 2px;
     color: #64748b;
-    font-size: 8.5px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -2048,14 +2038,14 @@ a.footer-information-card {
 
 .footer-operational-title {
     color: #172033;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .footer-operational-text {
     margin-top: 3px;
     color: #475569;
-    font-size: 9.5px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -2067,7 +2057,7 @@ a.footer-information-card {
 .footer-operational-note {
     margin-top: 2px;
     color: #94a3b8;
-    font-size: 8.5px;
+    font-size: 12px;
 }
 
 .footer-main {
@@ -2080,21 +2070,21 @@ a.footer-information-card {
 .footer-brand {
     color: #172033;
     font-size: 14px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .footer-description {
     max-width: 350px;
     margin-top: 8px;
     color: #64748b;
-    font-size: 9.5px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
 .footer-heading {
     color: #2563eb;
-    font-size: 8.5px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .09em;
 }
@@ -2108,7 +2098,7 @@ a.footer-information-card {
 .footer-links a {
     width: fit-content;
     color: #64748b;
-    font-size: 9.5px;
+    font-size: 12px;
     transition: color .2s ease, transform .2s ease;
 }
 
@@ -2125,7 +2115,7 @@ a.footer-information-card {
     padding-top: 17px;
     border-top: 1px solid #e2e8f0;
     color: #94a3b8;
-    font-size: 8.5px;
+    font-size: 12px;
 }
 
 .footer-bottom-right {
@@ -2338,8 +2328,8 @@ a.footer-information-card {
                         Temukan kesempatan untuk belajar dan
                         berkontribusi melalui program magang
                         di Diskominfo Kabupaten Grobogan.
-                        Pilih divisi yang sesuai dengan minat
-                        dan bidang keahlianmu.
+                        Kamu akan ditempatkan di divisi
+                        yang sesuai dengan jurusanmu.
                     </p>
 
 
@@ -2575,9 +2565,8 @@ a.footer-information-card {
                         </div>
 
                         <div class="about-number-label">
-                            divisi aktif yang dapat
-                            menjadi pilihan peserta
-                            sesuai kebutuhan program.
+                            divisi aktif tempat peserta
+                            ditempatkan sesuai jurusan.
                         </div>
 
                     </div>
@@ -2697,13 +2686,13 @@ a.footer-information-card {
                             <div>
 
                                 <div class="point-title">
-                                    Pilihan Divisi yang Terarah
+                                    Penempatan Sesuai Jurusan
                                 </div>
 
                                 <div class="point-text">
-                                    Peserta dapat melihat informasi
-                                    divisi terlebih dahulu sebelum
-                                    menentukan pilihan.
+                                    Peserta ditempatkan di divisi yang
+                                    sesuai jurusannya, dan detail setiap
+                                    divisi bisa dilihat sebelum mendaftar.
                                 </div>
 
                             </div>
@@ -3796,8 +3785,8 @@ a.footer-information-card {
                 color: #1e40af;
                 background: rgba(255,255,255,.85);
                 box-shadow: 0 8px 22px rgba(37,99,235,.06);
-                font-size: 10px;
-                font-weight: 850;
+                font-size: 12px;
+                font-weight: 700;
             }
 
             .alumni-count-dot {
@@ -3904,12 +3893,12 @@ a.footer-information-card {
                 gap: 14px;
                 color: #64748b;
                 font-size: 11px;
-                font-weight: 650;
+                font-weight: 600;
             }
 
             .alumni-result-count strong {
                 color: #2563eb;
-                font-weight: 850;
+                font-weight: 700;
             }
 
             .alumni-reset-filter {
@@ -3919,8 +3908,8 @@ a.footer-information-card {
                 color: #2563eb;
                 background: #fff;
                 cursor: pointer;
-                font-size: 10px;
-                font-weight: 850;
+                font-size: 12px;
+                font-weight: 700;
             }
 
             .alumni-filter-wrap {
@@ -3939,8 +3928,8 @@ a.footer-information-card {
                 color: #64748b;
                 background: rgba(255,255,255,.85);
                 cursor: pointer;
-                font-size: 10px;
-                font-weight: 850;
+                font-size: 12px;
+                font-weight: 700;
                 transition: transform .2s ease, color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
             }
 
@@ -3953,7 +3942,7 @@ a.footer-information-card {
             .alumni-filter.active {
                 color: #fff;
                 border-color: #2563eb;
-                background: linear-gradient(135deg,#2563eb,#3b82f6);
+                background: var(--ds-gradient);
                 box-shadow: 0 10px 22px rgba(37,99,235,.18);
             }
 
@@ -4014,7 +4003,7 @@ a.footer-information-card {
                 color: #2563eb;
                 background: linear-gradient(145deg,#eff6ff,#dbeafe);
                 font-size: 20px;
-                font-weight: 900;
+                font-weight: 700;
             }
 
             .alumni-profile-info {
@@ -4026,7 +4015,7 @@ a.footer-information-card {
                 color: #172033;
                 font-size: 15px;
                 line-height: 1.3;
-                font-weight: 850;
+                font-weight: 700;
                 text-overflow: ellipsis;
                 white-space: nowrap;
             }
@@ -4035,8 +4024,8 @@ a.footer-information-card {
                 display: block;
                 margin-top: 3px;
                 color: #64748b;
-                font-size: 9px;
-                font-weight: 750;
+                font-size: 12px;
+                font-weight: 700;
             }
 
             .alumni-year-badge {
@@ -4046,8 +4035,8 @@ a.footer-information-card {
                 border-radius: 10px;
                 color: #2563eb;
                 background: #eff6ff;
-                font-size: 9px;
-                font-weight: 850;
+                font-size: 12px;
+                font-weight: 700;
             }
 
             .alumni-public-division {
@@ -4059,8 +4048,8 @@ a.footer-information-card {
                 border-radius: 12px;
                 color: #28529d;
                 background: #f4f8ff;
-                font-size: 10px;
-                font-weight: 850;
+                font-size: 12px;
+                font-weight: 700;
             }
 
             .alumni-public-division svg {
@@ -4092,15 +4081,15 @@ a.footer-information-card {
             }
 
             .alumni-info-icon.campus {
-                color: #4f46e5;
-                background: #eef2ff;
+                color: #0F3D7A;
+                background: #EFF6FF;
             }
 
             .alumni-info-row small {
                 display: block;
                 color: #94a3b8;
-                font-size: 8px;
-                font-weight: 850;
+                font-size: 11px;
+                font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: .05em;
             }
@@ -4109,9 +4098,9 @@ a.footer-information-card {
                 display: block;
                 margin-top: 2px;
                 color: #475569;
-                font-size: 10px;
+                font-size: 12px;
                 line-height: 1.55;
-                font-weight: 750;
+                font-weight: 700;
             }
 
             .alumni-quote {
@@ -4131,13 +4120,13 @@ a.footer-information-card {
                 color: #93c5fd;
                 font-size: 28px;
                 line-height: 1;
-                font-weight: 900;
+                font-weight: 700;
             }
 
             .alumni-quote p {
                 display: -webkit-box;
                 overflow: hidden;
-                font-size: 10px;
+                font-size: 12px;
                 line-height: 1.7;
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 4;
@@ -4171,7 +4160,7 @@ a.footer-information-card {
             .alumni-public-empty h3 {
                 color: #172033;
                 font-size: 15px;
-                font-weight: 850;
+                font-weight: 700;
             }
 
             .alumni-empty-filter p,
@@ -4429,21 +4418,21 @@ a.footer-information-card {
 
 .footer-logo span {
     font-size: 21px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .footer-institution-name {
     color: #172033;
     font-size: 16px;
     line-height: 1.35;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .footer-institution-region {
     margin-top: 3px;
     color: #2563eb;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: .03em;
 }
 
@@ -4465,8 +4454,8 @@ a.footer-information-card {
     border-radius: 999px;
     color: #2563eb;
     background: #eff6ff;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .footer-status-dot {
@@ -4527,8 +4516,8 @@ a.footer-information-card {
 }
 
 .footer-information-icon.email {
-    color: #4f46e5;
-    background: #eef2ff;
+    color: #0F3D7A;
+    background: #EFF6FF;
 }
 
 .footer-information-icon.website {
@@ -4538,8 +4527,8 @@ a.footer-information-card {
 
 .footer-information-label {
     color: #94a3b8;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .07em;
 }
@@ -4547,15 +4536,15 @@ a.footer-information-card {
 .footer-information-value {
     margin-top: 4px;
     color: #1e293b;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .footer-information-sub {
     margin-top: 2px;
     color: #64748b;
-    font-size: 8.5px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -4599,14 +4588,14 @@ a.footer-information-card {
 
 .footer-operational-title {
     color: #172033;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .footer-operational-text {
     margin-top: 3px;
     color: #475569;
-    font-size: 9.5px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -4618,7 +4607,7 @@ a.footer-information-card {
 .footer-operational-note {
     margin-top: 2px;
     color: #94a3b8;
-    font-size: 8.5px;
+    font-size: 12px;
 }
 
 .footer-main {
@@ -4631,21 +4620,21 @@ a.footer-information-card {
 .footer-brand {
     color: #172033;
     font-size: 14px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .footer-description {
     max-width: 350px;
     margin-top: 8px;
     color: #64748b;
-    font-size: 9.5px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
 .footer-heading {
     color: #2563eb;
-    font-size: 8.5px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .09em;
 }
@@ -4659,7 +4648,7 @@ a.footer-information-card {
 .footer-links a {
     width: fit-content;
     color: #64748b;
-    font-size: 9.5px;
+    font-size: 12px;
     text-decoration: none;
     transition: color .2s ease, transform .2s ease;
 }
@@ -4677,7 +4666,7 @@ a.footer-information-card {
     padding-top: 18px;
     border-top: 1px solid #e2e8f0;
     color: #94a3b8;
-    font-size: 8.5px;
+    font-size: 12px;
 }
 
 .footer-bottom-right {
@@ -4723,7 +4712,7 @@ a.footer-information-card {
     }
 
     .footer-institution-description {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .footer-operational {

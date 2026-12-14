@@ -24,7 +24,7 @@
         ),
         radial-gradient(
             circle at 100% 10%,
-            rgba(99, 102, 241, .045),
+            rgba(37, 99, 235, .045),
             transparent 26%
         ),
         #f7f9fc;
@@ -55,8 +55,8 @@
     gap: 7px;
     margin-bottom: 9px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .11em;
     text-transform: uppercase;
 }
@@ -74,8 +74,8 @@
     color: #172033;
     font-size: 28px;
     line-height: 1.15;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .division-description {
@@ -96,14 +96,10 @@
     border: 0;
     border-radius: 10px;
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #1d4ed8
-        );
+        var(--ds-gradient);
     color: white;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
     box-shadow:
         0 8px 20px rgba(37,99,235,.18);
@@ -135,7 +131,7 @@
     margin-bottom: 18px;
     padding: 13px 15px;
     border-radius: 11px;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -239,8 +235,8 @@
     border-radius: 999px;
     background: var(--stat-soft);
     color: var(--stat-color);
-    font-size: 7px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-stat-label {
@@ -248,8 +244,8 @@
     z-index: 2;
     margin-top: 15px;
     color: #8d97a6;
-    font-size: 9px;
-    font-weight: 750;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-stat-number {
@@ -259,8 +255,8 @@
     color: #172033;
     font-size: 26px;
     line-height: 1;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .division-stat-note {
@@ -268,7 +264,7 @@
     z-index: 2;
     margin-top: 7px;
     color: #a2aab7;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 
@@ -287,15 +283,15 @@
 .division-section-title {
     margin: 0;
     color: #202b3d;
-    font-size: 14px;
-    font-weight: 900;
+    font-size: 16px;
+    font-weight: 700;
     letter-spacing: -.02em;
 }
 
 .division-section-description {
     margin: 4px 0 0;
     color: #98a2b3;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -325,7 +321,7 @@
         linear-gradient(
             135deg,
             #edf4ff,
-            #eef2ff
+            #EFF6FF
         );
     color: #2563eb;
 }
@@ -334,14 +330,14 @@
     margin: 0;
     color: #172033;
     font-size: 17px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .division-empty-description {
     max-width: 440px;
     margin: 7px auto 0;
     color: #8a94a5;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -391,7 +387,7 @@
     position: relative;
     height: 165px;
     overflow: hidden;
-    background: linear-gradient(135deg, #eef4ff 0%, #f5f3ff 100%);
+    background: linear-gradient(135deg, #eef4ff 0%, #EFF6FF 100%);
 }
 
 .division-image {
@@ -439,8 +435,8 @@
     border-radius: 999px;
     background: rgba(255,255,255,.9);
     color: #344054;
-    font-size: 7px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     backdrop-filter: blur(8px);
 }
 
@@ -503,14 +499,14 @@
 
 .division-upload-title {
     color: #344054;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-upload-description {
     margin-top: 4px;
     color: #98a2b3;
-    font-size: 7px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -548,8 +544,8 @@
     min-width: 0;
     overflow: hidden;
     color: white;
-    font-size: 7px;
-    font-weight: 750;
+    font-size: 11px;
+    font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -561,8 +557,8 @@
     padding: 6px 8px;
     background: rgba(255,255,255,.92);
     color: #344054;
-    font-size: 7px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -595,24 +591,20 @@
 
 .division-current-image-title {
     color: #344054;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-current-image-description {
     margin-top: 2px;
     color: #98a2b3;
-    font-size: 7px;
+    font-size: 11px;
 }
 
 .division-accent {
     height: 4px;
     background:
-        linear-gradient(
-            90deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
 }
 
 .division-accent.inactive {
@@ -681,9 +673,9 @@
 .division-card-title {
     margin: 0;
     color: #172033;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.4;
-    font-weight: 900;
+    font-weight: 700;
     word-break: break-word;
 }
 
@@ -693,8 +685,8 @@
     gap: 5px;
     padding: 4px 7px;
     border-radius: 999px;
-    font-size: 7px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-status.active {
@@ -717,22 +709,22 @@
 .division-category {
     margin-top: 4px;
     color: #2563eb;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-id {
     flex-shrink: 0;
     color: #c0c7d2;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-description {
     min-height: 56px;
     margin-top: 17px;
     color: #657084;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -763,15 +755,15 @@
 
 .division-meta-label {
     color: #9aa3b2;
-    font-size: 7px;
-    font-weight: 750;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-meta-value {
     margin-top: 4px;
     color: #344054;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-meta-value.slug {
@@ -828,8 +820,8 @@
     padding: 0 9px;
     border: 0;
     border-radius: 9px;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -997,13 +989,13 @@
     margin: 0;
     color: #172033;
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .division-modal-subtitle {
     margin-top: 3px;
     color: #98a2b3;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 .division-modal-close {
@@ -1057,8 +1049,8 @@
     display: block;
     margin-bottom: 6px;
     color: #344054;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-form-required {
@@ -1073,7 +1065,7 @@
     color: #172033;
     outline: none;
     padding: 10px 12px;
-    font-size: 10px;
+    font-size: 12px;
     transition:
         border-color .18s ease,
         background .18s ease,
@@ -1103,7 +1095,7 @@ textarea.division-input {
 .division-helper {
     margin-top: 5px;
     color: #a1a9b6;
-    font-size: 7px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -1125,14 +1117,14 @@ textarea.division-input {
 
 .division-active-title {
     color: #344054;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-active-description {
     margin-top: 2px;
     color: #98a2b3;
-    font-size: 7px;
+    font-size: 11px;
 }
 
 .division-modal-footer {
@@ -1152,8 +1144,8 @@ textarea.division-input {
     gap: 6px;
     padding: 0 13px;
     border-radius: 9px;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -1170,11 +1162,7 @@ textarea.division-input {
 .modal-button.submit {
     border: 0;
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #1d4ed8
-        );
+        var(--ds-gradient);
     color: white;
     box-shadow:
         0 5px 14px rgba(37,99,235,.15);
@@ -1299,7 +1287,7 @@ textarea.division-input {
 .division-jurusan {
     margin-top: 8px;
     color: #64748b;
-    font-size: 8px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -1723,8 +1711,8 @@ textarea.division-input {
             <div
                 style="
                     color:#98a2b3;
-                    font-size:9px;
-                    font-weight:800;
+                    font-size: 12px;
+                    font-weight: 700;
                 "
             >
 

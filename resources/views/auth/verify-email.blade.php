@@ -6,6 +6,8 @@
 
     <title>Verifikasi Email | Portal Magang Diskominfo</title>
 
+    @include('partials.design-system')
+
     <style>
         * {
             box-sizing: border-box;
@@ -15,19 +17,12 @@
 
         body {
             min-height: 100vh;
-            font-family:
-                Inter,
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
+            font-family: var(--ds-font);
 
             background:
                 radial-gradient(
                     circle at 15% 20%,
-                    rgba(99, 102, 241, 0.16),
+                    rgba(37, 99, 235, 0.16),
                     transparent 32%
                 ),
                 radial-gradient(
@@ -83,22 +78,22 @@
             background:
                 linear-gradient(
                     135deg,
-                    #6366f1,
-                    #4f46e5
+                    #1D4ED8,
+                    #0F3D7A
                 );
 
             color: white;
 
             font-size: 27px;
-            font-weight: 800;
+            font-weight: 700;
 
             box-shadow:
-                0 12px 28px rgba(79, 70, 229, 0.25);
+                0 12px 28px rgba(15, 61, 122, 0.25);
         }
 
         .brand-title {
             font-size: 18px;
-            font-weight: 800;
+            font-weight: 700;
             color: #0f172a;
         }
 
@@ -121,22 +116,22 @@
             align-items: center;
             justify-content: center;
 
-            background: #eef2ff;
+            background: #EFF6FF;
 
-            color: #4f46e5;
+            color: #0F3D7A;
 
             font-size: 42px;
 
             border: 8px solid #f8fafc;
             box-shadow:
-                0 0 0 1px #e0e7ff;
+                0 0 0 1px #DBEAFE;
         }
 
         .title {
             font-size: 27px;
             line-height: 1.25;
 
-            font-weight: 800;
+            font-weight: 700;
 
             color: #0f172a;
 
@@ -214,8 +209,8 @@
             background:
                 linear-gradient(
                     135deg,
-                    #6366f1,
-                    #4f46e5
+                    #1D4ED8,
+                    #0F3D7A
                 );
 
             color: white;
@@ -231,14 +226,14 @@
                 opacity 0.2s ease;
 
             box-shadow:
-                0 10px 24px rgba(79, 70, 229, 0.20);
+                0 10px 24px rgba(15, 61, 122, 0.20);
         }
 
         .verify-button:hover {
             transform: translateY(-1px);
 
             box-shadow:
-                0 14px 30px rgba(79, 70, 229, 0.27);
+                0 14px 30px rgba(15, 61, 122, 0.27);
         }
 
         .verify-button:active {

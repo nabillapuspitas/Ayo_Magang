@@ -18,6 +18,8 @@
     
     <title>Daftar Akun - Magang Diskominfo</title>
 
+    @include('partials.design-system')
+
     <style>
 
     :root {
@@ -48,14 +50,7 @@
         min-height: 100vh;
         margin: 0;
         padding: 0;
-        font-family:
-            Inter,
-            ui-sans-serif,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            sans-serif;
+        font-family: var(--ds-font);
         color: var(--text);
         background:
             radial-gradient(
@@ -208,20 +203,20 @@
         background: rgba(255,255,255,.96);
         box-shadow: 0 12px 28px rgba(0,0,0,.13);
         font-size: 20px;
-        font-weight: 900;
+        font-weight: 700;
     }
 
     .brand-name {
         font-size: 14px;
         line-height: 1.3;
-        font-weight: 850;
+        font-weight: 700;
     }
 
     .brand-region {
         margin-top: 2px;
         color: #bfdbfe;
-        font-size: 8px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: .09em;
     }
@@ -240,8 +235,8 @@
         border-radius: 999px;
         color: #dbeafe;
         background: rgba(255,255,255,.09);
-        font-size: 8px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 700;
         backdrop-filter: blur(10px);
     }
 
@@ -257,8 +252,8 @@
         margin-top: 20px;
         font-size: clamp(29px, 3.2vw, 42px);
         line-height: 1.08;
-        letter-spacing: -.045em;
-        font-weight: 900;
+        letter-spacing: -0.02em;
+        font-weight: 700;
     }
 
     .brand-description {
@@ -279,8 +274,8 @@
         align-items: center;
         gap: 9px;
         color: #e0ecff;
-        font-size: 9.5px;
-        font-weight: 650;
+        font-size: 12px;
+        font-weight: 600;
     }
 
     .brand-feature-icon {
@@ -296,7 +291,7 @@
 
     .brand-panel-bottom {
         color: #bfdbfe;
-        font-size: 8.5px;
+        font-size: 12px;
         line-height: 1.7;
     }
 
@@ -315,8 +310,8 @@
 
     .form-eyebrow {
         color: var(--blue);
-        font-size: 8.5px;
-        font-weight: 850;
+        font-size: 12px;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: .10em;
     }
@@ -326,15 +321,15 @@
         color: var(--text);
         font-size: 29px;
         line-height: 1.15;
-        letter-spacing: -.04em;
-        font-weight: 900;
+        letter-spacing: -0.02em;
+        font-weight: 700;
     }
 
     .description {
         max-width: 580px;
         margin: 9px 0 0;
         color: var(--muted);
-        font-size: 10.5px;
+        font-size: 12px;
         line-height: 1.75;
     }
 
@@ -343,7 +338,7 @@
         margin-bottom: 20px;
         padding: 13px 15px;
         border-radius: 12px;
-        font-size: 10.5px;
+        font-size: 12px;
     }
 
     .success {
@@ -390,8 +385,8 @@
         gap: 8px;
         margin-bottom: 16px;
         color: var(--text);
-        font-size: 12px;
-        font-weight: 850;
+        font-size: 16px;
+        font-weight: 700;
     }
 
     .section-title::before {
@@ -399,7 +394,7 @@
         width: 4px;
         height: 16px;
         border-radius: 99px;
-        background: linear-gradient(180deg, #2563eb, #60a5fa);
+        background: var(--ds-gradient);
     }
 
     .form-group {
@@ -414,8 +409,8 @@
         display: block;
         margin-bottom: 6px;
         color: #334155;
-        font-size: 9.5px;
-        font-weight: 750;
+        font-size: 12px;
+        font-weight: 700;
     }
 
     .required {
@@ -433,7 +428,7 @@
         outline: none;
         color: #172033;
         background: #fff;
-        font-size: 10.5px;
+        font-size: 12px;
         transition:
             border-color .2s ease,
             box-shadow .2s ease,
@@ -531,7 +526,7 @@
         display: block;
         color: #172033;
         font-size: 11px;
-        font-weight: 850;
+        font-weight: 700;
     }
 
     .participant-description {
@@ -539,14 +534,14 @@
         max-width: 180px;
         margin-top: 6px;
         color: #64748b;
-        font-size: 9px;
+        font-size: 12px;
         line-height: 1.55;
     }
 
     .info {
         margin-top: 6px;
         color: #94a3b8;
-        font-size: 8.5px;
+        font-size: 12px;
         line-height: 1.55;
     }
 
@@ -563,10 +558,10 @@
         border: 0;
         border-radius: 11px;
         color: #fff;
-        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        background: var(--ds-gradient);
         box-shadow: 0 12px 28px rgba(37,99,235,.18);
         font-size: 11px;
-        font-weight: 850;
+        font-weight: 700;
         cursor: pointer;
         transition:
             transform .2s ease,
@@ -603,12 +598,12 @@
         margin-top: 18px;
         text-align: center;
         color: #94a3b8;
-        font-size: 9.5px;
+        font-size: 12px;
     }
 
     .login-link a {
         color: var(--blue);
-        font-weight: 800;
+        font-weight: 700;
     }
 
     .login-link a:hover {
@@ -622,7 +617,7 @@
         gap: 6px;
         margin-top: 16px;
         color: #94a3b8;
-        font-size: 8px;
+        font-size: 11px;
     }
 
     .form-note svg {
@@ -676,7 +671,7 @@
         }
 
         .brand-description {
-            font-size: 10px;
+            font-size: 12px;
         }
 
         .brand-features {
@@ -760,8 +755,7 @@
 
                         <p class="brand-description">
                             Buat akun untuk mengakses informasi program
-                            magang, memilih divisi, dan mengikuti proses
-                            pendaftaran di Dinas Komunikasi dan Informatika
+                            magang dan mengikuti proses pendaftaran di Dinas Komunikasi dan Informatika
                             Kabupaten Grobogan.
                         </p>
 

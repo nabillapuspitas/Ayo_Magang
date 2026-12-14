@@ -36,8 +36,8 @@
     gap: 7px;
     margin-bottom: 9px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -55,8 +55,8 @@
     color: #172033;
     font-size: 25px;
     line-height: 1.15;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .dashboard-description {
@@ -73,11 +73,11 @@
     min-height: 40px;
     padding: 0 15px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: var(--ds-gradient);
     color: white;
     text-decoration: none;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     box-shadow: 0 9px 22px rgba(37, 99, 235, .18);
     transition: all .2s ease;
 }
@@ -122,8 +122,8 @@
 .welcome-label {
     margin-bottom: 7px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .09em;
     text-transform: uppercase;
 }
@@ -132,14 +132,14 @@
     margin: 0;
     color: #162033;
     font-size: 19px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .welcome-text {
     max-width: 570px;
     margin: 7px 0 0;
     color: #718096;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.65;
 }
 
@@ -154,7 +154,7 @@
     background: linear-gradient(145deg, #3b82f6, #1d4ed8);
     color: white;
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 
@@ -170,13 +170,13 @@
     margin: 0;
     color: #202b3d;
     font-size: 14px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .section-heading p {
     margin: 4px 0 0;
     color: #98a2b3;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -250,8 +250,8 @@
     border-radius: 999px;
     background: var(--stat-soft);
     color: var(--stat-color);
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .stat-number {
@@ -261,7 +261,7 @@
     color: var(--stat-color);
     font-size: 26px;
     line-height: 1;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .stat-label {
@@ -269,8 +269,8 @@
     z-index: 1;
     margin-top: 7px;
     color: #8791a2;
-    font-size: 9px;
-    font-weight: 650;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 
@@ -310,20 +310,20 @@
 .card-heading-title {
     margin: 0;
     color: #202b3d;
-    font-size: 12px;
-    font-weight: 850;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .card-heading-description {
     margin: 4px 0 0;
     color: #9aa3b2;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .card-link {
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -356,8 +356,8 @@
 
 .division-stat-label {
     color: #929baa;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
 }
 
@@ -365,7 +365,7 @@
     margin-top: 7px;
     color: #172033;
     font-size: 24px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .division-stat.active .division-stat-number {
@@ -375,7 +375,7 @@
 .division-stat-note {
     margin-top: 3px;
     color: #98a2b3;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 
@@ -429,15 +429,15 @@
 .quick-action-title {
     display: block;
     color: #263247;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .quick-action-description {
     display: block;
     margin-top: 3px;
     color: #9aa3b2;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 
@@ -466,8 +466,8 @@
     padding: 11px 17px;
     border-bottom: 1px solid #e8ecf1;
     color: #929baa;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     text-align: left;
     text-transform: uppercase;
 }
@@ -476,7 +476,7 @@
     padding: 13px 17px;
     border-bottom: 1px solid #f0f2f5;
     color: #4e5b6f;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .participant {
@@ -494,22 +494,22 @@
     border-radius: 9px;
     background: #eef5ff;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .participant-name {
     display: block;
     color: #263247;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .participant-email {
     display: block;
     margin-top: 2px;
     color: #a0a8b5;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 
@@ -523,8 +523,8 @@
     gap: 5px;
     padding: 5px 8px;
     border-radius: 999px;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .status-dot {
@@ -596,13 +596,13 @@
 .empty-title-premium {
     color: #334155;
     font-size: 11px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .empty-description-premium {
     margin-top: 5px;
     color: #9aa3b2;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -645,6 +645,128 @@
         grid-template-columns: 1fr;
     }
 
+}
+
+
+/* =========================================================
+   GAMBAR 32: GRAFIK & STATUS KUOTA
+========================================================= */
+
+.ds-chart {
+    padding: 8px 22px 18px;
+}
+
+.ds-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.ds-chart-total {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--ds-primary-50);
+    color: var(--ds-primary-700);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ds-kuota-list {
+    display: grid;
+    gap: 10px;
+    padding: 16px 20px 20px;
+}
+
+.ds-kuota-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--ds-line);
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s, background-color .2s;
+}
+
+.ds-kuota-item:hover {
+    border-color: var(--ds-primary-100);
+    background: #FAFCFF;
+}
+
+.ds-kuota-info {
+    display: grid;
+    min-width: 0;
+}
+
+.ds-kuota-name {
+    color: var(--ds-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.ds-kuota-meta {
+    color: var(--ds-muted);
+    font-size: 12px;
+}
+
+.ds-kuota-alert {
+    display: block;
+    padding: 11px 14px;
+    border: 1px solid #FED7AA;
+    border-radius: 12px;
+    background: #FFF7ED;
+    color: #9A3412;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.ds-kuota-alert:hover {
+    background: #FFEDD5;
+}
+
+.ds-kuota-empty {
+    color: var(--ds-muted);
+    font-size: 13px;
+}
+
+.ds-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ds-badge.is-success { background: var(--ds-success-bg); color: var(--ds-success); }
+.ds-badge.is-danger { background: var(--ds-danger-bg); color: var(--ds-danger); }
+
+.ds-quick-grid {
+    grid-template-columns: 1fr !important;
+}
+
+.ds-quick-grid .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1100px) {
+    .ds-quick-grid .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .ds-quick-grid .quick-actions {
+        grid-template-columns: 1fr;
+    }
 }
 
 </style>
@@ -990,78 +1112,128 @@
     <div class="dashboard-grid">
 
 
-        {{-- RINGKASAN DIVISI --}}
+        {{-- PENDAFTAR PER BULAN (Gambar 32) --}}
+        @php
+            $grafik = $pendaftarPerBulan;
+            $maks = max(1, max(array_column($grafik, 'total')));
+            $lebar = 560;
+            $tinggi = 180;
+            $jarak = $lebar / max(1, count($grafik) - 1);
+            $titik = [];
+            foreach ($grafik as $i => $g) {
+                $titik[] = [
+                    'x' => round($i * $jarak, 1),
+                    'y' => round($tinggi - ($g['total'] / $maks) * ($tinggi - 24) - 8, 1),
+                    'label' => $g['label'],
+                    'total' => $g['total'],
+                ];
+            }
+            $garis = collect($titik)->map(fn ($t) => $t['x'] . ',' . $t['y'])->implode(' ');
+            $area = '0,' . $tinggi . ' ' . $garis . ' ' . $lebar . ',' . $tinggi;
+        @endphp
 
+        <div class="premium-card ds-chart-card">
+
+            <div class="premium-card-header">
+                <div>
+                    <h3 class="card-heading-title">
+                        Pendaftar per Bulan
+                    </h3>
+                    <p class="card-heading-description">
+                        Berdasarkan tanggal pengajuan, 6 bulan terakhir.
+                    </p>
+                </div>
+                <span class="ds-chart-total">
+                    {{ array_sum(array_column($grafik, 'total')) }} pendaftar
+                </span>
+            </div>
+
+            <div class="ds-chart">
+                <svg viewBox="-12 -12 {{ $lebar + 24 }} {{ $tinggi + 40 }}" role="img" aria-label="Grafik pendaftar per bulan">
+                    <defs>
+                        <linearGradient id="dsArea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2563EB" stop-opacity=".22"/>
+                            <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    @foreach([0.25, 0.5, 0.75] as $g)
+                        <line x1="0" x2="{{ $lebar }}" y1="{{ $tinggi * $g }}" y2="{{ $tinggi * $g }}" stroke="#E2E8F0" stroke-dasharray="4 6"/>
+                    @endforeach
+                    <line x1="0" x2="{{ $lebar }}" y1="{{ $tinggi }}" y2="{{ $tinggi }}" stroke="#E2E8F0"/>
+
+                    <polygon points="{{ $area }}" fill="url(#dsArea)"/>
+                    <polyline points="{{ $garis }}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+                    @foreach($titik as $t)
+                        <circle cx="{{ $t['x'] }}" cy="{{ $t['y'] }}" r="4.5" fill="#fff" stroke="#2563EB" stroke-width="2.5">
+                            <title>{{ $t['label'] }}: {{ $t['total'] }} pendaftar</title>
+                        </circle>
+                        <text x="{{ $t['x'] }}" y="{{ $t['y'] - 12 }}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">{{ $t['total'] }}</text>
+                        <text x="{{ $t['x'] }}" y="{{ $tinggi + 24 }}" text-anchor="middle" font-size="12" fill="#64748B">{{ $t['label'] }}</text>
+                    @endforeach
+                </svg>
+            </div>
+
+        </div>
+
+
+        {{-- STATUS KUOTA DIVISI (Gambar 32) --}}
         <div class="premium-card">
 
             <div class="premium-card-header">
-
                 <div>
-
                     <h3 class="card-heading-title">
-                        Ringkasan Divisi
+                        Status Kuota Divisi
                     </h3>
-
                     <p class="card-heading-description">
-                        Informasi divisi yang tersedia untuk peserta.
+                        {{ $divisiAktif }} divisi aktif dari {{ $totalDivisi }} divisi.
                     </p>
-
                 </div>
-
-
                 <a
                     href="{{ route('admin.divisi') }}"
                     class="card-link"
                 >
                     Kelola
                 </a>
-
             </div>
 
+            <div class="ds-kuota-list">
 
-            <div class="division-content">
+                @if($menungguPenempatan > 0)
+                    <a href="{{ route('admin.pendaftaran', ['division_id' => 'belum']) }}" class="ds-kuota-alert">
+                        <strong>{{ $menungguPenempatan }}</strong>
+                        pendaftaran menunggu penetapan divisi oleh Sekretariat
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                @endif
 
-                <div class="division-stats">
-
-                    <div class="division-stat">
-
-                        <div class="division-stat-label">
-                            Total Divisi
+                @forelse($statusKuota as $divisi)
+                    <div class="ds-kuota-item">
+                        <div class="ds-kuota-info">
+                            <span class="ds-kuota-name">{{ $divisi->name }}</span>
+                            <span class="ds-kuota-meta">{{ $divisi->peserta_aktif }} peserta aktif</span>
                         </div>
-
-                        <div class="division-stat-number">
-                            {{ $totalDivisi }}
-                        </div>
-
-                        <div class="division-stat-note">
-                            Seluruh divisi
-                        </div>
-
+                        <span class="ds-badge {{ $divisi->isKuotaPenuh() ? 'is-danger' : 'is-success' }}">
+                            {{ $divisi->kuotaLabel() }}
+                        </span>
                     </div>
-
-
-                    <div class="division-stat active">
-
-                        <div class="division-stat-label">
-                            Divisi Aktif
-                        </div>
-
-                        <div class="division-stat-number">
-                            {{ $divisiAktif }}
-                        </div>
-
-                        <div class="division-stat-note">
-                            Dapat dipilih peserta
-                        </div>
-
-                    </div>
-
-                </div>
+                @empty
+                    <div class="ds-kuota-empty">Belum ada divisi aktif.</div>
+                @endforelse
 
             </div>
 
         </div>
 
+    </div>
+
+
+    {{-- =====================================================
+         AKSI CEPAT
+    ====================================================== --}}
+
+    <div class="dashboard-grid ds-quick-grid">
 
         {{-- AKSI CEPAT --}}
 
@@ -1342,10 +1514,11 @@
 
                                 <td>
 
-                                    {{
-                                        $item->division?->name
-                                        ?? '-'
-                                    }}
+                                    @if($item->division)
+                                        {{ $item->division->name }}
+                                    @else
+                                        <span style="color:#C2410C;font-weight:500;">Menunggu Sekretariat</span>
+                                    @endif
 
                                 </td>
 

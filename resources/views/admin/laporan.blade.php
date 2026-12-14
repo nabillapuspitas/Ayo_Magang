@@ -37,7 +37,7 @@
             'class' => 'waiting',
         ],
 
-        'perbaikan' => [
+        'perlu_perbaikan' => [
             'label' => 'Perlu Perbaikan',
             'class' => 'revision',
         ],
@@ -98,8 +98,8 @@
     gap: 7px;
     margin-bottom: 7px;
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -116,8 +116,8 @@
     margin: 0;
     color: #26364f;
     font-size: clamp(25px, 3vw, 32px);
-    font-weight: 900;
-    letter-spacing: -.03em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .laporan-description {
@@ -139,8 +139,8 @@
 
 .laporan-date-label {
     color: #94a3b8;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
@@ -149,7 +149,7 @@
     margin-top: 5px;
     color: #334155;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 
@@ -169,7 +169,7 @@
     margin: 0;
     color: #334155;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .laporan-section-description {
@@ -224,7 +224,7 @@
 }
 
 .laporan-stat-card.completed::after {
-    background: #e0e7ff;
+    background: #DBEAFE;
 }
 
 .laporan-stat-icon {
@@ -235,7 +235,7 @@
     justify-content: center;
     border-radius: 10px;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .total .laporan-stat-icon {
@@ -254,8 +254,8 @@
 }
 
 .completed .laporan-stat-icon {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .laporan-stat-label {
@@ -269,14 +269,14 @@
     margin-top: 3px;
     color: #26364f;
     font-size: 27px;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1;
 }
 
 .laporan-stat-description {
     margin-top: 9px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -314,8 +314,8 @@
 }
 
 .laporan-peserta-icon.smk {
-    background: #f5f3ff;
-    color: #7c3aed;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .laporan-peserta-content {
@@ -332,7 +332,7 @@
     margin-top: 4px;
     color: #26364f;
     font-size: 21px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .laporan-peserta-percent {
@@ -341,8 +341,8 @@
     border-radius: 999px;
     background: #f8fafc;
     color: #64748b;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     text-align: center;
 }
 
@@ -372,7 +372,7 @@
     margin: 0;
     color: #334155;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .laporan-card-description {
@@ -386,8 +386,8 @@
     border-radius: 999px;
     background: #eff6ff;
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -410,8 +410,8 @@
     padding: 12px 14px;
     border-bottom: 1px solid #edf1f5;
     color: #64748b;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .05em;
     text-align: left;
     text-transform: uppercase;
@@ -435,14 +435,14 @@
 
 .laporan-name {
     color: #334155;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .laporan-email {
     display: block;
     margin-top: 3px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .laporan-peserta-badge {
@@ -451,8 +451,8 @@
     border-radius: 999px;
     background: #f1f5f9;
     color: #475569;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .laporan-status-badge {
@@ -460,8 +460,8 @@
     align-items: center;
     padding: 6px 10px;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .laporan-status-badge.waiting {
@@ -480,8 +480,8 @@
 }
 
 .laporan-status-badge.completed {
-    background: #eef2ff;
-    color: #4338ca;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .laporan-status-badge.rejected {
@@ -504,7 +504,7 @@
 .laporan-footer {
     margin-top: 25px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -580,7 +580,7 @@
     border-radius: 9px;
     background: #ffffff;
     color: #334155;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
 }
 
@@ -598,7 +598,7 @@
     gap: 6px;
     border: 1px solid transparent;
     border-radius: 9px;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;

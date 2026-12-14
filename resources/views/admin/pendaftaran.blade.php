@@ -71,8 +71,8 @@
     gap: 7px;
     margin-bottom: 8px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -89,8 +89,8 @@
     margin: 0;
     color: #172033;
     font-size: 25px;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .pendaftaran-description {
@@ -170,8 +170,8 @@
     border-radius: 999px;
     background: var(--stat-soft);
     color: var(--stat-color);
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .stat-number {
@@ -180,8 +180,8 @@
     margin-top: 16px;
     color: #172033;
     font-size: 26px;
-    font-weight: 900;
-    letter-spacing: -.04em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .stat-label {
@@ -189,7 +189,7 @@
     z-index: 1;
     margin-top: 6px;
     color: #8791a2;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -218,14 +218,14 @@
 .card-title {
     margin: 0;
     color: #202b3d;
-    font-size: 13px;
-    font-weight: 850;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .card-description {
     margin: 4px 0 0;
     color: #9aa3b2;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -250,8 +250,8 @@
     padding: 12px 17px;
     border-bottom: 1px solid #e8ecf1;
     color: #929baa;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: .055em;
     text-align: left;
     text-transform: uppercase;
@@ -262,7 +262,7 @@
     padding: 14px 17px;
     border-bottom: 1px solid #f0f2f5;
     color: #4e5b6f;
-    font-size: 9px;
+    font-size: 12px;
     vertical-align: middle;
 }
 
@@ -300,15 +300,15 @@
     border-radius: 10px;
     background: #eef5ff;
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .participant-name {
     display: block;
     color: #263247;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .participant-email {
@@ -317,7 +317,7 @@
     margin-top: 3px;
     overflow: hidden;
     color: #9aa3b2;
-    font-size: 8px;
+    font-size: 11px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -333,8 +333,8 @@
     gap: 5px;
     padding: 5px 9px;
     border-radius: 999px;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -410,6 +410,7 @@
 ========================================================= */
 
 .action-button {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -420,8 +421,8 @@
     border-radius: 8px;
     background: #f8fbff;
     color: #2563eb;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     text-decoration: none;
     transition: all .18s ease;
 }
@@ -466,13 +467,13 @@
 .empty-title {
     color: #334155;
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .empty-description {
     margin-top: 5px;
     color: #9aa3b2;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -541,7 +542,7 @@
     border-radius: 9px;
     background: #ffffff;
     color: #334155;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
 }
 
@@ -586,7 +587,7 @@
 }
 
 .placement-chip.sistem { background: #eff6ff; color: #1d4ed8; }
-.placement-chip.sekretariat { background: #f5f3ff; color: #6d28d9; }
+.placement-chip.sekretariat { background: #EFF6FF; color: #0F3D7A; }
 .placement-chip.menunggu { background: #fff7ed; color: #c2410c; }
 
 .filter-result-info {

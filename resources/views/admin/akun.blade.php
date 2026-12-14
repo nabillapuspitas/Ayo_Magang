@@ -31,7 +31,7 @@
 .akun-eyebrow {
     color: #2563eb;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -40,7 +40,7 @@
     margin: 4px 0 0;
     color: #0f172a;
     font-size: 24px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .akun-description {
@@ -66,7 +66,7 @@
 .akun-stat-value {
     color: #0f172a;
     font-size: 24px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .akun-stat-label {
@@ -98,13 +98,13 @@
     margin: 0;
     color: #26364f;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .akun-card-subtitle {
     margin: 4px 0 0;
     color: #64748b;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .akun-card-body {
@@ -129,7 +129,7 @@
     border-radius: 9px;
     background: #ffffff;
     color: #334155;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
 }
 
@@ -145,7 +145,7 @@
     justify-content: center;
     border: 1px solid transparent;
     border-radius: 9px;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
@@ -172,7 +172,7 @@
     background: #f8fafc;
     color: #64748b;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     text-align: left;
     white-space: nowrap;
 }
@@ -185,8 +185,9 @@
 }
 
 .akun-name {
+    min-width: 150px;
     color: #0f172a;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .akun-email {
@@ -203,7 +204,7 @@
     white-space: nowrap;
 }
 
-.akun-chip.admin { background: #eef2ff; color: #4338ca; }
+.akun-chip.admin { background: #EFF6FF; color: #0F3D7A; }
 .akun-chip.peserta { background: #f1f5f9; color: #475569; }
 .akun-chip.ok { background: #f0fdf4; color: #15803d; }
 .akun-chip.warn { background: #fff7ed; color: #c2410c; }
@@ -309,7 +310,7 @@
     margin: 0;
     color: #0f172a;
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .akun-modal-text {

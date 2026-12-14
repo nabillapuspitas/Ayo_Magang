@@ -28,6 +28,9 @@
 <script src="{{ asset('build/assets/app-DUr89oQr.js') }}" defer></script>
     
     {{-- Styling utama seluruh halaman dipusatkan di resources/css/app.css. --}}
+    {{-- Design system Ayo Magang (Gambar 15) --}}
+    @include('partials.design-system')
+
     @stack('styles')
 </head>
 
@@ -336,16 +339,15 @@
                 <div class="page-heading">
 
                     <span class="page-kicker">
-                        PORTAL MAGANG
+                        {{ auth()->user()?->isAdmin() ? 'Panel Admin' : 'Portal Peserta' }}
+                        <span aria-hidden="true">&rsaquo;</span>
+                        @yield('page-title', 'Dashboard')
                     </span>
 
                     <h1 class="page-title">
                         @yield('page-title', 'Dashboard')
                     </h1>
 
-                    <span class="page-subtitle">
-                        Diskominfo Kabupaten Grobogan
-                    </span>
 
                 </div>
 

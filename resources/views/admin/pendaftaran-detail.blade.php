@@ -82,8 +82,8 @@
 
 .detail-label {
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
@@ -152,8 +152,8 @@
     gap: 7px;
     margin-bottom: 9px;
     color: #3b82f6;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -171,9 +171,9 @@
     margin: 0;
     color: #1e293b;
     font-size: clamp(25px, 2.5vw, 32px);
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.18;
-    letter-spacing: -.035em;
+    letter-spacing: -0.02em;
 }
 
 .detail-hero-text {
@@ -197,8 +197,8 @@
 
 .detail-hero-id-label {
     color: #94a3b8;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -207,7 +207,7 @@
     margin-top: 5px;
     color: #1e3a8a;
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 /* =========================================================
@@ -279,7 +279,7 @@
     justify-content: center;
     border-radius: 13px;
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .detail-status-icon.waiting {
@@ -298,8 +298,8 @@
 }
 
 .detail-status-icon.completed {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .detail-status-icon.rejected {
@@ -309,8 +309,8 @@
 
 .detail-status-label {
     color: #94a3b8;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -319,7 +319,7 @@
     margin-top: 3px;
     color: #243247;
     font-size: 16px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .detail-status-description {
@@ -333,8 +333,8 @@
     flex-shrink: 0;
     padding: 7px 12px;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -354,8 +354,8 @@
 }
 
 .detail-status-pill.completed {
-    background: #eef2ff;
-    color: #4338ca;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .detail-status-pill.rejected {
@@ -402,14 +402,14 @@
 .detail-card-title {
     margin: 0;
     color: #26364f;
-    font-size: 14px;
-    font-weight: 850;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .detail-card-subtitle {
     margin: 4px 0 0;
     color: #94a3b8;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.6;
 }
 
@@ -443,8 +443,8 @@
 
 .detail-data-label {
     color: #98a2b3;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .055em;
     text-transform: uppercase;
 }
@@ -473,7 +473,7 @@
     margin-top: 0;
     color: #26364f;
     font-size: 13px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .detail-note-text {
@@ -508,8 +508,8 @@
     border-radius: 12px;
     background: #fef2f2;
     color: #dc2626;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .detail-document-info {
@@ -520,13 +520,13 @@
 .detail-document-title {
     color: #334155;
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .detail-document-description {
     margin-top: 4px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .detail-document-link {
@@ -541,7 +541,7 @@
     background: #eff6ff;
     color: #2563eb;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     transition: .2s ease;
 }
@@ -581,7 +581,7 @@
     margin: 0;
     color: #26364f;
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .detail-verification-description,
@@ -601,7 +601,7 @@
     margin-bottom: 8px;
     color: #334155;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .detail-form-select,
@@ -611,7 +611,7 @@
     border-radius: 10px;
     background: #ffffff;
     color: #334155;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
     transition:
         border-color .2s ease,
@@ -641,7 +641,7 @@
 .detail-form-hint {
     margin-top: 6px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -675,14 +675,10 @@
     border: 0;
     border-radius: 10px;
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
     color: #ffffff;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     box-shadow:
         0 8px 18px rgba(37, 99, 235, .15);
@@ -723,7 +719,7 @@
     margin-top: 26px;
     text-align: center;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* =========================================================
@@ -879,7 +875,7 @@
     margin-bottom: 4px;
     color: #334155;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .detail-history-text {
@@ -890,7 +886,7 @@
 
 .detail-history-text strong {
     color: #334155;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .detail-history-id {
@@ -916,7 +912,7 @@
 .detail-history-id strong {
     color: #2563eb;
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 
@@ -944,12 +940,12 @@
     margin-top: 8px;
     padding: 4px 10px;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .detail-placement-badge.sistem { background: #eff6ff; color: #1d4ed8; }
-.detail-placement-badge.sekretariat { background: #f5f3ff; color: #6d28d9; }
+.detail-placement-badge.sekretariat { background: #EFF6FF; color: #0F3D7A; }
 .detail-placement-badge.menunggu { background: #fff7ed; color: #c2410c; }
 
 .detail-alert-inline {
@@ -970,7 +966,7 @@
     border-radius: 10px;
     background: #f8fafc;
     color: #334155;
-    font-family: inherit;
+    font-family: var(--ds-font);
     font-size: 12px;
 }
 
@@ -997,7 +993,7 @@
 
 .detail-file-row a {
     color: #15803d;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -1046,8 +1042,8 @@
     box-shadow: 0 0 0 2px #bfdbfe;
 }
 
-.detail-timeline-title { color: #334155; font-size: 12px; font-weight: 800; }
-.detail-timeline-meta { margin-top: 2px; color: #94a3b8; font-size: 10px; }
+.detail-timeline-title { color: #334155; font-size: 12px; font-weight: 700; }
+.detail-timeline-meta { margin-top: 2px; color: #94a3b8; font-size: 12px; }
 
 .detail-timeline-text {
     margin-top: 4px;

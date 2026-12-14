@@ -12,6 +12,8 @@
     
     <title>Reset Password - Portal Magang Diskominfo</title>
 
+    @include('partials.design-system')
+
     <style>
         :root {
             --blue: #2563eb;
@@ -37,14 +39,7 @@
         }
 
         body {
-            font-family:
-                Inter,
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
+            font-family: var(--ds-font);
             color: var(--text);
             background:
                 radial-gradient(
@@ -196,20 +191,20 @@
             background: #fff;
             box-shadow: 0 12px 28px rgba(0, 0, 0, .13);
             font-size: 21px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .brand-name {
             font-size: 14px;
             line-height: 1.3;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .brand-region {
             margin-top: 3px;
             color: #bfdbfe;
-            font-size: 8px;
-            font-weight: 800;
+            font-size: 11px;
+            font-weight: 700;
             letter-spacing: .10em;
             text-transform: uppercase;
         }
@@ -228,8 +223,8 @@
             border-radius: 999px;
             color: #dbeafe;
             background: rgba(255, 255, 255, .09);
-            font-size: 8px;
-            font-weight: 800;
+            font-size: 11px;
+            font-weight: 700;
             backdrop-filter: blur(10px);
         }
 
@@ -245,14 +240,14 @@
             margin-top: 20px;
             font-size: clamp(30px, 3.2vw, 43px);
             line-height: 1.06;
-            letter-spacing: -.045em;
-            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .brand-description {
             margin: 17px 0 0;
             color: #dbeafe;
-            font-size: 10.5px;
+            font-size: 12px;
             line-height: 1.8;
         }
 
@@ -267,8 +262,8 @@
             align-items: center;
             gap: 9px;
             color: #e6efff;
-            font-size: 9px;
-            font-weight: 650;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .feature-icon {
@@ -284,7 +279,7 @@
 
         .brand-bottom {
             color: #bfdbfe;
-            font-size: 8px;
+            font-size: 11px;
             line-height: 1.7;
         }
 
@@ -306,8 +301,8 @@
 
         .eyebrow {
             color: var(--blue);
-            font-size: 8.5px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             letter-spacing: .10em;
             text-transform: uppercase;
         }
@@ -317,14 +312,14 @@
             color: var(--text);
             font-size: 32px;
             line-height: 1.1;
-            letter-spacing: -.045em;
-            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .login-description {
             margin: 10px 0 0;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
             line-height: 1.7;
         }
 
@@ -336,7 +331,7 @@
             margin-top: 20px;
             padding: 12px 14px;
             border-radius: 11px;
-            font-size: 9.5px;
+            font-size: 12px;
             line-height: 1.6;
         }
 
@@ -380,8 +375,8 @@
             display: block;
             margin-bottom: 7px;
             color: #334155;
-            font-size: 9px;
-            font-weight: 800;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .input-wrapper {
@@ -421,7 +416,7 @@
             outline: none;
             color: #172033;
             background: #fff;
-            font-size: 10.5px;
+            font-size: 12px;
             line-height: 1.3;
             box-sizing: border-box;
             appearance: none;
@@ -498,8 +493,8 @@
             gap: 8px;
             margin: 0;
             color: #64748b;
-            font-size: 9px;
-            font-weight: 650;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
         }
 
@@ -521,15 +516,11 @@
             border: 0;
             border-radius: 11px;
             color: #fff;
-            background: linear-gradient(
-                135deg,
-                #2563eb,
-                #3b82f6
-            );
+            background: var(--ds-gradient);
             box-shadow:
                 0 13px 30px rgba(37, 99, 235, .20);
-            font-size: 10.5px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
             transition:
                 transform .2s ease,
@@ -567,12 +558,12 @@
             margin-top: 19px;
             text-align: center;
             color: #94a3b8;
-            font-size: 9px;
+            font-size: 12px;
         }
 
         .register-link a {
             color: var(--blue);
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .register-link a:hover {
@@ -586,7 +577,7 @@
             gap: 6px;
             margin-top: 18px;
             color: #94a3b8;
-            font-size: 7.8px;
+            font-size: 11px;
         }
 
         .security-note svg {
@@ -645,7 +636,7 @@
             }
 
             .brand-description {
-                font-size: 10px;
+                font-size: 12px;
             }
 
             .brand-features {

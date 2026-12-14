@@ -25,7 +25,7 @@
         ),
         radial-gradient(
             circle at 100% 0%,
-            rgba(99, 102, 241, .055),
+            rgba(37, 99, 235, .055),
             transparent 25%
         ),
         linear-gradient(
@@ -106,7 +106,7 @@
         ),
         radial-gradient(
             circle at 72% 120%,
-            rgba(99, 102, 241, .10),
+            rgba(37, 99, 235, .10),
             transparent 28%
         ),
         linear-gradient(
@@ -149,7 +149,7 @@
 
     border-radius: 50%;
 
-    background: rgba(99, 102, 241, .05);
+    background: rgba(37, 99, 235, .05);
 }
 
 .division-hero-content {
@@ -169,7 +169,7 @@
     color: #2563eb;
 
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 700;
 
     letter-spacing: .13em;
     text-transform: uppercase;
@@ -195,9 +195,9 @@
     font-size: clamp(30px, 3vw, 42px);
     line-height: 1.12;
 
-    font-weight: 900;
+    font-weight: 700;
 
-    letter-spacing: -.045em;
+    letter-spacing: -0.02em;
 }
 
 .division-hero-description {
@@ -263,7 +263,7 @@
     color: #1e3a8a;
 
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .division-info-text {
@@ -277,7 +277,7 @@
 
 .division-info-text strong {
     color: #2563eb;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 
@@ -303,9 +303,9 @@
     font-size: 22px;
     line-height: 1.25;
 
-    font-weight: 900;
+    font-weight: 700;
 
-    letter-spacing: -.025em;
+    letter-spacing: -0.02em;
 }
 
 .division-section-subtitle {
@@ -330,7 +330,7 @@
     color: #2563eb;
 
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 
     white-space: nowrap;
 }
@@ -393,12 +393,7 @@
     height: 5px;
 
     background:
-        linear-gradient(
-            90deg,
-            #2563eb 0%,
-            #4f46e5 50%,
-            #60a5fa 100%
-        );
+        var(--ds-gradient);
 }
 
 
@@ -448,7 +443,7 @@
         linear-gradient(
             135deg,
             #edf5ff,
-            #eef2ff
+            #EFF6FF
         );
 
     color: #2563eb;
@@ -477,7 +472,7 @@
     font-size: 18px;
     line-height: 1.35;
 
-    font-weight: 900;
+    font-weight: 700;
 
     letter-spacing: -.02em;
 
@@ -496,7 +491,7 @@
     color: #2563eb;
 
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 
@@ -518,7 +513,7 @@
     color: #059669;
 
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .division-status-dot {
@@ -578,7 +573,7 @@
     color: #2563eb;
 
     font-size: 13px;
-    font-weight: 850;
+    font-weight: 700;
 
     text-decoration: none;
 
@@ -642,7 +637,7 @@
         linear-gradient(
             135deg,
             #edf5ff,
-            #eef2ff
+            #EFF6FF
         );
 
     color: #2563eb;
@@ -659,9 +654,9 @@
     color: #172033;
 
     font-size: 21px;
-    font-weight: 900;
+    font-weight: 700;
 
-    letter-spacing: -.025em;
+    letter-spacing: -0.02em;
 }
 
 .division-empty-description {
@@ -817,7 +812,7 @@
     }
 
     .division-card-category {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .division-card-body {

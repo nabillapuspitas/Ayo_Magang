@@ -15,6 +15,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    @include('partials.design-system')
+
     <style>
         /* =========================================================
            DESIGN TOKENS
@@ -68,7 +70,7 @@
 
         body {
             margin: 0;
-            font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: var(--ds-font);
             font-size: 15px;
             line-height: 1.65;
             color: var(--ink);
@@ -128,7 +130,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(180deg, #3b82f6, #2563eb);
+            background: var(--ds-gradient);
             color: #fff;
             box-shadow: var(--shadow-blue), inset 0 1px 0 rgba(255, 255, 255, .18);
         }
@@ -221,7 +223,7 @@
             border-radius: 11px;
             background: linear-gradient(145deg, #3b82f6, #1d4ed8);
             color: #fff;
-            font-weight: 800;
+            font-weight: 700;
             box-shadow: 0 6px 16px rgba(37, 99, 235, .3), inset 0 1px 0 rgba(255, 255, 255, .25);
         }
 
@@ -370,9 +372,9 @@
             margin: 0;
             max-width: 760px;
             font-size: clamp(28px, 4.2vw, 44px);
-            font-weight: 800;
+            font-weight: 700;
             line-height: 1.1;
-            letter-spacing: -.03em;
+            letter-spacing: -0.02em;
         }
 
         .hero-description {
@@ -843,7 +845,7 @@
         .section-title {
             margin: 0;
             font-size: 24px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -.02em;
         }
 
@@ -988,7 +990,7 @@
         .cta h2 {
             margin: 0;
             font-size: 22px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -.02em;
         }
 
@@ -1408,7 +1410,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
                 <span>
                     Ada pertanyaan? Lihat bagian
-                    <a href="{{ route('home') }}#faq" style="color:var(--blue-600);font-weight:600;">FAQ</a>
+                    <a href="{{ route('home') }}#faq" style="color:var(--blue-600);font-weight: 600;">FAQ</a>
                     di beranda.
                 </span>
             </div>
