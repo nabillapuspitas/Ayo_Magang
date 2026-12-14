@@ -89,26 +89,8 @@
                 </div>
 
 
-                <div class="md-hero-profile-wrap">
-
-                    <div class="md-hero-profile">
-
-                        {{
-                            strtoupper(
-                                substr(
-                                    $user->name ?? 'M',
-                                    0,
-                                    1
-                                )
-                            )
-                        }}
-
-                    </div>
-
-                    <div class="md-hero-type">
-                        {{ $user->jenisPesertaLabel() }}
-                    </div>
-
+                <div class="md-hero-profile-wrap ds-welcome-art">
+                    @include('partials.ilustrasi-magang')
                 </div>
 
             </div>

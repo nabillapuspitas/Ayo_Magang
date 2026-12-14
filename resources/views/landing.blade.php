@@ -2386,40 +2386,8 @@ a.footer-information-card {
 
                         @else
 
-                            <div class="hero-empty">
-
-                                <div>
-
-                                    <div class="hero-empty-icon">
-
-                                        <svg
-                                            width="34"
-                                            height="34"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="1.7"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <path d="M3 21h18"/>
-                                            <path d="M5 21V8l7-5 7 5v13"/>
-                                            <path d="M9 21v-5h6v5"/>
-                                        </svg>
-
-                                    </div>
-
-                                    <strong>
-                                        Program Magang Diskominfo
-                                    </strong>
-
-                                    <p style="margin-top:7px;font-size:12px;">
-                                        Informasi program dan divisi
-                                        tersedia di portal ini.
-                                    </p>
-
-                                </div>
-
+                            <div class="hero-empty hero-empty-art">
+                                @include('partials.ilustrasi-magang')
                             </div>
 
                         @endif

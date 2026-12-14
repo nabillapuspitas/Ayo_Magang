@@ -860,4 +860,447 @@ body {
     padding-top: 0 !important;
 }
 
+
+/* =========================================================
+   GAYA BARU (referensi Learnthru) DENGAN PALET AYO MAGANG
+   - sidebar terang, kanvas abu kebiruan lembut
+   - kartu putih tanpa garis tepi, bayangan halus, radius 18px
+   - banner sambutan dengan ilustrasi
+   - kartu statistik dashboard berwarna gradasi biru
+   - tabel bersih
+========================================================= */
+
+:root {
+    --ds-canvas: #EEF2F9;
+    --ds-card-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px rgba(15, 23, 42, .05);
+    --ds-card-radius: 18px;
+}
+
+/* ---------- Kanvas ---------- */
+body:has(.app-shell),
+.app-shell,
+.app-shell .main-wrapper {
+    background: var(--ds-canvas) !important;
+}
+
+/* ---------- Sidebar terang ---------- */
+.app-shell .sidebar {
+    background: #FFFFFF !important;
+    border-right: 0 !important;
+    box-shadow: 1px 0 0 #E6EBF3, 8px 0 30px rgba(15, 23, 42, .03);
+    color: var(--ds-ink-2);
+}
+
+.app-shell .sidebar-brand {
+    border-bottom: 0 !important;
+}
+
+.app-shell .sidebar .brand-title {
+    color: var(--ds-ink) !important;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.app-shell .sidebar .brand-subtitle {
+    color: var(--ds-muted) !important;
+}
+
+.app-shell .brand-status {
+    border-color: #FFFFFF !important;
+}
+
+.app-shell .nav-section-title {
+    color: #94A3B8 !important;
+}
+
+.app-shell .nav-link {
+    position: relative;
+    color: #64748B !important;
+    font-weight: 500;
+    background: transparent;
+    box-shadow: none !important;
+}
+
+.app-shell .nav-link .nav-icon {
+    color: #94A3B8 !important;
+}
+
+.app-shell .nav-link:hover {
+    background: #F4F7FC !important;
+    color: var(--ds-ink) !important;
+}
+
+.app-shell .nav-link:hover .nav-icon {
+    color: var(--ds-primary) !important;
+}
+
+.app-shell .nav-link.active {
+    background: #EEF4FF !important;
+    color: var(--ds-primary) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+.app-shell .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--ds-primary);
+}
+
+.app-shell .nav-link.active .nav-icon {
+    color: var(--ds-primary) !important;
+}
+
+.app-shell .nav-badge {
+    background: var(--ds-primary) !important;
+    color: #FFFFFF !important;
+}
+
+.app-shell .sidebar-footer {
+    border-top: 0 !important;
+}
+
+.app-shell .sidebar-user-card {
+    background: #F6F8FC !important;
+    border: 0 !important;
+}
+
+.app-shell .sidebar-user-name {
+    color: var(--ds-ink) !important;
+}
+
+.app-shell .sidebar-user-role {
+    color: var(--ds-muted) !important;
+}
+
+.app-shell .user-card-arrow {
+    color: #CBD5E1 !important;
+}
+
+.app-shell .btn-logout {
+    border: 1px solid #E6EBF3 !important;
+    color: var(--ds-muted) !important;
+    background: #FFFFFF !important;
+}
+
+.app-shell .btn-logout:hover {
+    background: #FEF2F2 !important;
+    border-color: #FECACA !important;
+    color: var(--ds-danger) !important;
+}
+
+/* Kartu bantuan di sidebar peserta */
+.sidebar-help {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #EEF4FF 0%, #F8FAFF 100%);
+    color: var(--ds-ink);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s;
+}
+
+.sidebar-help:hover {
+    background: #E5EEFF;
+}
+
+.sidebar-help-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--ds-gradient);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, .25);
+}
+
+.sidebar-help strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar-help span:last-child {
+    color: var(--ds-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ---------- Topbar menyatu dengan kanvas ---------- */
+.app-shell .topbar {
+    background: rgba(238, 242, 249, .85) !important;
+    border-bottom: 0 !important;
+}
+
+.topbar-date {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: var(--ds-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--ds-card-shadow);
+}
+
+.app-shell .notification-button,
+.app-shell .topbar .avatar {
+    background: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: var(--ds-card-shadow);
+}
+
+.app-shell .topbar-divider {
+    display: none !important;
+}
+
+.app-shell .topbar-user {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .topbar-date {
+        display: none;
+    }
+}
+
+/* ---------- Kartu: putih, tanpa garis tepi, bayangan halus ---------- */
+.akun-card, .alumni-card, .alumni-filter-section, .detail-card, .detail-completed,
+.detail-quick-card, .division-card, .division-info, .laporan-card, .laporan-peserta-card,
+.notification-card, .pendaftaran-card, .premium-card, .profile-form-card, .profile-summary,
+.registration-form-card, .registration-selected, .status-card, .md-card, .md-notification,
+.akun-stat, .alumni-summary-card, .division-stat-card, .laporan-stat-card,
+.notification-summary-card, .stat-card, .status-summary-card, .detail-status-card,
+.notification-status, .notification-item {
+    border-color: transparent !important;
+    border-radius: var(--ds-card-radius) !important;
+    box-shadow: var(--ds-card-shadow) !important;
+}
+
+/* garis aksen warna di atas kartu dihilangkan agar tenang */
+.division-accent,
+.registration-form-card::before,
+.profile-form-card::before {
+    display: none !important;
+}
+
+/* ---------- Banner sambutan dengan ilustrasi ---------- */
+.dashboard-page .welcome-card,
+.md-dashboard .md-hero {
+    position: relative !important;
+    overflow: hidden !important;
+    margin-bottom: 24px !important;
+    padding: 28px 32px !important;
+    border: 0 !important;
+    border-radius: 22px !important;
+    background: #FFFFFF !important;
+    box-shadow: var(--ds-card-shadow) !important;
+}
+
+.dashboard-page .welcome-card-inner,
+.md-dashboard .md-hero-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+}
+
+.dashboard-page .welcome-title,
+.md-dashboard .md-hero-title {
+    color: var(--ds-ink) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+}
+
+.dashboard-page .welcome-text,
+.md-dashboard .md-hero-description {
+    max-width: 520px !important;
+}
+
+.ds-welcome-art {
+    width: 260px !important;
+    height: auto !important;
+    flex-shrink: 0;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    display: block !important;
+}
+
+.ds-illustration {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+}
+
+@media (max-width: 768px) {
+    .ds-welcome-art {
+        display: none !important;
+    }
+}
+
+/* ---------- Kartu statistik dashboard berwarna ---------- */
+.stat-card-premium,
+.md-stat-grid > * {
+    color: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: 0 12px 26px -12px rgba(15, 61, 122, .45) !important;
+}
+
+.stat-card-premium:nth-child(5n+1), .md-stat-grid > *:nth-child(3n+1) { background: linear-gradient(135deg, #0F3D7A, #2563EB) !important; }
+.stat-card-premium:nth-child(5n+2), .md-stat-grid > *:nth-child(3n+2) { background: linear-gradient(135deg, #1D4ED8, #60A5FA) !important; }
+.stat-card-premium:nth-child(5n+3), .md-stat-grid > *:nth-child(3n+3) { background: linear-gradient(135deg, #0369A1, #38BDF8) !important; }
+.stat-card-premium:nth-child(5n+4) { background: linear-gradient(135deg, #1E3A8A, #3B82F6) !important; }
+.stat-card-premium:nth-child(5n+5) { background: linear-gradient(135deg, #334155, #64748B) !important; }
+
+.stat-card-premium *,
+.md-stat-grid > * * {
+    color: #FFFFFF !important;
+}
+
+.stat-card-premium [class*="icon"],
+.md-stat-grid > * [class*="icon"] {
+    background: rgba(255, 255, 255, .18) !important;
+    border-color: transparent !important;
+}
+
+.stat-card-premium [class*="pill"],
+.stat-card-premium [class*="badge"],
+.md-stat-grid > * [class*="badge"] {
+    background: rgba(255, 255, 255, .2) !important;
+    border-color: transparent !important;
+}
+
+.md-stat-grid > * [class*="helper"],
+.md-stat-grid > * [class*="label"],
+.stat-card-premium .stat-label {
+    color: rgba(255, 255, 255, .85) !important;
+}
+
+.stat-card-premium::before, .stat-card-premium::after,
+.md-stat-grid > *::before, .md-stat-grid > *::after {
+    display: none !important;
+}
+
+/* ---------- Tabel bersih ---------- */
+.akun-table, .laporan-table, .pendaftaran-table, .premium-table, .app-shell .table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.akun-table thead th, .laporan-table thead th, .pendaftaran-table thead th,
+.premium-table thead th, .app-shell .table thead th {
+    background: #F5F7FB !important;
+    color: #64748B !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    border-bottom: 0 !important;
+}
+
+.akun-table thead th:first-child, .laporan-table thead th:first-child,
+.pendaftaran-table thead th:first-child, .premium-table thead th:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.akun-table thead th:last-child, .laporan-table thead th:last-child,
+.pendaftaran-table thead th:last-child, .premium-table thead th:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.akun-table tbody td, .laporan-table tbody td, .pendaftaran-table tbody td,
+.premium-table tbody td, .app-shell .table tbody td {
+    border-top: 0 !important;
+    border-bottom: 1px solid #EEF1F6 !important;
+    font-size: 13.5px !important;
+}
+
+.akun-table tbody tr:last-child td, .laporan-table tbody tr:last-child td,
+.pendaftaran-table tbody tr:last-child td, .premium-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.akun-table tbody tr:hover td, .laporan-table tbody tr:hover td,
+.pendaftaran-table tbody tr:hover td, .premium-table tbody tr:hover td {
+    background: #F8FAFF !important;
+}
+
+.table-container, .premium-table-wrap {
+    padding: 4px 16px 12px;
+}
+
+/* ---------- Kolom isian: latar lembut seperti kotak cari referensi ---------- */
+.app-shell input[type="text"], .app-shell input[type="search"], .app-shell input[type="email"],
+.app-shell input[type="password"], .app-shell input[type="date"], .app-shell input[type="number"],
+.app-shell input[type="tel"], .app-shell select, .app-shell textarea {
+    border-radius: 12px !important;
+}
+
+/* ---------- Halaman publik: kartu konsisten ---------- */
+.landing .stat-card,
+.landing .division-card,
+.landing .benefit-card,
+.landing .process-card {
+    border-color: transparent !important;
+    box-shadow: var(--ds-card-shadow) !important;
+}
+
+
+/* Tanggal sudah tampil di topbar */
+.laporan-hero .laporan-date {
+    display: none !important;
+}
+
+.akun-table-wrap,
+.laporan-table-wrapper {
+    padding: 0 8px 8px;
+}
+
+/* Ilustrasi di beranda bila divisi belum punya foto */
+.hero-empty-art {
+    display: grid !important;
+    place-items: center !important;
+    padding: 32px !important;
+    background: linear-gradient(160deg, #EEF4FF 0%, #FFFFFF 100%) !important;
+}
+
+.hero-empty-art .ds-illustration {
+    max-width: 380px !important;
+}
+
+/* Tabel akun lebih ringkas agar muat */
+.akun-table th,
+.akun-table td {
+    padding: 11px 10px !important;
+}
+
+.akun-grid {
+    grid-template-columns: minmax(0, 1fr) 300px !important;
+}
+
+.hero-image-frame:has(.hero-empty-art)::before,
+.hero-image-frame:has(.hero-empty-art)::after {
+    display: none !important;
+}
+
+.hero-image-frame:has(.hero-empty-art) {
+    background: linear-gradient(160deg, #EEF4FF 0%, #FFFFFF 100%) !important;
+}
 </style>

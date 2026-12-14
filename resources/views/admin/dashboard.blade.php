@@ -840,18 +840,8 @@
             </div>
 
 
-            <div class="welcome-profile">
-
-                {{
-                    strtoupper(
-                        substr(
-                            $user->name ?? 'A',
-                            0,
-                            1
-                        )
-                    )
-                }}
-
+            <div class="welcome-profile ds-welcome-art">
+                @include('partials.ilustrasi-magang')
             </div>
 
         </div>
