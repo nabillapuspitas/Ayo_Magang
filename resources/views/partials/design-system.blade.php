@@ -742,4 +742,122 @@ body {
     }
 }
 
+
+/* =========================================================
+   TANPA JUDUL DOBEL
+   ---------------------------------------------------------
+   Judul halaman & breadcrumb sudah tampil di header atas
+   (topbar). Di dalam halaman cukup kalimat keterangan
+   singkat + tombol aksi.
+========================================================= */
+
+/* Judul dan label kecil di dalam halaman disembunyikan */
+.division-header .division-title,
+.division-header .division-eyebrow,
+.laporan-hero .laporan-title,
+.laporan-hero .laporan-eyebrow,
+.notification-header .notification-title,
+.notification-header .notification-eyebrow,
+.notification-hero .notification-title,
+.notification-hero .notification-eyebrow,
+.akun-hero .akun-title,
+.akun-hero .akun-eyebrow,
+.detail-page .detail-hero-title,
+.detail-page .detail-hero-eyebrow,
+.division-page .division-hero-title,
+.division-page .division-hero-label,
+.registration-header .registration-title,
+.registration-header .registration-eyebrow,
+.profile-hero .profile-title,
+.profile-hero .profile-eyebrow,
+.status-header .status-title,
+.status-header .status-eyebrow,
+.pendaftaran-header .pendaftaran-title,
+.pendaftaran-header .pendaftaran-eyebrow,
+.alumni-hero .alumni-hero-title,
+.alumni-hero .alumni-hero-eyebrow,
+.dashboard-header .dashboard-title,
+.dashboard-header .dashboard-eyebrow,
+.md-hero .md-overline,
+.detail-breadcrumb,
+.division-breadcrumb,
+.notification-breadcrumb,
+.profile-breadcrumb,
+.registration-breadcrumb,
+.detail-topbar > .detail-label {
+    display: none !important;
+}
+
+/* Keterangan halaman: satu baris tenang di paling atas */
+.division-description,
+.laporan-description,
+.notification-subtitle,
+.notification-description,
+.akun-description,
+.detail-hero-text,
+.division-hero-description,
+.registration-description,
+.profile-description,
+.status-subtitle,
+.pendaftaran-description,
+.alumni-hero-description,
+.dashboard-description {
+    margin: 0 !important;
+    color: var(--ds-muted) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+/* Header jadi baris ringkas: keterangan di kiri, tombol di kanan */
+.division-header,
+.laporan-hero,
+.notification-header,
+.akun-hero,
+.detail-page .detail-hero,
+.division-page .division-hero,
+.registration-header,
+.profile-hero,
+.status-header,
+.pendaftaran-header,
+.alumni-hero,
+.dashboard-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px 20px !important;
+    margin: 0 0 20px !important;
+}
+
+/* Jarak atas halaman tidak dobel (layout sudah memberi jarak) */
+.division-page,
+.laporan-page,
+.notification-page,
+.akun-page,
+.detail-page,
+.registration-page,
+.profile-page,
+.status-page,
+.pendaftaran-page,
+.alumni-page,
+.dashboard-page,
+.detail-division-page,
+.md-dashboard {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    min-height: 0 !important;
+}
+
+.division-container,
+.notification-container,
+.status-container,
+.registration-container,
+.detail-container,
+.laporan-container,
+.akun-container,
+.md-container {
+    padding-top: 0 !important;
+}
+
 </style>
