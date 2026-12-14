@@ -2395,21 +2395,7 @@ a.footer-information-card {
                     </div>
 
 
-                    @if($heroDivision)
 
-                        <div class="hero-floating">
-
-                            <div class="hero-floating-label">
-                                Divisi tersedia
-                            </div>
-
-                            <div class="hero-floating-value">
-                                {{ $heroDivision->name }}
-                            </div>
-
-                        </div>
-
-                    @endif
 
                 </div>
 
@@ -2516,6 +2502,48 @@ a.footer-information-card {
 
             </div>
 
+        </section>
+
+
+        {{-- =====================================================
+             PITA BERJALAN: DIVISI & KEUNGGULAN
+        ====================================================== --}}
+        @php
+            $pita = collect($divisions)->map(fn ($d) => ['ikon' => 'divisi', 'teks' => $d->name])
+                ->merge([
+                    ['ikon' => 'cek', 'teks' => 'Penempatan sesuai jurusan'],
+                    ['ikon' => 'surat', 'teks' => 'Surat balasan resmi'],
+                    ['ikon' => 'sertifikat', 'teks' => 'Sertifikat magang'],
+                    ['ikon' => 'notif', 'teks' => 'Notifikasi email & WhatsApp'],
+                ])
+                ->values();
+        @endphp
+
+        <section class="lp-marquee" aria-label="Divisi dan keunggulan program">
+            <div class="lp-marquee-track">
+                @foreach([0, 1] as $salinan)
+                    <ul class="lp-marquee-group" @if($salinan) aria-hidden="true" @endif>
+                        @foreach($pita as $item)
+                            <li class="lp-marquee-item">
+                                <span class="lp-marquee-icon">
+                                    @if($item['ikon'] === 'divisi')
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/></svg>
+                                    @elseif($item['ikon'] === 'cek')
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+                                    @elseif($item['ikon'] === 'surat')
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                                    @elseif($item['ikon'] === 'sertifikat')
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>
+                                    @else
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+                                    @endif
+                                </span>
+                                {{ $item['teks'] }}
+                            </li>
+                        @endforeach
+                    </ul>
+                @endforeach
+            </div>
         </section>
 
 
@@ -5544,3 +5572,5 @@ document
 
     });
 </script>
+
+@include('partials.landing-motion')
