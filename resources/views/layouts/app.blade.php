@@ -1159,5 +1159,7 @@
 
 @stack('scripts')
 
+@include('partials.notifikasi-live')
+
 </body>
 </html>

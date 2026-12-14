@@ -409,6 +409,41 @@ class PerbaikanWebsiteTest extends TestCase
         }
     }
 
+    public function test_notifikasi_live_untuk_popup(): void
+    {
+        $peserta = $this->peserta();
+
+        $lama = Notification::create([
+            'user_id' => $peserta->id, 'type' => 'pendaftaran_status',
+            'title' => 'Lama', 'message' => 'Pesan lama', 'channel' => 'website',
+        ]);
+
+        $this->actingAs($peserta)->getJson(route('notifikasi.live'))
+            ->assertOk()
+            ->assertJson(['unread' => 1, 'latest_id' => $lama->id]);
+
+        Notification::create([
+            'user_id' => $peserta->id, 'type' => 'pendaftaran_status',
+            'title' => 'Status Pendaftaran: Diterima', 'message' => 'Selamat!', 'channel' => 'website',
+        ]);
+
+        // catatan email/WA tidak ikut muncul sebagai pop-up
+        Notification::create([
+            'user_id' => $peserta->id, 'type' => 'konfirmasi_penerimaan',
+            'title' => 'Dikirim ke WA', 'message' => 'x', 'channel' => 'whatsapp', 'read_at' => now(),
+        ]);
+
+        $this->actingAs($peserta)->getJson(route('notifikasi.live', ['after' => $lama->id]))
+            ->assertOk()
+            ->assertJsonPath('unread', 2)
+            ->assertJsonCount(1, 'items')
+            ->assertJsonPath('items.0.title', 'Status Pendaftaran: Diterima');
+
+        $this->getJson(route('notifikasi.live'))->assertOk();
+        auth()->logout();
+        $this->getJson(route('notifikasi.live'))->assertUnauthorized();
+    }
+
     public function test_template_pdf_laporan_bisa_dirender(): void
     {
         $this->kirimPendaftaran($this->peserta());
