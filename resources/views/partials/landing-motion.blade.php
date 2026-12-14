@@ -427,7 +427,8 @@
 
     /* ---------- muncul bertahap di dalam grid ---------- */
     var grupGrid = [
-        '.stats-grid > *',
+        '.lp2-bento > *',
+        '.lp2-steps > .lp2-step',
         '.division-grid > *',
         '.process-grid > .process-item',
         '.benefit-grid > *',
@@ -470,8 +471,14 @@
                 if (!e.isIntersecting) {
                     return;
                 }
-                e.target.classList.add('lp-in');
-                var angka = e.target.querySelector('.stat-number');
+                var el = e.target;
+                el.classList.add('lp-in');
+                /* lepas kelas animasi masuk agar efek hover kartu tetap jalan */
+                setTimeout(function () {
+                    el.classList.remove('lp-stagger', 'lp-in');
+                    el.style.removeProperty('--lp-delay');
+                }, 1400);
+                var angka = el.querySelector('.stat-number');
                 if (angka) { hitung(angka); }
                 pengamat.unobserve(e.target);
             });
@@ -479,7 +486,7 @@
 
         semua.forEach(function (el) { pengamat.observe(el); });
 
-        var alur = document.querySelector('.process-grid');
+        var alur = document.querySelector('.lp2-steps');
         if (alur) {
             new IntersectionObserver(function (entri, obs) {
                 entri.forEach(function (e) {
@@ -492,7 +499,7 @@
         }
     } else {
         semua.forEach(function (el) { el.classList.add('lp-in'); });
-        var alurStatis = document.querySelector('.process-grid');
+        var alurStatis = document.querySelector('.lp2-steps');
         if (alurStatis) { alurStatis.classList.add('lp-line-on'); }
     }
 })();
