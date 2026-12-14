@@ -1,0 +1,838 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Division;
+use App\Models\Notification;
+use App\Models\Pendaftaran;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+
+class PendaftaranController extends Controller
+{
+    /**
+     * =====================================================
+     * FORM PENDAFTARAN MAGANG
+     * =====================================================
+     *
+     * Aturan:
+     *
+     * - Belum pernah mendaftar
+     *      -> boleh daftar
+     *
+     * - Status verifikasi
+     *      -> sedang menunggu verifikasi admin
+     *      -> tidak boleh daftar lagi
+     *
+     * - Status perlu_perbaikan
+     *      -> peserta harus memperbaiki dokumen
+     *      -> tidak boleh daftar baru
+     *
+     * - Status diterima
+     *      -> sedang menjalani magang
+     *      -> tidak boleh daftar lagi
+     *
+     * - Status selesai
+     *      -> boleh daftar lagi
+     *
+     * - Status ditolak
+     *      -> boleh mengajukan kembali
+     *
+     * =====================================================
+     * PENEMPATAN DIVISI
+     * =====================================================
+     *
+     * Peserta tidak memilih divisi secara manual.
+     *
+     * Seluruh pendaftaran masuk melalui Bagian
+     * Kesekretariatan. Setelah proses pendaftaran dan
+     * verifikasi, peserta dapat ditempatkan pada divisi
+     * atau bidang sesuai keputusan pihak Kesekretariatan.
+     */
+    public function create(Request $request): View
+    {
+        $user = Auth::user();
+
+        /*
+         * =====================================================
+         * CEK ROLE
+         * =====================================================
+         */
+
+        if (!$user->isMahasiswa()) {
+            abort(
+                403,
+                'Anda tidak memiliki akses ke halaman pendaftaran.'
+            );
+        }
+
+        /*
+         * =====================================================
+         * PENDAFTARAN TERAKHIR
+         * =====================================================
+         */
+
+        $pendaftaran = $user
+            ->pendaftarans()
+            ->with('division')
+            ->latest()
+            ->first();
+
+        /*
+         * =====================================================
+         * CEK PENDAFTARAN YANG MASIH AKTIF
+         * =====================================================
+         */
+
+        $pendaftaranAktif = $user
+            ->pendaftarans()
+            ->whereIn(
+                'status',
+                [
+                    'verifikasi',
+                    'perlu_perbaikan',
+                    'diterima',
+                ]
+            )
+            ->with('division')
+            ->latest()
+            ->first();
+
+        /*
+         * =====================================================
+         * AMBIL DIVISI AKTIF
+         * =====================================================
+         *
+         * Data tetap dikirim ke view agar halaman dapat
+         * menampilkan informasi Bagian Kesekretariatan.
+         */
+
+        $divisions = Division::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
+        /*
+         * =====================================================
+         * BAGIAN KESEKRETARIATAN
+         * =====================================================
+         *
+         * Hanya divisi ini yang digunakan sebagai tujuan awal
+         * pendaftaran. Peserta tidak dapat memilih divisi lain.
+         */
+
+        $kesekDivision = $divisions
+            ->filter(function ($division) {
+                return stripos(
+                    $division->name ?? '',
+                    'sekretariat'
+                ) !== false;
+            })
+            ->first();
+
+        /*
+         * =====================================================
+         * TAMPILKAN HALAMAN
+         * =====================================================
+         */
+
+        return view(
+            'mahasiswa.pendaftaran',
+            [
+                'user' => $user,
+                'divisions' => $divisions,
+                'pendaftaran' => $pendaftaran,
+                'pendaftaranAktif' => $pendaftaranAktif,
+                'selectedDivision' => $kesekDivision,
+                'kesekDivision' => $kesekDivision,
+            ]
+        );
+    }
+
+
+    /**
+     * =====================================================
+     * SIMPAN PENDAFTARAN MAGANG BARU
+     * =====================================================
+     *
+     * division_id TIDAK diterima dari input pengguna.
+     *
+     * Bagian Kesekretariatan ditentukan langsung dari backend
+     * agar pengguna tidak dapat memanipulasi request dan
+     * memilih divisi lain.
+     */
+    public function store(
+        Request $request
+    ): RedirectResponse {
+        $user = $request->user();
+
+        /*
+         * =====================================================
+         * CEK ROLE
+         * =====================================================
+         */
+
+        if (!$user->isMahasiswa()) {
+            abort(
+                403,
+                'Anda tidak memiliki akses untuk melakukan pendaftaran.'
+            );
+        }
+
+        /*
+         * =====================================================
+         * CEK JENIS PESERTA
+         * =====================================================
+         */
+
+        if (
+            !$user->isPesertaMahasiswa()
+            &&
+            !$user->isSiswaSMK()
+        ) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'jenis_peserta' =>
+                        'Jenis peserta tidak valid. Silakan lengkapi profil terlebih dahulu.',
+                ]);
+        }
+
+        /*
+         * =====================================================
+         * CEK PENDAFTARAN YANG MASIH AKTIF
+         * =====================================================
+         */
+
+        $existingPendaftaran = $user
+            ->pendaftarans()
+            ->whereIn(
+                'status',
+                [
+                    'verifikasi',
+                    'perlu_perbaikan',
+                    'diterima',
+                ]
+            )
+            ->latest()
+            ->first();
+
+        if ($existingPendaftaran) {
+            $message = match (
+                $existingPendaftaran->status
+            ) {
+                'verifikasi' =>
+                    'Anda masih memiliki pendaftaran magang yang sedang menunggu verifikasi admin.',
+
+                'perlu_perbaikan' =>
+                    'Dokumen pendaftaran Anda perlu diperbaiki. Silakan upload ulang dokumen terlebih dahulu.',
+
+                'diterima' =>
+                    'Anda sedang menjalani program magang dan belum dapat melakukan pendaftaran baru.',
+
+                default =>
+                    'Anda masih memiliki pendaftaran magang yang aktif.',
+            };
+
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'pendaftaran' => $message,
+                ]);
+        }
+
+        /*
+         * =====================================================
+         * BAGIAN KESEKRETARIATAN
+         * =====================================================
+         *
+         * Divisi tujuan ditentukan dari backend.
+         * Input division_id dari request tidak digunakan.
+         */
+
+        $division = Division::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get()
+            ->filter(function ($division) {
+                return stripos(
+                    $division->name ?? '',
+                    'sekretariat'
+                ) !== false;
+            })
+            ->first();
+
+        if (!$division) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'pendaftaran' =>
+                        'Bagian Kesekretariatan belum tersedia atau sedang tidak aktif. Silakan hubungi administrator.',
+                ]);
+        }
+
+        /*
+         * =====================================================
+         * VALIDASI UMUM
+         * =====================================================
+         */
+
+        $rules = [
+
+            'no_hp' => [
+                'required',
+                'string',
+                'max:30',
+            ],
+
+            /*
+             * DOKUMEN WAJIB DIISI
+             *
+             * Format:
+             * - PDF
+             * - ZIP
+             * - RAR
+             */
+
+            'surat_pengantar' => [
+                'required',
+                'file',
+                'mimes:pdf,zip,rar',
+                'max:5120',
+            ],
+
+        ];
+
+        /*
+         * =====================================================
+         * VALIDASI MAHASISWA
+         * =====================================================
+         */
+
+        if ($user->isPesertaMahasiswa()) {
+            $rules['nim'] = [
+                'required',
+                'string',
+                'max:50',
+            ];
+
+            $rules['semester'] = [
+                'required',
+                'integer',
+                'min:1',
+                'max:20',
+            ];
+        }
+
+        /*
+         * =====================================================
+         * VALIDASI SISWA SMK
+         * =====================================================
+         */
+
+        if ($user->isSiswaSMK()) {
+            $rules['nisn'] = [
+                'required',
+                'string',
+                'max:50',
+            ];
+
+            $rules['kelas'] = [
+                'required',
+                'string',
+                'max:30',
+            ];
+        }
+
+        /*
+         * =====================================================
+         * PESAN VALIDASI
+         * =====================================================
+         */
+
+        $messages = [
+
+            'nim.required' =>
+                'NIM wajib diisi.',
+
+            'nim.string' =>
+                'NIM harus berupa teks.',
+
+            'nim.max' =>
+                'NIM maksimal 50 karakter.',
+
+            'semester.required' =>
+                'Semester wajib diisi.',
+
+            'semester.integer' =>
+                'Semester harus berupa angka.',
+
+            'semester.min' =>
+                'Semester minimal 1.',
+
+            'semester.max' =>
+                'Semester maksimal 20.',
+
+            'nisn.required' =>
+                'NISN wajib diisi.',
+
+            'nisn.string' =>
+                'NISN harus berupa teks.',
+
+            'nisn.max' =>
+                'NISN maksimal 50 karakter.',
+
+            'kelas.required' =>
+                'Kelas wajib diisi.',
+
+            'kelas.string' =>
+                'Kelas harus berupa teks.',
+
+            'kelas.max' =>
+                'Kelas maksimal 30 karakter.',
+
+            'no_hp.required' =>
+                'Nomor HP wajib diisi.',
+
+            'no_hp.string' =>
+                'Nomor HP tidak valid.',
+
+            'no_hp.max' =>
+                'Nomor HP maksimal 30 karakter.',
+
+            'surat_pengantar.required' =>
+                'Dokumen pendaftaran wajib diunggah.',
+
+            'surat_pengantar.file' =>
+                'File dokumen tidak valid.',
+
+            'surat_pengantar.mimes' =>
+                'Dokumen harus dalam format PDF, ZIP, atau RAR.',
+
+            'surat_pengantar.max' =>
+                'Ukuran dokumen maksimal 5 MB.',
+        ];
+
+        /*
+         * =====================================================
+         * JALANKAN VALIDASI
+         * =====================================================
+         */
+
+        $validated = $request->validate(
+            $rules,
+            $messages
+        );
+
+        /*
+         * =====================================================
+         * UPLOAD DOKUMEN
+         * =====================================================
+         */
+
+        $suratPengantarPath = $request
+            ->file('surat_pengantar')
+            ->store(
+                'surat-pengantar',
+                'public'
+            );
+
+        /*
+         * =====================================================
+         * SIAPKAN DATA PENDAFTARAN
+         * =====================================================
+         */
+
+        $data = [
+
+            'user_id' =>
+                $user->id,
+
+            /*
+             * Selalu menggunakan Bagian Kesekretariatan.
+             * Bukan dari input pengguna.
+             */
+            'division_id' =>
+                $division->id,
+
+            'no_hp' =>
+                $validated['no_hp'],
+
+            'surat_pengantar' =>
+                $suratPengantarPath,
+
+            'status' =>
+                'verifikasi',
+
+            'catatan_admin' =>
+                null,
+
+            'nim' =>
+                null,
+
+            'nisn' =>
+                null,
+
+            'semester' =>
+                null,
+
+            'kelas' =>
+                null,
+
+        ];
+
+        /*
+         * =====================================================
+         * DATA MAHASISWA
+         * =====================================================
+         */
+
+        if ($user->isPesertaMahasiswa()) {
+            $data['nim'] =
+                $validated['nim'];
+
+            $data['semester'] =
+                $validated['semester'];
+        }
+
+        /*
+         * =====================================================
+         * DATA SISWA SMK
+         * =====================================================
+         */
+
+        if ($user->isSiswaSMK()) {
+            $data['nisn'] =
+                $validated['nisn'];
+
+            $data['kelas'] =
+                $validated['kelas'];
+        }
+
+        /*
+         * =====================================================
+         * SIMPAN DATABASE + NOTIFIKASI
+         * =====================================================
+         */
+
+        try {
+            DB::transaction(
+                function () use (
+                    $data,
+                    $user,
+                    $division
+                ) {
+                    $pendaftaran = Pendaftaran::create(
+                        $data
+                    );
+
+                    $admins = User::query()
+                        ->where(
+                            'role',
+                            'admin'
+                        )
+                        ->get();
+
+                    $jenisPeserta =
+                        $user->isSiswaSMK()
+                            ? 'Siswa SMK'
+                            : 'Mahasiswa';
+
+                    foreach ($admins as $admin) {
+                        Notification::create([
+
+                            'user_id' =>
+                                $admin->id,
+
+                            'type' =>
+                                'pendaftaran_baru',
+
+                            'title' =>
+                                'Pendaftaran Magang Baru',
+
+                            'message' =>
+                                $user->name .
+                                ' (' .
+                                $jenisPeserta .
+                                ') mengirim pendaftaran magang melalui Bagian "' .
+                                $division->name .
+                                '". Penempatan divisi peserta akan ditentukan oleh pihak Kesekretariatan.',
+
+                            'related_id' =>
+                                $pendaftaran->id,
+
+                            'related_type' =>
+                                Pendaftaran::class,
+
+                            'read_at' =>
+                                null,
+
+                        ]);
+                    }
+                }
+            );
+        } catch (\Throwable $e) {
+            Storage::disk('public')
+                ->delete(
+                    $suratPengantarPath
+                );
+
+            throw $e;
+        }
+
+        /*
+         * =====================================================
+         * REDIRECT
+         * =====================================================
+         */
+
+        return redirect()
+            ->route(
+                'mahasiswa.status'
+            )
+            ->with(
+                'success',
+                'Pendaftaran magang berhasil dikirim melalui Bagian Kesekretariatan dan sedang menunggu verifikasi admin. Penempatan divisi akan ditentukan kemudian oleh pihak Kesekretariatan.'
+            );
+    }
+
+
+    /**
+     * =====================================================
+     * KIRIM ULANG DOKUMEN PERBAIKAN
+     * =====================================================
+     *
+     * Alur:
+     *
+     * perlu_perbaikan
+     *        ↓
+     * peserta upload ulang dokumen
+     *        ↓
+     * verifikasi
+     */
+    public function kirimUlangPerbaikan(
+        Request $request,
+        Pendaftaran $pendaftaran
+    ): RedirectResponse {
+
+        $user = $request->user();
+
+        /*
+         * =====================================================
+         * CEK PEMILIK PENDAFTARAN
+         * =====================================================
+         */
+
+        if ($pendaftaran->user_id !== $user->id) {
+            abort(
+                403,
+                'Anda tidak memiliki akses untuk memperbarui pendaftaran ini.'
+            );
+        }
+
+        /*
+         * =====================================================
+         * CEK STATUS
+         * =====================================================
+         */
+
+        if ($pendaftaran->status !== 'perlu_perbaikan') {
+            return redirect()
+                ->route(
+                    'mahasiswa.status'
+                )
+                ->with(
+                    'error',
+                    'Dokumen hanya dapat diperbaiki ketika admin meminta perbaikan.'
+                );
+        }
+
+        /*
+         * =====================================================
+         * VALIDASI DOKUMEN
+         * =====================================================
+         */
+
+        $request->validate(
+            [
+                'surat_pengantar' => [
+                    'required',
+                    'file',
+                    'mimes:pdf,zip,rar',
+                    'max:5120',
+                ],
+            ],
+            [
+                'surat_pengantar.required' =>
+                    'Dokumen perbaikan wajib diunggah.',
+
+                'surat_pengantar.file' =>
+                    'File dokumen tidak valid.',
+
+                'surat_pengantar.mimes' =>
+                    'Dokumen harus dalam format PDF, ZIP, atau RAR.',
+
+                'surat_pengantar.max' =>
+                    'Ukuran dokumen maksimal 5 MB.',
+            ]
+        );
+
+        /*
+         * =====================================================
+         * SIMPAN PATH DOKUMEN LAMA
+         * =====================================================
+         */
+
+        $dokumenLama =
+            $pendaftaran->surat_pengantar;
+
+        /*
+         * =====================================================
+         * UPLOAD DOKUMEN BARU
+         * =====================================================
+         */
+
+        $dokumenBaru = $request
+            ->file('surat_pengantar')
+            ->store(
+                'surat-pengantar',
+                'public'
+            );
+
+        try {
+            DB::transaction(
+                function () use (
+                    $pendaftaran,
+                    $dokumenBaru,
+                    $user
+                ) {
+
+                    /*
+                     * =================================================
+                     * UPDATE PENDAFTARAN
+                     * =================================================
+                     */
+
+                    $pendaftaran->update([
+
+                        'surat_pengantar' =>
+                            $dokumenBaru,
+
+                        'status' =>
+                            'verifikasi',
+
+                        'catatan_admin' =>
+                            null,
+
+                    ]);
+
+                    /*
+                     * =================================================
+                     * NOTIFIKASI ADMIN
+                     * =================================================
+                     */
+
+                    $admins = User::query()
+                        ->where(
+                            'role',
+                            'admin'
+                        )
+                        ->get();
+
+                    foreach ($admins as $admin) {
+                        Notification::create([
+
+                            'user_id' =>
+                                $admin->id,
+
+                            'type' =>
+                                'dokumen_diperbaiki',
+
+                            'title' =>
+                                'Dokumen Pendaftaran Diperbarui',
+
+                            'message' =>
+                                $user->name .
+                                ' telah memperbaiki dan mengirim ulang dokumen pendaftaran magangnya. Silakan lakukan verifikasi kembali.',
+
+                            'related_id' =>
+                                $pendaftaran->id,
+
+                            'related_type' =>
+                                Pendaftaran::class,
+
+                            'read_at' =>
+                                null,
+
+                        ]);
+                    }
+                }
+            );
+        } catch (\Throwable $e) {
+
+            /*
+             * Hapus dokumen baru jika proses gagal.
+             */
+
+            Storage::disk('public')
+                ->delete(
+                    $dokumenBaru
+                );
+
+            throw $e;
+        }
+
+        /*
+         * =====================================================
+         * HAPUS DOKUMEN LAMA
+         * =====================================================
+         */
+
+        if ($dokumenLama) {
+            Storage::disk('public')
+                ->delete(
+                    $dokumenLama
+                );
+        }
+
+        /*
+         * =====================================================
+         * REDIRECT
+         * =====================================================
+         */
+
+        return redirect()
+            ->route(
+                'mahasiswa.status'
+            )
+            ->with(
+                'success',
+                'Dokumen berhasil diperbaiki dan dikirim ulang. Pendaftaran Anda kembali menunggu verifikasi admin.'
+            );
+    }
+
+
+    /**
+     * =====================================================
+     * ALIAS UPDATE DOKUMEN
+     * =====================================================
+     *
+     * Disediakan agar jika masih ada route lama
+     * yang memanggil updateDokumen(), sistem tetap berjalan.
+     */
+    public function updateDokumen(
+        Request $request,
+        Pendaftaran $pendaftaran
+    ): RedirectResponse {
+
+        return $this->kirimUlangPerbaikan(
+            $request,
+            $pendaftaran
+        );
+    }
+}

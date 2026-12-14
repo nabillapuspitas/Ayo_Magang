@@ -1,0 +1,1504 @@
+@extends('layouts.mahasiswa')
+
+@section('title', 'Dashboard Mahasiswa')
+@section('page-title', 'Dashboard')
+
+@section('content')
+
+<div class="md-dashboard" data-dashboard="mahasiswa">
+
+    <div class="md-container">
+
+
+        {{-- =====================================================
+             HERO
+        ====================================================== --}}
+
+        <section class="md-hero md-interactive-surface">
+
+            <div class="md-hero-content">
+
+                <div class="md-hero-main">
+
+                    <div class="md-overline">
+                        <span class="md-overline-dot"></span>
+                        Portal Peserta Magang
+                    </div>
+
+                    <h1 class="md-hero-title">
+                        Selamat datang,
+                        {{ $user->name }}
+                    </h1>
+
+                    <p class="md-hero-description">
+                        Pantau proses pendaftaran magang,
+                        informasi divisi, dan status pengajuan
+                        Anda dari satu dashboard.
+                    </p>
+
+                    <div class="md-hero-actions">
+
+                        <a
+                            href="{{ route('mahasiswa.status') }}"
+                            class="md-hero-button primary"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4l2.5 2"/>
+                            </svg>
+
+                            Pantau Status
+
+                        </a>
+
+
+                        <a
+                            href="{{ route('mahasiswa.divisi') }}"
+                            class="md-hero-button secondary"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M3 21h18"/>
+                                <path d="M5 21V8l7-5 7 5v13"/>
+                                <path d="M9 21v-5h6v5"/>
+                            </svg>
+
+                            Jelajahi Divisi
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="md-hero-profile-wrap">
+
+                    <div class="md-hero-profile">
+
+                        {{
+                            strtoupper(
+                                substr(
+                                    $user->name ?? 'M',
+                                    0,
+                                    1
+                                )
+                            )
+                        }}
+
+                    </div>
+
+                    <div class="md-hero-type">
+                        {{ $user->jenisPesertaLabel() }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {{-- =====================================================
+             NOTIFICATION
+        ====================================================== --}}
+
+        @if($unreadNotificationCount > 0)
+
+            <section class="md-notification md-interactive-surface">
+
+                <div class="md-notification-left">
+
+                    <div class="md-notification-icon">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+                            />
+                            <path d="M10 21h4"/>
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <div class="md-notification-title">
+
+                            Anda memiliki
+                            {{ $unreadNotificationCount }}
+                            notifikasi baru.
+
+                        </div>
+
+                        <div class="md-notification-description">
+
+                            Periksa notifikasi untuk mendapatkan
+                            informasi terbaru mengenai proses magang Anda.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{{ route('mahasiswa.notifikasi') }}"
+                    class="md-notification-button"
+                >
+
+                    Lihat Notifikasi
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M5 12h14"/>
+                        <path d="m13 6 6 6-6 6"/>
+                    </svg>
+
+                </a>
+
+            </section>
+
+        @endif
+
+
+        {{-- =====================================================
+             SUMMARY
+        ====================================================== --}}
+
+        <div class="md-section-header">
+
+            <h2 class="md-section-title">
+                Ringkasan Anda
+            </h2>
+
+            <p class="md-section-description">
+                Kondisi terbaru akun dan pendaftaran Anda.
+            </p>
+
+        </div>
+
+
+        {{-- =====================================================
+             STAT
+        ====================================================== --}}
+
+        <section class="md-stat-grid">
+
+
+            {{-- STATUS --}}
+
+            <div
+                class="md-stat md-stat-primary md-tone-blue"
+            >
+
+                <div class="md-stat-top">
+
+                    <div class="md-stat-icon">
+
+                        @if($pendaftaran)
+
+                            @if($pendaftaran->status === 'diterima')
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="12" r="8"/>
+                                    <path d="m8 12 2.5 2.5L16 9"/>
+                                </svg>
+
+                            @elseif($pendaftaran->status === 'ditolak')
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="12" r="8"/>
+                                    <path d="m9 9 6 6"/>
+                                    <path d="m15 9-6 6"/>
+                                </svg>
+
+                            @else
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="12" r="8"/>
+                                    <path d="M12 8v4l2.5 2"/>
+                                </svg>
+
+                            @endif
+
+                        @else
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 5v14"/>
+                                <path d="M5 12h14"/>
+                            </svg>
+
+                        @endif
+
+                    </div>
+
+
+                    @if($pendaftaran)
+
+                        @if($pendaftaran->status === 'verifikasi')
+
+                            <span class="md-stat-badge">
+                                Sedang Proses
+                            </span>
+
+                        @elseif($pendaftaran->status === 'diterima')
+
+                            <span
+                                class="md-stat-badge md-badge-success"
+                            >
+                                Selesai
+                            </span>
+
+                        @elseif($pendaftaran->status === 'ditolak')
+
+                            <span
+                                class="md-stat-badge md-badge-danger"
+                            >
+                                Selesai
+                            </span>
+
+                        @endif
+
+                    @else
+
+                        <span
+                            class="md-stat-badge md-badge-neutral"
+                        >
+                            Belum
+                        </span>
+
+                    @endif
+
+                </div>
+
+
+                <div class="md-stat-value">
+
+                    @if($pendaftaran)
+
+                        @if($pendaftaran->status === 'verifikasi')
+                            Menunggu
+                        @elseif($pendaftaran->status === 'diterima')
+                            Diterima
+                        @elseif($pendaftaran->status === 'ditolak')
+                            Ditolak
+                        @else
+                            {{ ucfirst($pendaftaran->status) }}
+                        @endif
+
+                    @else
+
+                        Belum Daftar
+
+                    @endif
+
+                </div>
+
+                <div class="md-stat-label">
+                    Status Pendaftaran
+                </div>
+
+                <div class="md-stat-helper">
+                    Klik Pantau Status untuk melihat detail proses.
+                </div>
+
+            </div>
+
+
+            {{-- DIVISI --}}
+
+            <div
+                class="md-stat md-tone-purple"
+            >
+
+                <div class="md-stat-top">
+
+                    <div class="md-stat-icon">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V8l7-5 7 5v13"/>
+                            <path d="M9 21v-5h6v5"/>
+                            <path d="M9 10h.01"/>
+                            <path d="M15 10h.01"/>
+                        </svg>
+
+                    </div>
+
+                    <span class="md-stat-badge">
+                        Divisi
+                    </span>
+
+                </div>
+
+
+                <div class="md-stat-value">
+
+                    @if(
+                        $pendaftaran &&
+                        $pendaftaran->division
+                    )
+
+                        {{ $pendaftaran->division->name }}
+
+                    @else
+
+                        Belum Dipilih
+
+                    @endif
+
+                </div>
+
+                <div class="md-stat-label">
+                    Divisi Magang
+                </div>
+
+                <div class="md-stat-helper">
+                    Posisi yang terkait dengan pengajuan Anda.
+                </div>
+
+            </div>
+
+
+            {{-- NOTIFIKASI --}}
+
+            <div
+                class="md-stat md-tone-blue"
+            >
+
+                <div class="md-stat-top">
+
+                    <div class="md-stat-icon">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+                            />
+                            <path d="M10 21h4"/>
+                        </svg>
+
+                    </div>
+
+
+                    @if($unreadNotificationCount > 0)
+
+                        <span
+                            class="md-stat-badge md-badge-danger"
+                        >
+                            Baru
+                        </span>
+
+                    @else
+
+                        <span
+                            class="md-stat-badge md-badge-success"
+                        >
+                            Terbaca
+                        </span>
+
+                    @endif
+
+                </div>
+
+
+                <div class="md-stat-value">
+                    {{ $unreadNotificationCount }}
+                </div>
+
+                <div class="md-stat-label">
+                    Notifikasi Belum Dibaca
+                </div>
+
+                <div class="md-stat-helper">
+                    Informasi terbaru dari sistem.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {{-- =====================================================
+             MAIN GRID
+        ====================================================== --}}
+
+        <div class="md-main-grid">
+
+
+            {{-- =================================================
+                 LEFT COLUMN
+            ================================================== --}}
+
+            <div>
+
+
+                {{-- INFORMASI PESERTA --}}
+
+                <section class="md-card md-interactive-card">
+
+                    <div class="md-card-header">
+
+                        <div class="md-card-heading">
+
+                            <div class="md-card-heading-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="8" r="3"/>
+                                    <path d="M5 20a7 7 0 0 1 14 0"/>
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="md-card-title">
+                                    Informasi Peserta
+                                </h2>
+
+                                <p class="md-card-description">
+                                    Data yang digunakan dalam proses pendaftaran.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{{ route('mahasiswa.profile') }}"
+                            class="md-card-action"
+                        >
+
+                            Edit Profil
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"/>
+                                <path d="m13 6 6 6-6 6"/>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="md-card-body">
+
+                        <div class="md-profile-grid">
+
+
+                            <div class="md-profile-item">
+
+                                <div class="md-profile-label">
+                                    Jenis Peserta
+                                </div>
+
+                                <div class="md-profile-value">
+                                    {{ $user->jenisPesertaLabel() }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="md-profile-item">
+
+                                <div class="md-profile-label">
+                                    {{ $user->labelNomorIdentitas() }}
+                                </div>
+
+                                <div class="md-profile-value">
+                                    {{ $user->nomorIdentitas() ?? '-' }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="md-profile-item">
+
+                                <div class="md-profile-label">
+                                    {{ $user->labelAsalInstansi() }}
+                                </div>
+
+                                <div class="md-profile-value">
+                                    {{ $user->asal_instansi ?? '-' }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="md-profile-item">
+
+                                <div class="md-profile-label">
+
+                                    @if($user->isSiswaSMK())
+                                        Kelas
+                                    @else
+                                        Semester
+                                    @endif
+
+                                </div>
+
+
+                                <div class="md-profile-value">
+
+                                    @if($user->isSiswaSMK())
+
+                                        {{ $user->kelas ?? '-' }}
+
+                                    @else
+
+                                        {{
+                                            $user->semester
+                                            ? 'Semester ' . $user->semester
+                                            : '-'
+                                        }}
+
+                                    @endif
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                {{-- =================================================
+                     PENDAFTARAN
+                ================================================== --}}
+
+                <section class="md-card md-interactive-card">
+
+                    <div class="md-card-header">
+
+                        <div class="md-card-heading">
+
+                            <div class="md-card-heading-icon green">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="4"
+                                        y="3"
+                                        width="16"
+                                        height="18"
+                                        rx="2"
+                                    />
+                                    <path d="M8 8h8"/>
+                                    <path d="M8 12h8"/>
+                                    <path d="M8 16h5"/>
+                                </svg>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2 class="md-card-title">
+                                    Pendaftaran Magang
+                                </h2>
+
+                                <p class="md-card-description">
+                                    Ringkasan pengajuan magang Anda.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        @if($pendaftaran)
+
+                            <a
+                                href="{{ route('mahasiswa.status') }}"
+                                class="md-card-action"
+                            >
+
+                                Lihat Status
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14"/>
+                                    <path d="m13 6 6 6-6 6"/>
+                                </svg>
+
+                            </a>
+
+                        @endif
+
+                    </div>
+
+
+                    @if($pendaftaran)
+
+                        <div class="md-card-body">
+
+
+                            {{-- STATUS --}}
+
+                            @if($pendaftaran->status === 'verifikasi')
+
+                                <div class="md-application-status waiting">
+
+                                    <div class="md-application-status-icon">
+
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="8"
+                                            />
+                                            <path d="M12 8v4l2.5 2"/>
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <div class="md-application-status-title">
+                                            Pendaftaran sedang diverifikasi
+                                        </div>
+
+                                        <div class="md-application-status-text">
+                                            Admin sedang memeriksa data
+                                            pendaftaran Anda. Silakan
+                                            menunggu informasi selanjutnya.
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                            @elseif($pendaftaran->status === 'diterima')
+
+                                <div class="md-application-status accepted">
+
+                                    <div class="md-application-status-icon">
+
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2.2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="m5 12 4 4L19 6"/>
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <div class="md-application-status-title">
+                                            Pendaftaran diterima
+                                        </div>
+
+                                        <div class="md-application-status-text">
+                                            Selamat! Pendaftaran magang Anda
+                                            telah diterima oleh admin.
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                            @elseif($pendaftaran->status === 'ditolak')
+
+                                <div class="md-application-status rejected">
+
+                                    <div class="md-application-status-icon">
+
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M7 7l10 10"/>
+                                            <path d="M17 7 7 17"/>
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <div class="md-application-status-title">
+                                            Pendaftaran ditolak
+                                        </div>
+
+                                        <div class="md-application-status-text">
+                                            Silakan periksa catatan admin
+                                            untuk mengetahui informasi
+                                            lebih lanjut.
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            @endif
+
+
+                            {{-- DATA --}}
+
+                            <div class="md-application-grid">
+
+
+                                <div class="md-application-item">
+
+                                    <div class="md-application-label">
+                                        {{ $user->labelNomorIdentitas() }}
+                                    </div>
+
+                                    <div class="md-application-value">
+                                        {{ $user->nomorIdentitas() ?? '-' }}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="md-application-item">
+
+                                    <div class="md-application-label">
+
+                                        @if($user->isSiswaSMK())
+                                            Kelas
+                                        @else
+                                            Semester
+                                        @endif
+
+                                    </div>
+
+                                    <div class="md-application-value">
+
+                                        @if($user->isSiswaSMK())
+
+                                            {{ $user->kelas ?? '-' }}
+
+                                        @else
+
+                                            {{
+                                                $user->semester
+                                                ? 'Semester ' . $user->semester
+                                                : '-'
+                                            }}
+
+                                        @endif
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="md-application-item">
+
+                                    <div class="md-application-label">
+                                        No. HP
+                                    </div>
+
+                                    <div class="md-application-value">
+
+                                        {{
+                                            $pendaftaran->no_hp
+                                            ?? $user->no_hp
+                                            ?? '-'
+                                        }}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="md-application-item featured">
+
+                                    <div class="md-application-label">
+                                        Divisi Magang
+                                    </div>
+
+                                    <div class="md-application-value">
+
+                                        {{
+                                            $pendaftaran
+                                                ->division
+                                                ?->name
+                                            ?? '-'
+                                        }}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="md-application-item">
+
+                                    <div class="md-application-label">
+                                        Tanggal Pendaftaran
+                                    </div>
+
+                                    <div class="md-application-value">
+
+                                        {{
+                                            $pendaftaran
+                                                ->created_at
+                                                ?->format('d/m/Y H:i')
+                                            ?? '-'
+                                        }}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="md-application-item">
+
+                                    <div class="md-application-label">
+                                        Status
+                                    </div>
+
+                                    <div
+                                        class="md-application-value md-application-status-value"
+                                    >
+
+                                        @if($pendaftaran->status === 'verifikasi')
+
+                                            <span
+                                                class="md-stat-badge md-badge-warning"
+                                            >
+                                                Menunggu Verifikasi
+                                            </span>
+
+                                        @elseif($pendaftaran->status === 'diterima')
+
+                                            <span
+                                                class="md-stat-badge md-badge-success"
+                                            >
+                                                Diterima
+                                            </span>
+
+                                        @elseif($pendaftaran->status === 'ditolak')
+
+                                            <span
+                                                class="md-stat-badge md-badge-danger"
+                                            >
+                                                Ditolak
+                                            </span>
+
+                                        @else
+
+                                            <span
+                                                class="md-stat-badge md-badge-neutral"
+                                            >
+                                                {{
+                                                    ucfirst(
+                                                        $pendaftaran->status
+                                                    )
+                                                }}
+                                            </span>
+
+                                        @endif
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            {{-- CATATAN ADMIN --}}
+
+                            @if($pendaftaran->catatan_admin)
+
+                                <div class="md-note">
+
+                                    <div class="md-note-head">
+
+                                        <div class="md-note-icon">
+
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.8"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5z"
+                                                />
+                                                <path d="M8 8h8"/>
+                                                <path d="M8 12h6"/>
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="md-note-title">
+                                            Catatan Admin
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="md-note-text">
+                                        {{ $pendaftaran->catatan_admin }}
+                                    </div>
+
+                                </div>
+
+                            @endif
+
+
+                            {{-- ACTION --}}
+
+                            <div class="md-actions">
+
+                                <a
+                                    href="{{ route('mahasiswa.status') }}"
+                                    class="md-action primary"
+                                >
+
+                                    Lihat Status Pendaftaran
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"/>
+                                        <path d="m13 6 6 6-6 6"/>
+                                    </svg>
+
+                                </a>
+
+
+                                <a
+                                    href="{{ route('mahasiswa.notifikasi') }}"
+                                    class="md-action secondary"
+                                >
+                                    Lihat Notifikasi
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                    @else
+
+
+                        {{-- EMPTY STATE --}}
+
+                        <div class="md-empty">
+
+                            <div class="md-empty-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="4"
+                                        y="3"
+                                        width="16"
+                                        height="18"
+                                        rx="2"
+                                    />
+                                    <path d="M8 7h8"/>
+                                    <path d="M8 11h8"/>
+                                    <path d="M8 15h5"/>
+                                </svg>
+
+                            </div>
+
+
+                            <div class="md-empty-title">
+                                Belum Ada Pendaftaran
+                            </div>
+
+
+                            <p class="md-empty-description">
+                                Anda belum memiliki pendaftaran magang.
+                                Mulai dengan melihat informasi divisi
+                                yang tersedia terlebih dahulu.
+                            </p>
+
+
+                            <div class="md-empty-actions">
+
+                                <a
+                                    href="{{ route('mahasiswa.divisi') }}"
+                                    class="md-action secondary"
+                                >
+                                    Lihat Informasi Divisi
+                                </a>
+
+
+                                <a
+                                    href="{{ route('mahasiswa.pendaftaran') }}"
+                                    class="md-action primary"
+                                >
+
+                                    Daftar Magang
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"/>
+                                        <path d="m13 6 6 6-6 6"/>
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    @endif
+
+                </section>
+
+            </div>
+
+
+            {{-- =================================================
+                 RIGHT COLUMN
+            ================================================== --}}
+
+            <aside>
+
+
+                {{-- QUICK ACCESS --}}
+
+                <section class="md-card md-interactive-card">
+
+                    <div class="md-card-header">
+
+                        <div class="md-card-heading">
+
+                            <div class="md-card-heading-icon purple">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3v18"/>
+                                    <path d="M3 12h18"/>
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="md-card-title">
+                                    Akses Cepat
+                                </h2>
+
+                                <p class="md-card-description">
+                                    Fitur yang sering Anda gunakan.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="md-card-body">
+
+                        <div class="md-quick-list">
+
+
+                            {{-- DIVISI --}}
+
+                            <a
+                                href="{{ route('mahasiswa.divisi') }}"
+                                class="md-quick"
+                            >
+
+                                <div class="md-quick-icon blue">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M3 21h18"/>
+                                        <path d="M5 21V8l7-5 7 5v13"/>
+                                        <path d="M9 21v-5h6v5"/>
+                                    </svg>
+
+                                </div>
+
+
+                                <div class="md-quick-content">
+
+                                    <div class="md-quick-title">
+                                        Informasi Divisi
+                                    </div>
+
+                                    <div class="md-quick-description">
+                                        Lihat posisi yang tersedia
+                                    </div>
+
+                                </div>
+
+
+                                <span class="md-quick-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"/>
+                                        <path d="m13 6 6 6-6 6"/>
+                                    </svg>
+
+                                </span>
+
+                            </a>
+
+
+                            {{-- STATUS --}}
+
+                            <a
+                                href="{{ route('mahasiswa.status') }}"
+                                class="md-quick md-interactive-link"
+                            >
+
+                                <div class="md-quick-icon green">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="12" cy="12" r="8"/>
+                                        <path d="M12 8v4l2.5 2"/>
+                                    </svg>
+
+                                </div>
+
+
+                                <div class="md-quick-content">
+
+                                    <div class="md-quick-title">
+                                        Status Pendaftaran
+                                    </div>
+
+                                    <div class="md-quick-description">
+                                        Pantau progres pengajuan
+                                    </div>
+
+                                </div>
+
+
+                                <span class="md-quick-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"/>
+                                        <path d="m13 6 6 6-6 6"/>
+                                    </svg>
+
+                                </span>
+
+                            </a>
+
+
+                            {{-- PROFILE --}}
+
+                            <a
+                                href="{{ route('mahasiswa.profile') }}"
+                                class="md-quick md-interactive-link"
+                            >
+
+                                <div class="md-quick-icon purple">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="12" cy="8" r="3"/>
+                                        <path d="M5 20a7 7 0 0 1 14 0"/>
+                                    </svg>
+
+                                </div>
+
+
+                                <div class="md-quick-content">
+
+                                    <div class="md-quick-title">
+                                        Profil Saya
+                                    </div>
+
+                                    <div class="md-quick-description">
+                                        Perbarui data pribadi
+                                    </div>
+
+                                </div>
+
+
+                                <span class="md-quick-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"/>
+                                        <path d="m13 6 6 6-6 6"/>
+                                    </svg>
+
+                                </span>
+
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                {{-- PROFILE REMINDER --}}
+
+                <section class="md-card md-profile-card">
+
+                    <div class="md-profile-card-body">
+
+                        <div class="md-profile-card-icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 11v5"/>
+                                <path d="M12 8h.01"/>
+                            </svg>
+
+                        </div>
+
+
+                        <div class="md-profile-card-title">
+                            Pastikan Data Anda Lengkap
+                        </div>
+
+
+                        <div class="md-profile-card-text">
+                            Perbarui profil agar data peserta
+                            tetap akurat dan proses administrasi
+                            magang berjalan lebih lancar.
+                        </div>
+
+
+                        <a
+                            href="{{ route('mahasiswa.profile') }}"
+                            class="md-profile-card-link"
+                        >
+
+                            Perbarui Profil
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"/>
+                                <path d="m13 6 6 6-6 6"/>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</div>
+
+@endsection

@@ -1,0 +1,625 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\Request;
+
+
+/*
+|--------------------------------------------------------------------------
+| CONTROLLERS
+|--------------------------------------------------------------------------
+*/
+
+use App\Http\Controllers\LandingController;
+
+
+/*
+|--------------------------------------------------------------------------
+| AUTH
+|--------------------------------------------------------------------------
+*/
+
+use App\Http\Controllers\AuthController;
+
+
+/*
+|--------------------------------------------------------------------------
+| MAHASISWA / PESERTA
+|--------------------------------------------------------------------------
+*/
+
+use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Mahasiswa\DashboardController;
+use App\Http\Controllers\Mahasiswa\DivisionController as MahasiswaDivisionController;
+
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN
+|--------------------------------------------------------------------------
+*/
+
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\DivisionController;
+use App\Http\Controllers\Admin\PendaftaranController as AdminPendaftaranController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\AlumniController;
+
+
+/*
+|--------------------------------------------------------------------------
+| HOME
+|--------------------------------------------------------------------------
+|
+| Halaman utama website publik.
+|
+*/
+
+Route::get(
+    '/',
+    [LandingController::class, 'index']
+)->name('home');
+
+
+/*
+|--------------------------------------------------------------------------
+| AUTHENTICATION
+|--------------------------------------------------------------------------
+*/
+
+
+/*
+|--------------------------------------------------------------------------
+| LOGIN
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/login',
+    function () {
+        return view('auth.login');
+    }
+)->name('login');
+
+
+Route::post(
+    '/login',
+    [AuthController::class, 'login']
+)->name('login.post');
+
+
+/*
+|--------------------------------------------------------------------------
+| REGISTER
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/register',
+    function () {
+        return view('auth.register');
+    }
+)->name('register');
+
+
+Route::post(
+    '/register',
+    [AuthController::class, 'register']
+)->name('register.post');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| EMAIL VERIFICATION
+|--------------------------------------------------------------------------
+*/
+
+/*
+|--------------------------------------------------------------------------
+| HALAMAN VERIFIKASI EMAIL
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/email/verify',
+    function (Request $request) {
+
+        if ($request->user()->hasVerifiedEmail()) {
+            return redirect()->route('mahasiswa.dashboard');
+        }
+
+        return view('auth.verify-email');
+    }
+)
+    ->middleware('auth')
+    ->name('verification.notice');
+
+
+/*
+|--------------------------------------------------------------------------
+| VERIFIKASI EMAIL
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/email/verify/{id}/{hash}',
+    function (EmailVerificationRequest $request) {
+
+        $request->fulfill();
+
+        return redirect()
+            ->route('mahasiswa.dashboard')
+            ->with(
+                'success',
+                'Email berhasil diverifikasi. Selamat datang di Portal Magang!'
+            );
+    }
+)
+    ->middleware([
+        'auth',
+        'signed',
+        'throttle:6,1',
+    ])
+    ->name('verification.verify');
+
+
+/*
+|--------------------------------------------------------------------------
+| KIRIM ULANG EMAIL VERIFIKASI
+|--------------------------------------------------------------------------
+*/
+
+Route::post(
+    '/email/verification-notification',
+    function (Request $request) {
+
+        if ($request->user()->hasVerifiedEmail()) {
+            return redirect()->route('mahasiswa.dashboard');
+        }
+
+        $request->user()->sendEmailVerificationNotification();
+
+        return back()->with(
+            'status',
+            'Link verifikasi baru telah dikirim ke email Anda.'
+        );
+    }
+)
+    ->middleware([
+        'auth',
+        'throttle:6,1',
+    ])
+    ->name('verification.send');
+
+
+/*
+|--------------------------------------------------------------------------
+| LOGOUT
+|--------------------------------------------------------------------------
+*/
+
+Route::post(
+    '/logout',
+    [AuthController::class, 'logout']
+)
+    ->middleware('auth')
+    ->name('logout');
+
+
+/*
+|--------------------------------------------------------------------------
+| AREA MAHASISWA / PESERTA
+|--------------------------------------------------------------------------
+|
+| Semua peserta menggunakan area mahasiswa.
+|
+| Role:
+| - mahasiswa
+| - siswa_smk
+|
+*/
+
+Route::middleware([
+    'auth',
+    'verified',
+    'mahasiswa',
+])
+    ->prefix('mahasiswa')
+    ->group(function () {
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD MAHASISWA
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/dashboard',
+            [DashboardController::class, 'index']
+        )->name('mahasiswa.dashboard');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | INFORMASI DIVISI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/divisi',
+            [MahasiswaDivisionController::class, 'index']
+        )->name('mahasiswa.divisi');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | DETAIL DIVISI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/divisi/{division}',
+            [MahasiswaDivisionController::class, 'show']
+        )->name('mahasiswa.divisi.detail');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | DAFTAR DARI DIVISI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/divisi/{division}/daftar',
+            [MahasiswaDivisionController::class, 'apply']
+        )->name('mahasiswa.divisi.apply');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PROFILE
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/profile',
+            function () {
+
+                return view(
+                    'mahasiswa.profile',
+                    [
+                        'user' => auth()->user(),
+                    ]
+                );
+
+            }
+        )->name('mahasiswa.profile');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | UPDATE PROFILE
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/profile',
+            [AuthController::class, 'updateProfile']
+        )->name('mahasiswa.profile.update');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PENDAFTARAN MAGANG
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/pendaftaran',
+            [PendaftaranController::class, 'create']
+        )->name('mahasiswa.pendaftaran');
+
+
+        Route::post(
+            '/pendaftaran',
+            [PendaftaranController::class, 'store']
+        )->name('mahasiswa.pendaftaran.store');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | KIRIM ULANG DOKUMEN PERBAIKAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/pendaftaran/{pendaftaran}/perbaikan',
+            [PendaftaranController::class, 'kirimUlangPerbaikan']
+        )->name('mahasiswa.pendaftaran.perbaikan');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | STATUS PENDAFTARAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/status',
+            function () {
+
+                $user = auth()->user();
+
+                $pendaftaran = $user
+                    ->pendaftarans()
+                    ->with('division')
+                    ->latest()
+                    ->first();
+
+                $notifications = $user
+                    ->notifications()
+                    ->latest()
+                    ->take(5)
+                    ->get();
+
+                $unreadCount = $user
+                    ->notifications()
+                    ->whereNull('read_at')
+                    ->count();
+
+                return view(
+                    'mahasiswa.status',
+                    [
+                        'user' => $user,
+                        'pendaftaran' => $pendaftaran,
+                        'notifications' => $notifications,
+                        'unreadCount' => $unreadCount,
+                    ]
+                );
+
+            }
+        )->name('mahasiswa.status');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | NOTIFIKASI MAHASISWA
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/notifikasi',
+            [NotificationController::class, 'index']
+        )->name('mahasiswa.notifikasi');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | TANDAI SATU NOTIFIKASI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/notifikasi/{notification}/read',
+            [NotificationController::class, 'markAsRead']
+        )->name('mahasiswa.notifikasi.read');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | TANDAI SEMUA NOTIFIKASI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/notifikasi/read-all',
+            [NotificationController::class, 'markAllAsRead']
+        )->name('mahasiswa.notifikasi.read.all');
+
+    });
+
+
+/*
+|--------------------------------------------------------------------------
+| AREA ADMIN
+|--------------------------------------------------------------------------
+|
+| Semua route admin membutuhkan:
+|
+| 1. Login
+| 2. Role admin
+|
+*/
+
+Route::middleware([
+    'auth',
+    'admin',
+])
+    ->prefix('admin')
+    ->group(function () {
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD ADMIN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/dashboard',
+            [AdminDashboardController::class, 'index']
+        )->name('admin.dashboard');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | KELOLA DIVISI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/divisi',
+            [DivisionController::class, 'index']
+        )->name('admin.divisi');
+
+
+        Route::post(
+            '/divisi',
+            [DivisionController::class, 'store']
+        )->name('admin.divisi.store');
+
+
+        Route::put(
+            '/divisi/{division}',
+            [DivisionController::class, 'update']
+        )->name('admin.divisi.update');
+
+
+        Route::put(
+            '/divisi/{division}/toggle',
+            [DivisionController::class, 'toggleStatus']
+        )->name('admin.divisi.toggle');
+
+
+        Route::delete(
+            '/divisi/{division}',
+            [DivisionController::class, 'destroy']
+        )->name('admin.divisi.destroy');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | KELOLA PENDAFTARAN MAGANG
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/pendaftaran',
+            [AdminPendaftaranController::class, 'index']
+        )->name('admin.pendaftaran');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | DETAIL PENDAFTARAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/pendaftaran/{pendaftaran}',
+            [AdminPendaftaranController::class, 'show']
+        )->name('admin.pendaftaran.detail');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | UPDATE STATUS PENDAFTARAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/pendaftaran/{pendaftaran}/status',
+            [AdminPendaftaranController::class, 'updateStatus']
+        )->name('admin.pendaftaran.status');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | KEMBALIKAN DOKUMEN UNTUK PERBAIKAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/pendaftaran/{pendaftaran}/kembalikan',
+            [AdminPendaftaranController::class, 'kembalikanUntukPerbaikan']
+        )->name('admin.pendaftaran.kembalikan');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | INFORMASI ALUMNI
+        |--------------------------------------------------------------------------
+        |
+        | Alumni tidak lagi menggunakan CRUD.
+        |
+        | Data alumni diambil OTOMATIS dari:
+        |
+        | Pendaftaran
+        |      ↓
+        | status = selesai
+        |      ↓
+        | User + Division
+        |
+        | Tidak tersedia:
+        |
+        | ❌ Tambah Alumni
+        | ❌ Edit Alumni
+        | ❌ Hapus Alumni
+        |
+        | Hanya tersedia:
+        |
+        | GET /admin/alumni
+        |      ↓
+        | AlumniController@index
+        |
+        */
+
+        Route::get(
+            '/alumni',
+            [AlumniController::class, 'index']
+        )->name('admin.alumni.index');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | NOTIFIKASI ADMIN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/notifikasi',
+            [AdminNotificationController::class, 'index']
+        )->name('admin.notifikasi');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | TANDAI SATU NOTIFIKASI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/notifikasi/{notification}/read',
+            [AdminNotificationController::class, 'markAsRead']
+        )->name('admin.notifikasi.read');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | TANDAI SEMUA NOTIFIKASI
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/notifikasi/read-all',
+            [AdminNotificationController::class, 'markAllAsRead']
+        )->name('admin.notifikasi.read.all');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | LAPORAN PENDAFTARAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/laporan',
+            [LaporanController::class, 'index']
+        )->name('admin.laporan');
+
+    });
