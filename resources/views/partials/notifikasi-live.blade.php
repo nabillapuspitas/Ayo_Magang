@@ -9,6 +9,15 @@
 @auth
 <div class="live-toasts" id="liveToasts" aria-live="polite" aria-atomic="false"></div>
 
+<div class="live-panel" id="livePanel" hidden role="dialog" aria-label="Notifikasi terbaru">
+    <div class="live-panel-head">
+        <strong>Notifikasi</strong>
+        <span id="livePanelCount"></span>
+    </div>
+    <div class="live-panel-list" id="livePanelList"></div>
+    <a class="live-panel-all" id="livePanelAll" href="#">Lihat semua notifikasi</a>
+</div>
+
 <div class="live-permission" id="livePermission" hidden>
     <div class="live-permission-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
@@ -221,6 +230,85 @@
         display: none;
     }
 
+    .live-panel {
+        position: fixed;
+        top: 76px;
+        right: 24px;
+        z-index: 3001;
+        width: min(380px, calc(100vw - 32px));
+        overflow: hidden;
+        border-radius: 16px;
+        background: #FFFFFF;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, .06), 0 20px 48px rgba(15, 23, 42, .18);
+        animation: liveIn .2s ease;
+    }
+
+    .live-panel[hidden] {
+        display: none;
+    }
+
+    .live-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-bottom: 1px solid #EEF1F6;
+        font-size: 14px;
+    }
+
+    .live-panel-head span {
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        color: #1D4ED8;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .live-panel-list {
+        max-height: 360px;
+        overflow-y: auto;
+    }
+
+    .live-panel-item {
+        display: flex;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #F1F5F9;
+        color: #0F172A;
+        text-decoration: none;
+    }
+
+    .live-panel-item:hover {
+        background: #F8FAFF;
+    }
+
+    .live-panel-item .live-toast-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .live-panel-empty {
+        padding: 28px 16px;
+        color: #64748B;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .live-panel-all {
+        display: block;
+        padding: 12px 16px;
+        color: #2563EB;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .live-panel-all:hover {
+        background: #F8FAFF;
+    }
+
     @keyframes liveIn {
         from { opacity: 0; transform: translateY(16px) scale(.98); }
         to { opacity: 1; transform: none; }
@@ -363,6 +451,21 @@
     }
 
     /* ---------- ambil data ---------- */
+    /* ---------- notifikasi yang sudah pernah dimunculkan ---------- */
+    function kunciDilihat(user) {
+        return 'ayoMagangNotifDilihat:' + user;
+    }
+
+    function ambilDilihat(user) {
+        try { return parseInt(localStorage.getItem(kunciDilihat(user)) || '0', 10); } catch (e) { return 0; }
+    }
+
+    function simpanDilihat(user, id) {
+        try { localStorage.setItem(kunciDilihat(user), String(id)); } catch (e) { /* abaikan */ }
+    }
+
+    var dataTerakhir = null;
+
     function cek() {
         var url = URL_LIVE + (lastId !== null ? '?after=' + lastId : '');
 
@@ -377,9 +480,15 @@
                 }
 
                 setAngka(data.unread);
+                dataTerakhir = data;
 
-                if (lastId !== null && data.items.length) {
-                    data.items.slice().reverse().forEach(function (item) {
+                var dilihat = ambilDilihat(data.user);
+
+                /* tampilkan yang belum pernah dimunculkan, di halaman mana pun */
+                var baru = data.items.filter(function (item) { return item.id > dilihat; });
+
+                if (baru.length) {
+                    baru.slice(0, 3).reverse().forEach(function (item) {
                         tampilkanToast(item);
                         if (document.hidden) {
                             notifDesktop(item);
@@ -388,6 +497,7 @@
                     bunyi();
                 }
 
+                simpanDilihat(data.user, Math.max(dilihat, data.latest_id || 0));
                 lastId = Math.max(lastId || 0, data.latest_id || 0);
             })
             .catch(function () { /* koneksi putus, coba lagi nanti */ });
@@ -437,6 +547,77 @@
         tandaiDitanya();
         kotakIzin.hidden = true;
     });
+
+    /* ---------- panel daftar notifikasi saat lonceng diklik ---------- */
+    var panel = document.getElementById('livePanel');
+    var daftar = document.getElementById('livePanelList');
+
+    function isiPanel(data) {
+        daftar.innerHTML = '';
+        document.getElementById('livePanelCount').textContent = data.unread + ' belum dibaca';
+        document.getElementById('livePanelAll').href = data.all_url;
+
+        if (!data.items.length) {
+            daftar.appendChild(teks(document.createElement('div'), 'Tidak ada notifikasi baru.')).className = 'live-panel-empty';
+            return;
+        }
+
+        data.items.forEach(function (item) {
+            var a = document.createElement('a');
+            a.className = 'live-panel-item';
+            a.href = item.url;
+            a.innerHTML = '<span class="live-toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span>';
+
+            var badan = document.createElement('span');
+            badan.className = 'live-toast-body';
+            var kepala = document.createElement('span');
+            kepala.className = 'live-toast-head';
+            kepala.appendChild(teks(document.createElement('span'), item.title)).className = 'live-toast-title';
+            kepala.appendChild(teks(document.createElement('span'), item.time)).className = 'live-toast-time';
+            badan.appendChild(kepala);
+            badan.appendChild(teks(document.createElement('span'), item.message)).className = 'live-toast-text';
+            a.appendChild(badan);
+            daftar.appendChild(a);
+        });
+    }
+
+    if (bel) {
+        bel.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            if (!panel.hidden) {
+                panel.hidden = true;
+                return;
+            }
+
+            fetch(URL_LIVE, {
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin',
+            })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (!data) {
+                        window.location.href = bel.href;
+                        return;
+                    }
+                    isiPanel(data);
+                    panel.hidden = false;
+                })
+                .catch(function () { window.location.href = bel.href; });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!panel.hidden && !panel.contains(e.target) && !bel.contains(e.target)) {
+                panel.hidden = true;
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                panel.hidden = true;
+            }
+        });
+    }
 })();
 </script>
 @endauth

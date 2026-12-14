@@ -47,7 +47,9 @@ class NotifikasiLiveController extends Controller
             ])
             ->values();
 
-        return response()->json([
+                return response()->json([
+            'user' => $user->id,
+            'all_url' => $user->isAdmin() ? route('admin.notifikasi') : route('mahasiswa.notifikasi'),
             'unread' => (clone $query)->whereNull('read_at')->count(),
             'latest_id' => (int) ((clone $query)->max('id') ?? 0),
             'items' => $items,
