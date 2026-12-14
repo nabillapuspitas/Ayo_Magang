@@ -376,4 +376,43 @@ class LandingController extends Controller
             )
         );
     }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | DETAIL DIVISI UNTUK PENGUNJUNG
+    |--------------------------------------------------------------------------
+    |
+    | Pengunjung yang belum login dapat melihat detail divisi beserta
+    | status kuota dan jurusan yang sesuai (use case "Pengunjung").
+    |
+    */
+
+    public function divisi(Division $division)
+    {
+        if (!$division->is_active) {
+            abort(404);
+        }
+
+        $daftar = function ($value): array {
+            if (is_array($value)) {
+                return array_values(array_filter($value, fn ($item) => filled($item)));
+            }
+
+            return filled($value) ? [$value] : [];
+        };
+
+        return view('divisi-publik', [
+            'division' => $division,
+            'duties' => $daftar($division->duties),
+            'qualification' => $daftar($division->qualification),
+            'requirements' => $daftar($division->requirements),
+            'benefits' => $daftar($division->benefits),
+            'divisiLain' => Division::query()
+                ->where('is_active', true)
+                ->whereKeyNot($division->id)
+                ->orderBy('name')
+                ->get(),
+        ]);
+    }
 }

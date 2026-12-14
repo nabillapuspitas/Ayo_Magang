@@ -404,7 +404,7 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 14px;
         }
 
@@ -1661,8 +1661,42 @@ header{
     color:#dc2626!important;
     border-color:#fecaca!important;
 }
+.division-card{
+    display:flex;
+    flex-direction:column;
+}
+.division-card-body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+.division-footer-row{
+    margin-top:auto!important;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.division-detail-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 12px;
+    border-radius:999px;
+    background:#eff6ff;
+    color:var(--lp-blue);
+    font-size:12px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .2s ease,transform .2s ease;
+}
+.division-detail-link:hover{
+    background:#dbeafe;
+    transform:translateX(2px);
+}
 .division-jurusan-info{
-    margin:8px 0 0;
+    margin:8px 0 16px;
     color:#64748b;
     font-size:12px;
     line-height:1.5;
@@ -2487,36 +2521,6 @@ a.footer-information-card {
                 </div>
 
 
-                <div class="stat-card">
-
-                    <div class="stat-icon">
-                        <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                        >
-                            <path d="M20 7h-9"/>
-                            <path d="M20 12h-9"/>
-                            <path d="M20 17h-9"/>
-                            <path d="M4 7h.01"/>
-                            <path d="M4 12h.01"/>
-                            <path d="M4 17h.01"/>
-                        </svg>
-                    </div>
-
-                    <div class="stat-number">
-                        {{ number_format($totalSedangMagang) }}
-                    </div>
-
-                    <div class="stat-label">
-                        Sedang Magang
-                    </div>
-
-                </div>
 
 
                 <div class="stat-card">
@@ -2815,7 +2819,7 @@ a.footer-information-card {
                                 @endif
 
 
-                                <div class="division-footer">
+                                <div class="division-footer division-footer-row">
 
                                     <span class="division-status {{ $division->isKuotaPenuh() ? 'kuota-penuh' : '' }}">
 
@@ -2824,6 +2828,17 @@ a.footer-information-card {
                                         {{ $division->kuotaLabel() }}
 
                                     </span>
+
+                                    <a
+                                        href="{{ route('divisi.publik', $division) }}"
+                                        class="division-detail-link"
+                                    >
+                                        Lihat Detail Divisi
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 12h14"/>
+                                            <path d="m13 6 6 6-6 6"/>
+                                        </svg>
+                                    </a>
 
                                 </div>
 
@@ -2870,9 +2885,9 @@ a.footer-information-card {
                     </h2>
 
                     <p class="section-description">
-                        Proses pendaftaran dirancang sederhana dan
-                        terarah. Ikuti setiap tahap berikut sampai
-                        pendaftaranmu selesai diverifikasi.
+                        Kamu tidak perlu memilih divisi. Ikuti empat
+                        tahap berikut, penempatan ditentukan sesuai
+                        jurusanmu.
                     </p>
 
                 </div>
@@ -2899,8 +2914,8 @@ a.footer-information-card {
                             </h3>
 
                             <p class="process-text">
-                                Buat akun pada portal untuk memulai
-                                proses pendaftaran program magang.
+                                Buat akun dengan email dan nomor WhatsApp
+                                aktif, lalu verifikasi email.
                             </p>
 
                         </div>
@@ -2928,16 +2943,16 @@ a.footer-information-card {
 
                             <div class="process-kicker">
                                 <span>02</span>
-                                Lengkapi
+                                Kirim
                             </div>
 
                             <h3 class="process-title">
-                                Lengkapi Data
+                                Kirim Pendaftaran
                             </h3>
 
                             <p class="process-text">
-                                Isi informasi peserta dan unggah
-                                dokumen yang diperlukan dengan lengkap.
+                                Lengkapi profil termasuk jurusan, lalu
+                                unggah surat pengantar dalam format PDF.
                             </p>
 
                         </div>
@@ -2965,16 +2980,16 @@ a.footer-information-card {
 
                             <div class="process-kicker">
                                 <span>03</span>
-                                Pilih
+                                Penempatan
                             </div>
 
                             <h3 class="process-title">
-                                Pilih Divisi
+                                Penempatan Divisi
                             </h3>
 
                             <p class="process-text">
-                                Tentukan divisi aktif yang paling sesuai
-                                dengan bidang, minat, dan kemampuanmu.
+                                Kamu ditempatkan otomatis sesuai jurusan.
+                                Jika kuota penuh, Sekretariat yang menentukan.
                             </p>
 
                         </div>
@@ -3006,12 +3021,12 @@ a.footer-information-card {
                             </div>
 
                             <h3 class="process-title">
-                                Verifikasi
+                                Verifikasi &amp; Konfirmasi
                             </h3>
 
                             <p class="process-text">
-                                Pendaftaran diperiksa oleh admin sebelum
-                                keputusan penerimaan diberikan.
+                                Admin memeriksa pendaftaran. Hasil dan surat
+                                balasan dikirim lewat email dan WhatsApp.
                             </p>
 
                         </div>

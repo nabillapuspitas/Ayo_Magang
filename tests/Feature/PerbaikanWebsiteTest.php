@@ -461,7 +461,21 @@ class PerbaikanWebsiteTest extends TestCase
             $this->get(route($route))->assertOk();
         }
 
-        $this->get(route('home'))->assertSee('Kuota Penuh');
+        $this->get(route('home'))
+            ->assertSee('Kuota Penuh')
+            ->assertSee('Lihat Detail Divisi')
+            ->assertSee('Penempatan Divisi')
+            ->assertDontSee('Sedang Magang');
+
+        // detail divisi untuk pengunjung (tanpa login)
+        $this->get(route('divisi.publik', $divisi))
+            ->assertOk()
+            ->assertSee($divisi->name)
+            ->assertSee('Informatika')
+            ->assertSee('Daftar Magang Sekarang');
+
+        $nonaktif = $this->divisi(['is_active' => false]);
+        $this->get(route('divisi.publik', $nonaktif))->assertNotFound();
 
         foreach ([
             route('admin.dashboard'),

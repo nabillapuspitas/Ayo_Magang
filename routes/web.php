@@ -68,6 +68,22 @@ Route::get(
 
 /*
 |--------------------------------------------------------------------------
+| DETAIL DIVISI (PUBLIK)
+|--------------------------------------------------------------------------
+|
+| Bisa dibuka pengunjung tanpa login, dari tombol
+| "Lihat Detail Divisi" di landing page.
+|
+*/
+
+Route::get(
+    '/divisi/{division:slug}',
+    [LandingController::class, 'divisi']
+)->name('divisi.publik');
+
+
+/*
+|--------------------------------------------------------------------------
 | AUTHENTICATION
 |--------------------------------------------------------------------------
 */
