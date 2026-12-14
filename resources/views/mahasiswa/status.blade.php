@@ -53,7 +53,7 @@
     top: -190px;
     right: -210px;
     background: radial-gradient(circle, rgba(37,99,235,.11), transparent 68%);
-    animation: statusAmbientFloat 11s ease-in-out infinite;
+    animation: none;
 }
 
 .status-page::after {
@@ -62,7 +62,7 @@
     left: -230px;
     bottom: 20px;
     background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
-    animation: statusAmbientFloat 13s ease-in-out infinite reverse;
+    animation: none;
 }
 
 .status-container {
@@ -101,7 +101,7 @@
     box-shadow:
         0 0 0 5px rgba(37,99,235,.08),
         0 0 17px rgba(37,99,235,.34);
-    animation: statusPulseDot 2.2s ease-in-out infinite;
+    animation: none;
 }
 
 .status-title {
@@ -168,6 +168,7 @@
     border-radius: 50%;
     background: rgba(16,185,129,.08);
     pointer-events: none;
+    display: none;
 }
 
 .status-alert-icon {
@@ -211,7 +212,7 @@
         );
 
     box-shadow:
-        0 17px 40px rgba(15,23,42,.06),
+        0 17px 24px rgba(15,23,42,.06),
         inset 0 1px 0 rgba(255,255,255,.96);
 
     backdrop-filter: blur(18px);
@@ -229,6 +230,7 @@
     right: -90px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(37,99,235,.09), transparent 68%);
+    display: none;
 }
 
 .status-empty-inner {
@@ -265,7 +267,7 @@
 }
 
 .status-empty:hover .status-empty-icon {
-    transform: translateY(-5px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
+    transform: translateY(-2px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
     box-shadow:
         0 22px 37px rgba(37,99,235,.13),
         0 0 31px rgba(37,99,235,.07),
@@ -355,7 +357,7 @@
 
 .status-empty-button:hover,
 .status-primary-button:hover {
-    transform: translateY(-3px) translateZ(9px);
+    transform: translateY(-2px) translateZ(9px);
     filter: brightness(1.05);
     box-shadow:
         0 14px 28px rgba(37,99,235,.25),
@@ -413,7 +415,7 @@
 .status-summary-card:hover {
     transform:
         perspective(950px)
-        translateY(-5px)
+        translateY(-2px)
         rotateX(1.5deg)
         rotateY(-1deg);
 
@@ -442,6 +444,7 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(37,99,235,.065), transparent 68%);
     pointer-events: none;
+    display: none;
 }
 
 .status-summary-icon {
@@ -678,7 +681,7 @@
 }
 
 .status-hero:hover {
-    transform: translateY(-3px) translateZ(7px);
+    transform: translateY(-2px) translateZ(7px);
     border-color: rgba(147,197,253,.85);
     box-shadow:
         0 15px 28px rgba(37,99,235,.065),
@@ -695,6 +698,7 @@
     right: -84px;
     border-radius: 50%;
     background: radial-gradient(circle,rgba(37,99,235,.075),transparent 68%);
+    display: none;
 }
 
 .status-hero-row {
@@ -864,7 +868,7 @@
         0 9px 22px rgba(37,99,235,.22),
         0 0 20px rgba(37,99,235,.10);
 
-    animation: statusPulse 2.3s infinite;
+    animation: none;
 }
 
 .status-step.rejected .status-step-dot {
@@ -962,7 +966,7 @@
     border-radius: 50%;
     background: var(--blue);
     box-shadow: 0 0 10px rgba(37,99,235,.48);
-    animation: statusPulseDot 1.8s ease-in-out infinite;
+    animation: none;
 }
 
 /* =========================================================
@@ -1068,7 +1072,7 @@
 }
 
 .status-document:hover {
-    transform: translateY(-3px) translateZ(6px);
+    transform: translateY(-2px) translateZ(6px);
     border-color: rgba(147,197,253,.68);
     background:
         linear-gradient(

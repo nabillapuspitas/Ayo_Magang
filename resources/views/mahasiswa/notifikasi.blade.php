@@ -54,7 +54,7 @@
     top: 80px;
     right: -220px;
     background: radial-gradient(circle, rgba(37,99,235,.10), transparent 68%);
-    animation: notificationFloat 9s ease-in-out infinite;
+    animation: none;
 }
 
 .notification-page::after {
@@ -63,7 +63,7 @@
     left: -190px;
     bottom: 80px;
     background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
-    animation: notificationFloat 11s ease-in-out infinite reverse;
+    animation: none;
 }
 
 .notification-container {
@@ -156,7 +156,7 @@
         );
 
     box-shadow:
-        0 22px 55px rgba(37,99,235,.075),
+        0 22px 24px rgba(37,99,235,.075),
         0 8px 22px rgba(15,23,42,.035),
         inset 0 1px 0 rgba(255,255,255,1);
 
@@ -196,7 +196,8 @@
         );
 
     filter: blur(1px);
-    animation: notificationHeroFloat 9s ease-in-out infinite;
+    animation: none;
+    display: none;
 }
 
 /* Glow mengikuti cursor. */
@@ -276,7 +277,7 @@
         0 0 0 6px rgba(37,99,235,.075),
         0 0 20px rgba(37,99,235,.35);
 
-    animation: notificationPulse 2.2s ease-in-out infinite;
+    animation: none;
 }
 
 .notification-title {
@@ -346,7 +347,7 @@
         border-color: rgba(96,165,250,.88);
 
         box-shadow:
-            0 30px 66px rgba(37,99,235,.12),
+            0 30px 24px rgba(37,99,235,.12),
             0 12px 28px rgba(15,23,42,.055),
             0 0 36px rgba(37,99,235,.065),
             inset 0 1px 0 rgba(255,255,255,1);
@@ -409,6 +410,7 @@
     border-radius: 50%;
     background: rgba(16,185,129,.08);
     filter: blur(4px);
+    display: none;
 }
 
 .notification-success-icon {
@@ -519,7 +521,7 @@
 .notification-mark-all:hover {
     background: rgba(239,246,255,.95);
     border-color: rgba(96,165,250,.60);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow:
         0 14px 28px rgba(37,99,235,.11),
         0 0 22px rgba(37,99,235,.05);
@@ -619,14 +621,14 @@
 .notification-card:hover {
     transform:
         perspective(1000px)
-        translateY(-7px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-1deg);
 
     border-color: rgba(147,197,253,.60);
 
     box-shadow:
-        0 24px 48px rgba(15,23,42,.10),
+        0 24px 24px rgba(15,23,42,.10),
         0 8px 22px rgba(37,99,235,.07),
         0 0 30px rgba(37,99,235,.055),
         inset 0 1px 0 rgba(255,255,255,1);
@@ -824,7 +826,7 @@
 .notification-time {
     flex-shrink: 0;
     padding-top: 2px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
@@ -907,7 +909,7 @@
 }
 
 .notification-read-status.read {
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .notification-read-dot {
@@ -975,7 +977,7 @@
 }
 
 .notification-mark-read:hover {
-    transform: translateY(-3px) translateZ(12px);
+    transform: translateY(-2px) translateZ(12px);
     filter: brightness(1.05);
     box-shadow:
         0 12px 24px rgba(37,99,235,.24),
@@ -1023,6 +1025,7 @@
     border-radius: 50%;
     background: rgba(96,165,250,.08);
     filter: blur(4px);
+    display: none;
 }
 
 .notification-empty-icon {
@@ -1051,7 +1054,7 @@
         0 0 25px rgba(37,99,235,.06),
         inset 0 1px 0 rgba(255,255,255,.95);
 
-    animation: notificationEmptyFloat 4s ease-in-out infinite;
+    animation: none;
 }
 
 .notification-empty-icon svg {
@@ -1069,7 +1072,7 @@
 .notification-empty-description {
     max-width: 480px;
     margin: 8px auto 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 13px;
     line-height: 1.75;
 }
@@ -1160,7 +1163,7 @@
     }
 
     50% {
-        transform: translateY(-5px) rotate(1deg);
+        transform: translateY(-2px) rotate(1deg);
     }
 }
 
@@ -1189,7 +1192,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1226,7 +1229,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1333,7 +1336,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1404,7 +1407,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 }
 

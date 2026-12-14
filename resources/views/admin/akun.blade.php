@@ -278,7 +278,7 @@
 
 .akun-note {
     margin-top: 10px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     line-height: 1.6;
 }
@@ -303,7 +303,7 @@
     padding: 22px;
     border-radius: 16px;
     background: #ffffff;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    box-shadow: 0 20px 24px rgba(15, 23, 42, .25);
 }
 
 .akun-modal-title {

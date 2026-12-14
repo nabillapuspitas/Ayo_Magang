@@ -90,7 +90,8 @@
             background: rgba(59, 130, 246, .10);
             filter: blur(2px);
             pointer-events: none;
-        }
+    display: none;
+}
 
         .login-page::after {
             content: "";
@@ -105,7 +106,8 @@
                 0 0 0 50px rgba(37, 99, 235, .025),
                 0 0 0 100px rgba(37, 99, 235, .015);
             pointer-events: none;
-        }
+    display: none;
+}
 
         .login-shell {
             position: relative;
@@ -118,7 +120,7 @@
             border-radius: 28px;
             background: rgba(255, 255, 255, .94);
             box-shadow:
-                0 30px 80px rgba(15, 23, 42, .12),
+                0 30px 24px rgba(15, 23, 42, .12),
                 0 8px 28px rgba(37, 99, 235, .05);
         }
 
@@ -166,7 +168,8 @@
             box-shadow:
                 0 0 0 45px rgba(255, 255, 255, .035),
                 0 0 0 90px rgba(255, 255, 255, .022);
-        }
+    display: none;
+}
 
         .brand-content,
         .brand-bottom {
@@ -394,7 +397,7 @@
             height: 18px;
             display: grid;
             place-items: center;
-            color: #94a3b8;
+            color: #64748B;
             transform: translateY(-50%);
             pointer-events: none;
         }
@@ -438,7 +441,7 @@
         }
 
         .form-input::placeholder {
-            color: #a0aec0;
+            color: #64748B;
             opacity: 1;
         }
 
@@ -465,7 +468,7 @@
             padding: 0;
             border: 0;
             border-radius: 8px;
-            color: #94a3b8;
+            color: #64748B;
             background: transparent;
             transform: translateY(-50%);
             cursor: pointer;
@@ -557,7 +560,7 @@
         .register-link {
             margin-top: 19px;
             text-align: center;
-            color: #94a3b8;
+            color: #64748B;
             font-size: 12px;
         }
 
@@ -576,7 +579,7 @@
             justify-content: center;
             gap: 6px;
             margin-top: 18px;
-            color: #94a3b8;
+            color: #64748B;
             font-size: 11px;
         }
 

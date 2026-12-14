@@ -52,7 +52,7 @@
 
     margin-bottom: 20px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
     font-weight: 600;
@@ -200,7 +200,7 @@
         );
 
     box-shadow:
-        0 22px 50px rgba(15, 23, 42, .15);
+        0 22px 24px rgba(15, 23, 42, .15);
 }
 
 .detail-hero::before {
@@ -218,6 +218,7 @@
 
     background:
         rgba(96, 165, 250, .13);
+    display: none;
 }
 
 .detail-hero::after {
@@ -235,6 +236,7 @@
 
     background:
         rgba(129, 140, 248, .08);
+    display: none;
 }
 
 
@@ -392,7 +394,7 @@
 }
 
 .detail-primary-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 
     background: #eff6ff;
 
@@ -512,7 +514,7 @@
 }
 
 .detail-quick-label {
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 11px;
     font-weight: 700;
@@ -649,7 +651,7 @@
 .detail-card-subtitle {
     margin-top: 4px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
 }
@@ -761,7 +763,7 @@
 
     background: #f8fafc;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
 
@@ -795,7 +797,7 @@
 .detail-side-description {
     margin: 8px 0 18px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
     line-height: 1.75;
@@ -833,7 +835,7 @@
 }
 
 .detail-side-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 
     box-shadow:
         0 15px 30px rgba(37, 99, 235, .25);
@@ -916,6 +918,7 @@
 
     background:
         rgba(255, 255, 255, .06);
+    display: none;
 }
 
 .detail-final-cta::after {
@@ -933,6 +936,7 @@
 
     background:
         rgba(255, 255, 255, .045);
+    display: none;
 }
 
 .detail-final-content {
@@ -997,7 +1001,7 @@
 }
 
 .detail-final-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 
     background: #eff6ff;
 }
@@ -1273,24 +1277,24 @@
 
 .detail-quick-card:hover {
     transform:
-        translateY(-7px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-1deg);
     border-color: rgba(147,197,253,.72);
     box-shadow:
-        0 22px 45px rgba(15,23,42,.10),
+        0 22px 24px rgba(15,23,42,.10),
         0 0 34px rgba(96,165,250,.12),
         0 0 0 1px rgba(255,255,255,.82) inset;
 }
 
 .detail-card:hover {
     transform:
-        translateY(-8px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-.8deg);
     border-color: rgba(147,197,253,.72);
     box-shadow:
-        0 24px 50px rgba(15,23,42,.105),
+        0 24px 24px rgba(15,23,42,.105),
         0 0 38px rgba(96,165,250,.13),
         0 0 0 1px rgba(255,255,255,.82) inset;
 }
@@ -1369,7 +1373,7 @@
 .detail-hero {
     border: 1px solid rgba(147,197,253,.22);
     box-shadow:
-        0 25px 60px rgba(15,23,42,.17),
+        0 25px 24px rgba(15,23,42,.17),
         0 0 45px rgba(37,99,235,.10),
         0 0 0 1px rgba(255,255,255,.08) inset;
     transition:
@@ -1380,16 +1384,16 @@
 
 .detail-hero::before {
     filter: blur(1px);
-    animation: detailGlowFloat 7s ease-in-out infinite;
+    animation: none;
 }
 
 .detail-hero:hover {
     transform:
-        translateY(-5px)
+        translateY(-2px)
         rotateX(.6deg);
     border-color: rgba(147,197,253,.42);
     box-shadow:
-        0 30px 70px rgba(15,23,42,.20),
+        0 30px 24px rgba(15,23,42,.20),
         0 0 55px rgba(37,99,235,.15),
         0 0 0 1px rgba(255,255,255,.12) inset;
 }
@@ -1438,7 +1442,7 @@
 .detail-side-button:hover,
 .detail-final-button:hover {
     transform:
-        translateY(-4px)
+        translateY(-2px)
         translateZ(10px);
 }
 
@@ -1526,7 +1530,7 @@
 .detail-final-cta {
     border: 1px solid rgba(147,197,253,.18);
     box-shadow:
-        0 20px 45px rgba(37,99,235,.16),
+        0 20px 24px rgba(37,99,235,.16),
         0 0 42px rgba(37,99,235,.11),
         0 0 0 1px rgba(255,255,255,.06) inset;
     transition:
@@ -1535,9 +1539,9 @@
 }
 
 .detail-final-cta:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
     box-shadow:
-        0 27px 58px rgba(37,99,235,.20),
+        0 27px 24px rgba(37,99,235,.20),
         0 0 55px rgba(96,165,250,.15),
         0 0 0 1px rgba(255,255,255,.09) inset;
 }
@@ -1595,18 +1599,18 @@
 @media (max-width: 700px) {
     .detail-card:hover,
     .detail-quick-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-2px);
     }
 
     .detail-hero:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 }
 
 @media (max-width: 500px) {
     .detail-card:hover,
     .detail-quick-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 
     .detail-hero:hover {

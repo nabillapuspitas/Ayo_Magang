@@ -53,7 +53,7 @@
             padding: 42px 38px;
 
             box-shadow:
-                0 24px 70px rgba(15, 23, 42, 0.10),
+                0 24px 24px rgba(15, 23, 42, 0.10),
                 0 4px 16px rgba(15, 23, 42, 0.04);
 
             text-align: center;
@@ -247,7 +247,7 @@
 
             line-height: 1.7;
 
-            color: #94a3b8;
+            color: #64748B;
         }
 
         .logout-form {

@@ -1657,7 +1657,7 @@
     margin-bottom: 24px;
 
     box-shadow:
-        0 20px 50px rgba(15, 23, 42, .15);
+        0 20px 24px rgba(15, 23, 42, .15);
 }
 
 
@@ -1969,7 +1969,7 @@
 
     margin-top: 2px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 
@@ -2015,7 +2015,7 @@
 .filter-description {
     margin-top: 3px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 }
@@ -2068,7 +2068,7 @@
 
     flex-shrink: 0;
 
-    color: #94a3b8;
+    color: #64748B;
 }
 
 
@@ -2098,7 +2098,7 @@
 
 
 .alumni-search input::placeholder {
-    color: #94a3b8;
+    color: #64748B;
 }
 
 
@@ -2221,7 +2221,7 @@
 .alumni-list-header p {
     margin: 5px 0 0;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 }
@@ -2233,7 +2233,7 @@
 
     gap: 4px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 11px;
 }
@@ -2284,12 +2284,12 @@
 
 
 .alumni-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
 
     border-color: #dbe5f3;
 
     box-shadow:
-        0 18px 40px rgba(15,23,42,.10);
+        0 18px 24px rgba(15,23,42,.10);
 }
 
 
@@ -2523,7 +2523,7 @@
 
     flex-shrink: 0;
 
-    color: #94a3b8;
+    color: #64748B;
 }
 
 
@@ -2598,7 +2598,7 @@
 
     margin-bottom: 2px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
     font-weight: 600;
@@ -2702,7 +2702,7 @@
 
 
 .pagination-info {
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 11px;
 }
@@ -2843,7 +2843,7 @@
 
     margin: 8px auto 20px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 
@@ -2913,7 +2913,7 @@
     border-radius: 22px;
 
     box-shadow:
-        0 30px 90px rgba(15,23,42,.25);
+        0 30px 24px rgba(15,23,42,.25);
 
     animation:
         alumniModalIn .22s ease;
@@ -3180,7 +3180,7 @@
 
     margin-bottom: 2px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 }

@@ -38,7 +38,7 @@
     align-items:center;
     gap:8px;
     margin-bottom:20px;
-    color:#94a3b8;
+    color:#64748B;
     font-size:13px;
     font-weight: 600;
 }
@@ -84,7 +84,7 @@
         radial-gradient(circle at 86% 12%,rgba(96,165,250,.24),transparent 25%),
         radial-gradient(circle at 72% 120%,rgba(37, 99, 235,.10),transparent 28%),
         linear-gradient(125deg,#edf5ff 0%,#ffffff 58%,#f7f9ff 100%);
-    box-shadow:0 18px 45px rgba(15,23,42,.055);
+    box-shadow:0 18px 24px rgba(15,23,42,.055);
     isolation:isolate;
 }
 
@@ -98,6 +98,7 @@
     bottom:-190px;
     border-radius:50%;
     background:rgba(37,99,235,.065);
+    display: none;
 }
 
 .registration-header::after {
@@ -110,6 +111,7 @@
     top:-90px;
     border-radius:50%;
     background:rgba(37, 99, 235,.05);
+    display: none;
 }
 
 .registration-eyebrow {
@@ -185,7 +187,7 @@
     border:1px solid #dbe7fb;
     border-radius:12px;
     background:#fff;
-    color:#94a3b8;
+    color:#64748B;
     font-size: 12px;
     font-weight: 700;
     box-shadow:0 5px 15px rgba(15,23,42,.035);
@@ -213,7 +215,7 @@
 
 .registration-step-description {
     margin-top:3px;
-    color:#94a3b8;
+    color:#64748B;
     font-size: 12px;
 }
 
@@ -333,7 +335,7 @@
 
 .registration-section-description {
     margin:5px 0 0;
-    color:#94a3b8;
+    color:#64748B;
     font-size:12px;
     line-height:1.65;
 }
@@ -498,7 +500,7 @@
 }
 
 .registration-detail-label {
-    color:#94a3b8;
+    color:#64748B;
     font-size: 12px;
     font-weight: 700;
     text-transform:uppercase;
@@ -535,7 +537,7 @@
 }
 
 .registration-upload:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     border-color:#60a5fa;
     background:#f5f9ff;
     box-shadow:0 12px 27px rgba(37,99,235,.07);
@@ -569,7 +571,7 @@
 .registration-upload-description,
 .registration-file-help {
     margin-top:4px;
-    color:#94a3b8;
+    color:#64748B;
     font-size: 12px;
     line-height:1.6;
 }
@@ -696,7 +698,7 @@
 
 .registration-submit-button:hover,
 .registration-empty-button:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     box-shadow:
         0 15px 29px rgba(37,99,235,.23),
         0 0 24px rgba(96,165,250,.10);
@@ -901,7 +903,7 @@
 .registration-empty-description {
     max-width:500px;
     margin:9px auto 0;
-    color:#94a3b8;
+    color:#64748B;
     font-size:13px;
     line-height:1.75;
 }
@@ -936,10 +938,10 @@
 }
 
 .registration-header:hover {
-    transform:translateY(-4px) rotateX(.6deg);
+    transform:translateY(-2px) rotateX(.6deg);
     border-color:rgba(96,165,250,.62);
     box-shadow:
-        0 28px 65px rgba(37,99,235,.12),
+        0 28px 24px rgba(37,99,235,.12),
         0 0 42px rgba(96,165,250,.14),
         0 0 0 1px rgba(255,255,255,.72) inset;
 }
@@ -966,10 +968,10 @@
 .registration-active-card:hover,
 .registration-previous:hover,
 .registration-empty:hover {
-    transform:translateY(-7px) rotateX(1deg);
+    transform:translateY(-2px) rotateX(1deg);
     border-color:rgba(147,197,253,.72);
     box-shadow:
-        0 25px 55px rgba(15,23,42,.105),
+        0 25px 24px rgba(15,23,42,.105),
         0 0 38px rgba(96,165,250,.12),
         0 0 0 1px rgba(255,255,255,.82) inset;
 }
@@ -1004,7 +1006,7 @@
 }
 
 .registration-upload:hover {
-    transform:translateY(-4px) translateZ(5px);
+    transform:translateY(-2px) translateZ(5px);
     box-shadow:
         0 18px 38px rgba(37,99,235,.10),
         0 0 25px rgba(96,165,250,.08);
@@ -1020,15 +1022,15 @@
 }
 
 .registration-selected:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     border-color:rgba(96,165,250,.58);
     box-shadow:
-        0 18px 40px rgba(37,99,235,.08),
+        0 18px 24px rgba(37,99,235,.08),
         0 0 28px rgba(96,165,250,.08);
 }
 
 .registration-warning:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     box-shadow:
         0 16px 34px rgba(217,119,6,.07),
         0 0 24px rgba(251,191,36,.06);
@@ -1116,7 +1118,7 @@
     .registration-previous:hover,
     .registration-empty:hover,
     .registration-header:hover {
-        transform:translateY(-4px);
+        transform:translateY(-2px);
     }
 }
 
@@ -1422,7 +1424,7 @@
             perspective(1100px)
             rotateX(var(--rx))
             rotateY(var(--ry))
-            translateY(-5px);
+            translateY(-2px);
         transition:
             transform .16s ease-out,
             box-shadow .3s ease,

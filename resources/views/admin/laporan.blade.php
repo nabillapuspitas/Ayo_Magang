@@ -138,7 +138,7 @@
 }
 
 .laporan-date-label {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .08em;
@@ -174,7 +174,7 @@
 
 .laporan-section-description {
     margin: 5px 0 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
 }
 
@@ -209,6 +209,7 @@
     border-radius: 50%;
     opacity: .55;
     content: "";
+    display: none;
 }
 
 .laporan-stat-card.total::after {
@@ -275,7 +276,7 @@
 
 .laporan-stat-description {
     margin-top: 9px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     line-height: 1.5;
 }
@@ -377,7 +378,7 @@
 
 .laporan-card-description {
     margin: 5px 0 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
 }
 
@@ -441,7 +442,7 @@
 .laporan-email {
     display: block;
     margin-top: 3px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 
@@ -491,7 +492,7 @@
 
 .laporan-empty {
     padding: 45px 20px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 13px;
     text-align: center;
 }
@@ -503,7 +504,7 @@
 
 .laporan-footer {
     margin-top: 25px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     text-align: center;
 }

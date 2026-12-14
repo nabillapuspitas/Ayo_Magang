@@ -204,6 +204,7 @@
     border-radius: 50%;
     background: var(--stat-soft);
     opacity: .7;
+    display: none;
 }
 
 .division-stat-top {
@@ -651,7 +652,7 @@
 
 .division-card-icon.inactive {
     background: #f1f5f9;
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .division-card-icon svg {
@@ -931,7 +932,7 @@
     border-radius: 18px;
     background: white;
     box-shadow:
-        0 30px 80px rgba(15,23,42,.22);
+        0 30px 24px rgba(15,23,42,.22);
     animation:
         divisionModalIn .2s ease-out;
 }
@@ -1007,7 +1008,7 @@
     border: 0;
     border-radius: 8px;
     background: #f8fafc;
-    color: #94a3b8;
+    color: #64748B;
     cursor: pointer;
     transition:
         background .18s ease,

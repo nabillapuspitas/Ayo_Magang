@@ -290,7 +290,7 @@
             border-radius: var(--radius-lg);
             background: linear-gradient(135deg, var(--navy) 0%, var(--blue-900) 45%, var(--blue-600) 100%);
             color: #fff;
-            box-shadow: 0 30px 60px -20px rgba(30, 58, 138, .45);
+            box-shadow: 0 30px 24px -20px rgba(30, 58, 138, .45);
         }
 
         .hero-media {
@@ -874,7 +874,7 @@
         }
 
         .other:hover {
-            transform: translateY(-4px);
+            transform: translateY(-2px);
             border-color: var(--blue-100);
             box-shadow: var(--shadow-md);
         }
@@ -973,7 +973,7 @@
             border-radius: var(--radius-lg);
             background: linear-gradient(120deg, var(--blue-900), var(--blue-600));
             color: #fff;
-            box-shadow: 0 24px 50px -20px rgba(30, 58, 138, .5);
+            box-shadow: 0 24px 24px -20px rgba(30, 58, 138, .5);
         }
 
         .cta::after {
@@ -985,7 +985,8 @@
             height: 320px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(255, 255, 255, .18), transparent 65%);
-        }
+    display: none;
+}
 
         .cta h2 {
             margin: 0;

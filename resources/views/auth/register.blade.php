@@ -177,7 +177,8 @@
         box-shadow:
             0 0 0 40px rgba(255,255,255,.035),
             0 0 0 80px rgba(255,255,255,.025);
-    }
+    display: none;
+}
 
     .brand-panel-content,
     .brand-panel-bottom {
@@ -437,7 +438,7 @@
     }
 
     input::placeholder {
-        color: #a0aec0;
+        color: #64748B;
     }
 
     input:hover,
@@ -455,7 +456,7 @@
     input:disabled,
     select:disabled {
         background: #f8fafc;
-        color: #a0aec0;
+        color: #64748B;
         cursor: not-allowed;
     }
 
@@ -540,7 +541,7 @@
 
     .info {
         margin-top: 6px;
-        color: #94a3b8;
+        color: #64748B;
         font-size: 12px;
         line-height: 1.55;
     }
@@ -597,7 +598,7 @@
     .login-link {
         margin-top: 18px;
         text-align: center;
-        color: #94a3b8;
+        color: #64748B;
         font-size: 12px;
     }
 
@@ -616,7 +617,7 @@
         justify-content: center;
         gap: 6px;
         margin-top: 16px;
-        color: #94a3b8;
+        color: #64748B;
         font-size: 11px;
     }
 

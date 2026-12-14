@@ -219,6 +219,7 @@
     border-radius: 50%;
     background: var(--stat-soft);
     opacity: .75;
+    display: none;
 }
 
 .stat-card-top {

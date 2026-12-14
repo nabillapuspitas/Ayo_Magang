@@ -138,6 +138,7 @@
     height: 115px;
     border-radius: 50%;
     background: var(--stat-soft);
+    display: none;
 }
 
 .stat-top {
@@ -456,7 +457,7 @@
     margin-bottom: 13px;
     border-radius: 16px;
     background: #f8fafc;
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .empty-icon svg {

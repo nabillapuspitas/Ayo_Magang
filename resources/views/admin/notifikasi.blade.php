@@ -145,7 +145,7 @@
     padding: 0 13px;
     border-radius: 10px;
     background: #f1f5f9;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     font-weight: 700;
 }
@@ -192,6 +192,7 @@
     border-radius: 50%;
     background: var(--summary-soft);
     opacity: .55;
+    display: none;
 }
 
 .notification-summary-top {
@@ -231,7 +232,7 @@
     position: relative;
     z-index: 2;
     margin-top: 12px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     font-weight: 700;
 }
@@ -546,7 +547,7 @@
 
 .notification-date {
     flex-shrink: 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     white-space: nowrap;
 }
@@ -565,7 +566,7 @@
 }
 
 .notification-read-status.read {
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .notification-status-dot {
@@ -696,7 +697,7 @@
 
 .notification-footer {
     margin-top: 27px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     text-align: center;
 }

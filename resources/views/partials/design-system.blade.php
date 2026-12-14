@@ -419,4 +419,88 @@ img {
 .app-shell .mobile-menu-button {
     border-radius: 11px;
 }
+
+/* =========================================================
+   KENYAMANAN MATA
+   - tanpa efek miring/3D saat kursor bergerak
+   - paragraf tidak terlalu lebar, jarak baris lega
+========================================================= */
+
+.registration-interactive,
+.registration-interactive.is-hovered,
+[data-notification-hero],
+#profileHero,
+.hero-image-frame {
+    transform: none !important;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+body {
+    line-height: 1.6;
+}
+
+/* Aksen ungu dari app.css diganti biru design system */
+.md-dashboard { --indigo: #0F3D7A; --purple: #0F3D7A; background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(37, 99, 235, .055),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(15, 61, 122, .045),
+            transparent 25%
+        ),
+        #f7f9fc; }
+.md-hero { background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(96, 165, 250, .20),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 72% 110%,
+            rgba(15, 61, 122, .09),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #eef5ff 0%,
+            #ffffff 62%,
+            #f8faff 100%
+        ); }
+.md-hero::after { background: rgba(37, 99, 235, .045); }
+.md-hero-button.primary { background:
+        var(--ds-gradient); }
+.md-hero-profile { background:
+        linear-gradient(
+            145deg,
+            #2563eb,
+            #0F3D7A
+        ); }
+.md-stat-division { --soft: #EFF6FF; }
+.md-card-heading-icon.purple { background: #EFF6FF; color: #0F3D7A; }
+.md-action.primary { background:
+        var(--ds-gradient); }
+.md-empty-icon { background:
+        linear-gradient(
+            135deg,
+            #edf4ff,
+            #EFF6FF
+        ); }
+.md-quick-icon.purple { background: #EFF6FF; color: #0F3D7A; }
+.md-profile-card { background:
+        linear-gradient(
+            145deg,
+            #111c3d,
+            #1d3f91 56%,
+            #0F3D7A
+        ); }
 </style>

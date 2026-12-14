@@ -53,7 +53,7 @@
 
     margin-bottom: 20px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
     font-weight: 600;
@@ -117,7 +117,7 @@
         );
 
     box-shadow:
-        0 18px 45px rgba(15, 23, 42, .055);
+        0 18px 24px rgba(15, 23, 42, .055);
 }
 
 .division-hero::before {
@@ -134,6 +134,7 @@
     border-radius: 50%;
 
     background: rgba(37, 99, 235, .065);
+    display: none;
 }
 
 .division-hero::after {
@@ -150,6 +151,7 @@
     border-radius: 50%;
 
     background: rgba(37, 99, 235, .05);
+    display: none;
 }
 
 .division-hero-content {
@@ -311,7 +313,7 @@
 .division-section-subtitle {
     margin: 6px 0 0;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
 }
@@ -378,12 +380,12 @@
 }
 
 .division-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
 
     border-color: #c8dcfa;
 
     box-shadow:
-        0 20px 42px rgba(15, 23, 42, .085);
+        0 20px 24px rgba(15, 23, 42, .085);
 }
 
 
@@ -664,7 +666,7 @@
 
     margin: 9px auto 0;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
     line-height: 1.75;
@@ -889,7 +891,7 @@
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow:
-        0 22px 55px rgba(37, 99, 235, .08),
+        0 22px 24px rgba(37, 99, 235, .08),
         0 0 0 1px rgba(255, 255, 255, .55) inset,
         0 0 35px rgba(96, 165, 250, .10);
     transform: translateZ(0);
@@ -909,10 +911,10 @@
 }
 
 .division-hero:hover {
-    transform: translateY(-4px) rotateX(.6deg);
+    transform: translateY(-2px) rotateX(.6deg);
     border-color: rgba(96, 165, 250, .62);
     box-shadow:
-        0 28px 65px rgba(37, 99, 235, .12),
+        0 28px 24px rgba(37, 99, 235, .12),
         0 0 42px rgba(96, 165, 250, .14),
         0 0 0 1px rgba(255, 255, 255, .72) inset;
 }
@@ -942,10 +944,10 @@
 }
 
 .division-info:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: rgba(96, 165, 250, .58);
     box-shadow:
-        0 18px 40px rgba(37, 99, 235, .10),
+        0 18px 24px rgba(37, 99, 235, .10),
         0 0 30px rgba(96, 165, 250, .10);
 }
 
@@ -1015,12 +1017,12 @@
 
 .division-card:hover {
     transform:
-        translateY(-9px)
+        translateY(-2px)
         rotateX(1.2deg)
         rotateY(-1deg);
     border-color: rgba(147, 197, 253, .72);
     box-shadow:
-        0 25px 55px rgba(15, 23, 42, .105),
+        0 25px 24px rgba(15, 23, 42, .105),
         0 0 38px rgba(96, 165, 250, .12),
         0 0 0 1px rgba(255, 255, 255, .82) inset;
 }
@@ -1103,7 +1105,7 @@
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow:
-        0 18px 42px rgba(15, 23, 42, .06),
+        0 18px 24px rgba(15, 23, 42, .06),
         0 0 30px rgba(96, 165, 250, .06),
         0 0 0 1px rgba(255,255,255,.72) inset;
     transition:
@@ -1113,10 +1115,10 @@
 }
 
 .division-empty:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
     border-color: rgba(147, 197, 253, .68);
     box-shadow:
-        0 24px 50px rgba(15, 23, 42, .09),
+        0 24px 24px rgba(15, 23, 42, .09),
         0 0 35px rgba(96, 165, 250, .10);
 }
 
@@ -1130,7 +1132,7 @@
 }
 
 .division-empty:hover .division-empty-icon {
-    transform: translateY(-3px) scale(1.04);
+    transform: translateY(-2px) scale(1.04);
     box-shadow:
         0 14px 30px rgba(37, 99, 235, .14),
         0 0 30px rgba(96, 165, 250, .14);
@@ -1142,11 +1144,11 @@
     .division-card:hover,
     .division-info:hover,
     .division-empty:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 
     .division-card:hover {
-        transform: translateY(-6px);
+        transform: translateY(-2px);
     }
 
 }
@@ -1159,7 +1161,7 @@
     }
 
     .division-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 
 }

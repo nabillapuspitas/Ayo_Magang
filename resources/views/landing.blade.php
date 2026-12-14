@@ -134,7 +134,7 @@
             margin-top: 2px;
             font-size: 12px;
             font-weight: 600;
-            color: #94a3b8;
+            color: #64748B;
         }
 
         .nav-links {
@@ -321,7 +321,7 @@
             border-radius: 28px;
             background: #dbeafe;
             box-shadow:
-                0 22px 55px rgba(15, 23, 42, .14),
+                0 22px 24px rgba(15, 23, 42, .14),
                 0 0 0 1px rgba(37, 99, 235, .08);
             overflow: hidden;
         }
@@ -374,7 +374,7 @@
         }
 
         .hero-floating-label {
-            color: #94a3b8;
+            color: #64748B;
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
@@ -615,8 +615,8 @@
         }
 
         .division-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 42px rgba(37, 99, 235, .10);
+            transform: translateY(-2px);
+            box-shadow: 0 18px 24px rgba(37, 99, 235, .10);
         }
 
         .division-image {
@@ -733,7 +733,8 @@
                 0 0 0 45px rgba(37,99,235,.025),
                 0 0 0 90px rgba(37,99,235,.018);
             pointer-events: none;
-        }
+    display: none;
+}
 
         .process-heading-wrap {
             position: relative;
@@ -771,7 +772,7 @@
             transform-origin: left;
             background: var(--ds-gradient);
             border-radius: inherit;
-            animation: processProgress 4s ease-in-out infinite;
+            animation: none;
         }
 
         @keyframes processProgress {
@@ -815,10 +816,10 @@
         }
 
         .process-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-2px);
             border-color: #bfdbfe;
             box-shadow:
-                0 24px 50px rgba(37,99,235,.10),
+                0 24px 24px rgba(37,99,235,.10),
                 0 4px 12px rgba(15,23,42,.04);
         }
 
@@ -1186,7 +1187,7 @@
             margin-top: 38px;
             padding-top: 17px;
             border-top: 1px solid var(--border);
-            color: #94a3b8;
+            color: #64748B;
             font-size: 12px;
         }
 
@@ -1419,6 +1420,7 @@ header{
     border-radius:50%;
     background:radial-gradient(circle,rgba(96,165,250,.16),rgba(219,234,254,.06) 45%,transparent 70%);
     pointer-events:none;
+    display: none;
 }
 .hero-grid{
     gap:64px!important;
@@ -1490,7 +1492,7 @@ header{
     border:1px solid rgba(255,255,255,.92)!important;
     background:#eaf2ff!important;
     box-shadow:
-        0 34px 80px rgba(30,64,175,.16),
+        0 34px 24px rgba(30,64,175,.16),
         0 12px 30px rgba(15,23,42,.08),
         inset 0 1px 0 rgba(255,255,255,.95)!important;
     transform:rotateY(-5deg) rotateX(2deg);
@@ -1515,10 +1517,10 @@ header{
     background:linear-gradient(125deg,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(255,255,255,.12));
 }
 .hero-image-frame:hover{
-    transform:rotateY(0deg) rotateX(0deg) translateY(-7px);
+    transform:rotateY(0deg) rotateX(0deg) translateY(-2px);
     box-shadow:
         0 45px 100px rgba(30,64,175,.20),
-        0 16px 40px rgba(15,23,42,.10);
+        0 16px 24px rgba(15,23,42,.10);
 }
 .hero-image-frame img{
     width:100%!important;
@@ -1542,12 +1544,12 @@ header{
     border-radius:18px!important;
     background:rgba(255,255,255,.88)!important;
     backdrop-filter:blur(18px)!important;
-    box-shadow:0 20px 45px rgba(30,64,175,.15)!important;
+    box-shadow:0 20px 24px rgba(30,64,175,.15)!important;
     transform:translateZ(60px);
-    animation:floatingBadge 5s ease-in-out infinite;
+    animation: none;
 }
 .hero-floating-label{
-    color:#94a3b8!important;
+    color:#64748B!important;
     font-size: 12px!important;
     letter-spacing:.08em;
     text-transform:uppercase;
@@ -1559,7 +1561,7 @@ header{
 }
 @keyframes floatingBadge{
     0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-7px)}
+    50%{transform:translateY(-2px)}
 }
 
 /* ---------- stats ---------- */
@@ -1587,11 +1589,12 @@ header{
     right:-55px;top:-55px;
     border-radius:50%;
     background:radial-gradient(circle,rgba(59,130,246,.12),transparent 70%);
+    display: none;
 }
 .stat-card:hover{
-    transform:translateY(-6px)!important;
+    transform:translateY(-2px)!important;
     border-color:#c7dcff!important;
-    box-shadow:0 20px 42px rgba(37,99,235,.09)!important;
+    box-shadow:0 20px 24px rgba(37,99,235,.09)!important;
 }
 .stat-icon{
     background:#eff6ff!important;
@@ -1617,9 +1620,9 @@ header{
     transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease!important;
 }
 .division-card:hover{
-    transform:translateY(-8px)!important;
+    transform:translateY(-2px)!important;
     border-color:#c7dcff!important;
-    box-shadow:0 25px 55px rgba(37,99,235,.12)!important;
+    box-shadow:0 25px 24px rgba(37,99,235,.12)!important;
 }
 .division-card::after{
     content:"";
@@ -1696,7 +1699,7 @@ header{
 .process-step{
     transition:transform .25s ease;
 }
-.process-step:hover{transform:translateY(-5px)}
+.process-step:hover{transform:translateY(-2px)}
 .process-number{
     box-shadow:0 10px 25px rgba(37,99,235,.18)!important;
 }
@@ -1710,16 +1713,16 @@ header{
     transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important;
 }
 .benefit-card:hover{
-    transform:translateY(-6px)!important;
+    transform:translateY(-2px)!important;
     border-color:#c7dcff!important;
-    box-shadow:0 20px 42px rgba(37,99,235,.09)!important;
+    box-shadow:0 20px 24px rgba(37,99,235,.09)!important;
 }
 
 /* ---------- testimonial ---------- */
 .testimonial-card{
     border:1px solid var(--lp-line)!important;
     background:rgba(255,255,255,.9)!important;
-    box-shadow:0 15px 40px rgba(15,23,42,.05)!important;
+    box-shadow:0 15px 24px rgba(15,23,42,.05)!important;
 }
 
 /* ---------- FAQ ---------- */
@@ -1749,12 +1752,13 @@ header{
     border:1px solid rgba(255,255,255,.10);
     box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.018);
     pointer-events:none;
+    display: none;
 }
 .cta-button{
     transition:transform .2s ease,box-shadow .2s ease!important;
 }
 .cta-button:hover{
-    transform:translateY(-3px)!important;
+    transform:translateY(-2px)!important;
     box-shadow:0 16px 35px rgba(15,23,42,.20)!important;
 }
 
@@ -1836,6 +1840,7 @@ header{
         0 0 0 55px rgba(37,99,235,.025),
         0 0 0 110px rgba(37,99,235,.015);
     pointer-events: none;
+    display: none;
 }
 
 .footer-inner {
@@ -1939,7 +1944,7 @@ a.footer-information-card {
 }
 
 .footer-information-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     border-color: #bfdbfe;
     box-shadow: 0 16px 36px rgba(37,99,235,.09);
 }
@@ -1971,7 +1976,7 @@ a.footer-information-card {
 }
 
 .footer-information-label {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -2005,7 +2010,7 @@ a.footer-information-card {
 .footer-arrow {
     margin-left: auto;
     flex-shrink: 0;
-    color: #94a3b8;
+    color: #64748B;
     transition: transform .2s ease, color .2s ease;
 }
 
@@ -2056,7 +2061,7 @@ a.footer-information-card {
 
 .footer-operational-note {
     margin-top: 2px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 
@@ -2114,7 +2119,7 @@ a.footer-information-card {
     gap: 20px;
     padding-top: 17px;
     border-top: 1px solid #e2e8f0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 
@@ -3824,7 +3829,7 @@ a.footer-information-card {
                 top: 50%;
                 pointer-events: none;
                 transform: translateY(-50%);
-                color: #94a3b8;
+                color: #64748B;
             }
 
             .alumni-search-field > svg {
@@ -3967,9 +3972,9 @@ a.footer-information-card {
             }
 
             .alumni-public-card:hover {
-                transform: translateY(-6px);
+                transform: translateY(-2px);
                 border-color: #c7dcff;
-                box-shadow: 0 20px 42px rgba(37,99,235,.09);
+                box-shadow: 0 20px 24px rgba(37,99,235,.09);
             }
 
             .alumni-card-header {
@@ -4087,7 +4092,7 @@ a.footer-information-card {
 
             .alumni-info-row small {
                 display: block;
-                color: #94a3b8;
+                color: #64748B;
                 font-size: 11px;
                 font-weight: 700;
                 text-transform: uppercase;
@@ -4489,7 +4494,7 @@ a.footer-information-card {
 }
 
 .footer-information-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     border-color: #bfdbfe;
     box-shadow: 0 16px 36px rgba(37,99,235,.09);
 }
@@ -4526,7 +4531,7 @@ a.footer-information-card {
 }
 
 .footer-information-label {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -4555,7 +4560,7 @@ a.footer-information-card {
 .footer-arrow {
     margin-left: auto;
     flex-shrink: 0;
-    color: #94a3b8;
+    color: #64748B;
     transition: transform .2s ease, color .2s ease;
 }
 
@@ -4606,7 +4611,7 @@ a.footer-information-card {
 
 .footer-operational-note {
     margin-top: 2px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 
@@ -4665,7 +4670,7 @@ a.footer-information-card {
     gap: 20px;
     padding-top: 18px;
     border-top: 1px solid #e2e8f0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 

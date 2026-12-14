@@ -124,6 +124,7 @@
     height: 310px;
     border-radius: 50%;
     background: rgba(37, 99, 235, .045);
+    display: none;
 }
 
 .detail-hero::after {
@@ -135,6 +136,7 @@
     height: 180px;
     border-radius: 50%;
     background: rgba(96, 165, 250, .04);
+    display: none;
 }
 
 .detail-hero-content {
@@ -196,7 +198,7 @@
 }
 
 .detail-hero-id-label {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .06em;
@@ -308,7 +310,7 @@
 }
 
 .detail-status-label {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .06em;
@@ -408,7 +410,7 @@
 
 .detail-card-subtitle {
     margin: 4px 0 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 13px;
     line-height: 1.6;
 }
@@ -525,7 +527,7 @@
 
 .detail-document-description {
     margin-top: 4px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 
@@ -640,7 +642,7 @@
 
 .detail-form-hint {
     margin-top: 6px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
     line-height: 1.6;
 }
@@ -718,7 +720,7 @@
 .detail-footer {
     margin-top: 26px;
     text-align: center;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 12px;
 }
 
@@ -924,7 +926,7 @@
     margin-top: 28px;
     padding: 16px 0 4px;
     text-align: center;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
 }
 
@@ -1043,7 +1045,7 @@
 }
 
 .detail-timeline-title { color: #334155; font-size: 12px; font-weight: 700; }
-.detail-timeline-meta { margin-top: 2px; color: #94a3b8; font-size: 12px; }
+.detail-timeline-meta { margin-top: 2px; color: #64748B; font-size: 12px; }
 
 .detail-timeline-text {
     margin-top: 4px;
