@@ -1205,12 +1205,7 @@ body:has(.app-shell),
     padding: 4px 16px 12px;
 }
 
-/* ---------- Kolom isian: latar lembut seperti kotak cari referensi ---------- */
-.app-shell input[type="text"], .app-shell input[type="search"], .app-shell input[type="email"],
-.app-shell input[type="password"], .app-shell input[type="date"], .app-shell input[type="number"],
-.app-shell input[type="tel"], .app-shell select, .app-shell textarea {
-    border-radius: 12px !important;
-}
+
 
 /* ---------- Halaman publik: kartu konsisten ---------- */
 .landing .stat-card,
@@ -1399,4 +1394,191 @@ body:has(.app-shell),
     padding-top: 0 !important;
     border-top: 0 !important;
 }
+
+/* =========================================================
+   KOLOM ISIAN SERAGAM DI SEMUA HALAMAN
+   - tinggi 44px, sudut 12px, latar abu sangat muda
+   - saat diklik: latar putih + garis & cincin biru
+   - dropdown dengan panah sendiri, tombol unggah file rapi
+========================================================= */
+
+:root {
+    --ds-field-h: 44px;
+    --ds-field-bg: #F8FAFC;
+    --ds-field-border: #E2E8F0;
+    --ds-field-border-hover: #CBD5E1;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]),
+select,
+textarea {
+    min-height: var(--ds-field-h) !important;
+    border: 1px solid var(--ds-field-border) !important;
+    border-radius: 12px !important;
+    background-color: var(--ds-field-bg) !important;
+    color: var(--ds-ink) !important;
+    font-family: var(--ds-font) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]),
+select {
+    height: var(--ds-field-h) !important;
+}
+
+textarea {
+    min-height: 112px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    line-height: 1.6 !important;
+    resize: vertical;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]):hover,
+select:hover,
+textarea:hover {
+    border-color: var(--ds-field-border-hover) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--ds-primary) !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .12) !important;
+    outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94A3B8 !important;
+    opacity: 1;
+}
+
+/* Dropdown: panah sendiri yang rapi */
+select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding-right: 40px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    background-size: 16px 16px !important;
+    cursor: pointer;
+}
+
+select::-ms-expand {
+    display: none;
+}
+
+/* Tanggal: ikon kalender lebih halus */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: .55;
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: .9;
+}
+
+/* Isian nonaktif / hanya-baca */
+input:disabled,
+select:disabled,
+textarea:disabled,
+input[readonly],
+textarea[readonly] {
+    background-color: #F1F5F9 !important;
+    color: var(--ds-muted) !important;
+    cursor: not-allowed;
+}
+
+/* Isian bermasalah */
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid,
+input[aria-invalid="true"],
+.has-error input,
+.has-error select,
+.has-error textarea {
+    border-color: #FCA5A5 !important;
+    background-color: #FFFBFB !important;
+}
+
+/* Unggah file */
+input[type="file"] {
+    width: 100%;
+    min-height: var(--ds-field-h);
+    padding: 6px !important;
+    border: 1px dashed #CBD5E1 !important;
+    border-radius: 12px !important;
+    background: var(--ds-field-bg) !important;
+    color: var(--ds-muted) !important;
+    font-family: var(--ds-font) !important;
+    font-size: 13px !important;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: var(--ds-primary) !important;
+    background: #F5F9FF !important;
+}
+
+input[type="file"]::file-selector-button {
+    height: 32px;
+    margin-right: 12px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--ds-primary-50);
+    color: var(--ds-primary-700);
+    font-family: var(--ds-font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--ds-primary-100);
+}
+
+/* Centang & pilihan */
+input[type="checkbox"],
+input[type="radio"] {
+    width: 18px !important;
+    height: 18px !important;
+    accent-color: var(--ds-primary);
+    cursor: pointer;
+}
+
+/* Label kolom yang konsisten */
+.app-shell form label:not([class*="box"]):not([class*="card"]):not([class*="choice"]):not([class*="check"]):not([class*="toggle"]):not([class*="switch"]):not([class*="upload"]),
+.form-label,
+.detail-form-label,
+.division-form-label,
+.akun-field label,
+.laporan-filter-field label,
+.pendaftaran-filter label {
+    color: var(--ds-ink-2) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Teks bantuan di bawah kolom */
+.form-hint,
+.detail-form-hint,
+.division-helper,
+.info,
+.registration-hint {
+    color: var(--ds-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
 </style>
