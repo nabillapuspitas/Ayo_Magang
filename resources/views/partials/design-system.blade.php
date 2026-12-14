@@ -1262,4 +1262,141 @@ body:has(.app-shell),
 .hero-image-frame:has(.hero-empty-art) {
     background: linear-gradient(160deg, #EEF4FF 0%, #FFFFFF 100%) !important;
 }
+
+/* =========================================================
+   HEADER ATAS: PUTIH, RAPI, SATU BARIS
+   + keterangan panjang di dalam halaman dihilangkan
+========================================================= */
+
+.app-shell .topbar {
+    height: 72px !important;
+    padding: 0 32px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E6EBF3 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.app-shell .topbar .page-kicker {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px !important;
+    line-height: 1.3;
+}
+
+.app-shell .topbar .page-title {
+    margin: 0;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+}
+
+.app-shell .topbar-right {
+    gap: 10px !important;
+}
+
+.topbar-date {
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #E6EBF3;
+    border-radius: 12px;
+    background: #F8FAFC !important;
+    box-shadow: none !important;
+    color: var(--ds-ink-2);
+}
+
+.topbar-date svg {
+    color: var(--ds-primary);
+}
+
+.app-shell .notification-button {
+    width: 40px !important;
+    height: 40px !important;
+    border: 1px solid #E6EBF3 !important;
+    border-radius: 12px !important;
+    background: #F8FAFC !important;
+    box-shadow: none !important;
+}
+
+.app-shell .topbar .avatar {
+    background: var(--ds-gradient) !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.app-shell .topbar-user {
+    padding-left: 12px !important;
+    border-left: 1px solid #E6EBF3 !important;
+}
+
+/* Konten mulai rapat di bawah header */
+.app-shell .page-content {
+    padding-top: 24px !important;
+}
+
+/* Kalimat keterangan panjang di dalam halaman dihilangkan */
+.division-description,
+.laporan-description,
+.notification-subtitle,
+.akun-description,
+.detail-hero-text,
+.division-hero-description,
+.registration-description,
+.profile-description,
+.status-subtitle,
+.pendaftaran-description,
+.alumni-hero-description,
+.dashboard-description,
+.notification-header > div:first-child,
+.notification-hero .notification-description {
+    display: none !important;
+}
+
+/* Baris header tinggal tombol aksi, rata kanan */
+.division-header,
+.laporan-hero,
+.notification-header,
+.akun-hero,
+.detail-page .detail-hero,
+.division-page .division-hero,
+.registration-header,
+.profile-hero,
+.status-header,
+.pendaftaran-header,
+.alumni-hero,
+.dashboard-header {
+    justify-content: flex-end !important;
+    margin-bottom: 16px !important;
+}
+
+/* Header yang isinya kosong tidak memakan tempat */
+.akun-hero,
+.status-header,
+.pendaftaran-header,
+.profile-hero,
+.division-page .division-hero,
+.notification-hero-wrap,
+.alumni-hero,
+.laporan-hero,
+.detail-page .detail-hero {
+    display: none !important;
+}
+
+.registration-header {
+    justify-content: flex-start !important;
+    margin-bottom: 18px !important;
+    padding: 18px 22px !important;
+    border-radius: var(--ds-card-radius) !important;
+    background: #FFFFFF !important;
+    box-shadow: var(--ds-card-shadow) !important;
+}
+
+.registration-header .registration-steps {
+    width: 100%;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+}
 </style>
