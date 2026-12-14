@@ -1622,6 +1622,67 @@
 .notification-channel.channel-email { background: #fef3c7; color: #92400e; }
 .notification-channel.channel-whatsapp { background: #dcfce7; color: #15803d; }
 
+
+/* =========================================================
+   KARTU NOTIFIKASI: TENANG & SESUAI ISI
+========================================================= */
+
+.notification-card {
+    border: 0 !important;
+    border-left: 0 !important;
+    background: #FFFFFF !important;
+}
+
+.notification-card::before,
+.notification-card::after {
+    display: none !important;
+}
+
+.notification-card.unread {
+    background: #FFFFFF !important;
+    box-shadow: inset 4px 0 0 var(--tone, #2563EB), 0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(15,23,42,.05) !important;
+}
+
+.notification-card.tone-warning { --tone: #D97706; --tone-bg: #FFFBEB; }
+.notification-card.tone-danger  { --tone: #DC2626; --tone-bg: #FEF2F2; }
+.notification-card.tone-success { --tone: #16A34A; --tone-bg: #ECFDF3; }
+.notification-card.tone-info    { --tone: #2563EB; --tone-bg: #EFF6FF; }
+
+.notification-card .notification-icon {
+    background: var(--tone-bg) !important;
+    color: var(--tone) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.notification-card .notification-type {
+    background: var(--tone-bg) !important;
+    color: var(--tone) !important;
+    border-color: transparent !important;
+}
+
+.notification-card .notification-name {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.notification-card .notification-message {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+.notification-card .notification-time {
+    color: #64748B !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+}
+
+.notification-card .notification-new-badge {
+    background: var(--tone-bg) !important;
+    color: var(--tone) !important;
+    border: 0 !important;
+}
+
 </style>
 
 
@@ -1850,12 +1911,32 @@
                             $notification->type
                             === 'pendaftaran_baru';
 
+                        /* Warna & ikon mengikuti isi notifikasi */
+                        $teksNotif = strtolower($notification->title . ' ' . $notification->type . ' ' . \Illuminate\Support\Str::limit((string) $notification->message, 60));
+                        $tone = match (true) {
+                            str_contains($teksNotif, 'perbaikan') => 'warning',
+                            str_contains($teksNotif, 'ditolak') => 'danger',
+                            str_contains($teksNotif, 'diterima'),
+                            str_contains($teksNotif, 'selesai'),
+                            str_contains($teksNotif, 'sertifikat'),
+                            str_contains($teksNotif, 'surat_balasan'),
+                            str_contains($teksNotif, 'konfirmasi') => 'success',
+                            default => 'info',
+                        };
+                        $toneLabel = match ($tone) {
+                            'warning' => 'Perlu Perbaikan',
+                            'danger' => 'Ditolak',
+                            'success' => $notification->typeLabel(),
+                            default => $notification->typeLabel(),
+                        };
+
                     @endphp
 
 
                     <article
                         class="
                             notification-card
+                            tone-{{ $tone }}
                             {{ $isUnread ? 'unread' : '' }}
                         "
                     >
@@ -1867,94 +1948,16 @@
                                  ICON
                             ================================================== --}}
 
-                            <div
-                                class="
-                                    notification-icon
-                                    {{
-                                        $isStatus
-                                            ? 'status'
-                                            : (
-                                                $isNew
-                                                    ? 'new'
-                                                    : 'info'
-                                            )
-                                    }}
-                                "
-                            >
-
-                                @if($isStatus)
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    >
-
-                                        <circle
-                                            cx="12"
-                                            cy="12"
-                                            r="8"
-                                        />
-
-                                        <path
-                                            d="m8.5 12 2.2 2.2 4.8-5"
-                                        />
-
-                                    </svg>
-
-
-                                @elseif($isNew)
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    >
-
-                                        <path d="M4 4h16v13H4z"/>
-
-                                        <path d="M8 21h8"/>
-
-                                        <path d="M12 17v4"/>
-
-                                        <path d="M8 8h8"/>
-
-                                        <path d="M8 12h5"/>
-
-                                    </svg>
-
-
+                            <div class="notification-icon tone-{{ $tone }}">
+                                @if($tone === 'warning')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+                                @elseif($tone === 'danger')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                                @elseif($tone === 'success')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg>
                                 @else
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    >
-
-                                        <circle
-                                            cx="12"
-                                            cy="12"
-                                            r="9"
-                                        />
-
-                                        <path d="M12 11v5"/>
-
-                                        <path d="M12 8h.01"/>
-
-                                    </svg>
-
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
                                 @endif
-
                             </div>
 
 
@@ -1995,27 +1998,9 @@
 
                                         <div class="notification-type-row">
 
-                                            @if($isStatus)
-
-                                                <span class="notification-type status">
-                                                    Status Pendaftaran
-                                                </span>
-
-
-                                            @elseif($isNew)
-
-                                                <span class="notification-type new">
-                                                    Pendaftaran
-                                                </span>
-
-
-                                            @else
-
-                                                <span class="notification-type info">
-                                                    {{ $notification->typeLabel() }}
-                                                </span>
-
-                                            @endif
+                                            <span class="notification-type tone-{{ $tone }}">
+                                                {{ $toneLabel }}
+                                            </span>
 
 
                                             {{-- SALURAN: WEBSITE / EMAIL / WHATSAPP --}}
@@ -2030,11 +2015,9 @@
 
                                     <div class="notification-time">
 
-                                        {{
-                                            $notification
-                                                ->waktuKirim()
-                                                ?->format('d/m/Y H:i')
-                                        }}
+                                        <span title="{{ $notification->waktuKirim()?->format('d/m/Y H:i') }}">
+                                            {{ $notification->waktuKirim()?->locale('id')->diffForHumans() }}
+                                        </span>
 
                                     </div>
 
