@@ -128,16 +128,6 @@
 
             @auth
 
-                @if(!auth()->user()->isAdmin())
-                    {{-- KARTU BANTUAN --}}
-                    <a href="{{ route('home') }}#faq" class="sidebar-help">
-                        <span class="sidebar-help-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-                        </span>
-                        <strong>Butuh bantuan?</strong>
-                        <span>Lihat pertanyaan yang sering diajukan seputar magang.</span>
-                    </a>
-                @endif
 
                 {{-- =================================================
                      USER CARD

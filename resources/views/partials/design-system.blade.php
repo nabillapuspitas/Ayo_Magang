@@ -994,47 +994,6 @@ body:has(.app-shell),
     color: var(--ds-danger) !important;
 }
 
-/* Kartu bantuan di sidebar peserta */
-.sidebar-help {
-    display: grid;
-    gap: 4px;
-    margin-bottom: 12px;
-    padding: 16px;
-    border-radius: 16px;
-    background: linear-gradient(160deg, #EEF4FF 0%, #F8FAFF 100%);
-    color: var(--ds-ink);
-    text-align: center;
-    text-decoration: none;
-    transition: background-color .2s;
-}
-
-.sidebar-help:hover {
-    background: #E5EEFF;
-}
-
-.sidebar-help-icon {
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 6px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--ds-gradient);
-    color: #FFFFFF;
-    box-shadow: 0 6px 14px rgba(37, 99, 235, .25);
-}
-
-.sidebar-help strong {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.sidebar-help span:last-child {
-    color: var(--ds-muted);
-    font-size: 12px;
-    line-height: 1.5;
-}
-
 /* ---------- Topbar menyatu dengan kanvas ---------- */
 .app-shell .topbar {
     background: rgba(238, 242, 249, .85) !important;

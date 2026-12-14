@@ -518,7 +518,7 @@
 
 .pendaftaran-filter {
     display: grid;
-    grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(130px, 1fr)) repeat(2, minmax(130px, 1fr)) auto;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     gap: 10px;
     align-items: end;
     padding: 16px 20px;
@@ -547,9 +547,25 @@
     font-size: 12px;
 }
 
+.pendaftaran-filter > div:first-child {
+    grid-column: span 2;
+}
+
 .pendaftaran-filter-actions {
     display: flex;
     gap: 8px;
+}
+
+.pendaftaran-filter-actions button,
+.pendaftaran-filter-actions a {
+    flex: 1;
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .pendaftaran-filter > div:first-child {
+        grid-column: auto;
+    }
 }
 
 .pendaftaran-filter-actions button,
@@ -597,11 +613,6 @@
     font-size: 12px;
 }
 
-@media (max-width: 1100px) {
-    .pendaftaran-filter {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
 
 </style>
 
