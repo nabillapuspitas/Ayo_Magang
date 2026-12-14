@@ -1618,6 +1618,41 @@
     }
 }
 
+
+/* PERBAIKAN NO. 5 & 6 */
+.detail-available.kuota-penuh {
+    border-color: #fecaca !important;
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+}
+
+.detail-jurusan-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detail-jurusan-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.detail-jurusan-list span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 </style>
 
 
@@ -1695,11 +1730,11 @@
             </a>
 
 
-            <div class="detail-available">
+            <div class="detail-available {{ $division->isKuotaPenuh() ? 'kuota-penuh' : '' }}">
 
                 <span class="detail-available-dot"></span>
 
-                Divisi Tersedia
+                {{ $division->kuotaLabel() }}
 
             </div>
 
@@ -1778,7 +1813,7 @@
                         class="detail-primary-button"
                     >
 
-                        Daftar Magang di Divisi Ini
+                        Daftar Magang
 
                         <svg
                             viewBox="0 0 24 24"
@@ -1841,7 +1876,7 @@
                     </div>
 
                     <div class="detail-quick-value">
-                        Pendaftaran Tersedia
+                        {{ $division->kuotaLabel() }}
                     </div>
 
                 </div>
@@ -2462,21 +2497,43 @@
                 <section class="detail-card detail-side-card">
 
                     <h2 class="detail-side-title">
-                        Siap untuk mendaftar?
+                        Penempatan sesuai jurusan
                     </h2>
 
                     <p class="detail-side-description">
-                        Jika divisi ini sesuai dengan minat dan
-                        kemampuanmu, kamu dapat langsung melanjutkan
-                        ke formulir pendaftaran.
+                        Peserta tidak memilih divisi saat mendaftar.
+                        Sistem menempatkan peserta ke divisi yang sesuai
+                        dengan jurusannya. Jika kuota divisi penuh atau belum
+                        ada yang sesuai, Sekretariat yang menetapkan penempatan.
                     </p>
+
+                    <div class="detail-jurusan-box">
+                        <strong>Jurusan yang sesuai untuk divisi ini:</strong>
+
+                        @if($division->daftarJurusan())
+                            <div class="detail-jurusan-list">
+                                @foreach($division->daftarJurusan() as $jurusan)
+                                    <span>{{ $jurusan }}</span>
+                                @endforeach
+                            </div>
+                        @else
+                            <div>Belum ditentukan.</div>
+                        @endif
+
+                        @if($user?->jurusan)
+                            <div style="margin-top:8px;">
+                                Jurusan kamu ({{ $user->jurusan }})
+                                {{ $division->cocokDenganJurusan($user->jurusan) ? 'sesuai dengan divisi ini.' : 'tidak termasuk daftar di atas.' }}
+                            </div>
+                        @endif
+                    </div>
 
                     <a
                         href="{{ route('mahasiswa.divisi.apply', $division) }}"
                         class="detail-side-button"
                     >
 
-                        Mulai Pendaftaran
+                        Mulai Pendaftaran Magang
 
                         <svg
                             viewBox="0 0 24 24"
@@ -2541,14 +2598,13 @@
                 <div>
 
                     <h2 class="detail-final-title">
-                        Tertarik dengan {{ $division->name }}?
+                        Tertarik magang di Diskominfo?
                     </h2>
 
                     <p class="detail-final-description">
-                        Pelajari seluruh informasi di atas,
-                        lalu lanjutkan ke proses pendaftaran
-                        apabila divisi ini sesuai dengan tujuan
-                        magangmu.
+                        Kirim pendaftaran magang. Divisi penempatan
+                        ditentukan sesuai jurusanmu, atau oleh Sekretariat
+                        bila kuota divisi yang sesuai sedang penuh.
                     </p>
 
                 </div>

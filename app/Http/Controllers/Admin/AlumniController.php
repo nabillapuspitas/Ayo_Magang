@@ -559,6 +559,23 @@ class AlumniController extends Controller
             ]
         );
     
+                /*
+        |--------------------------------------------------------------------------
+        | DIVISI OTOMATIS DARI PENDAFTARAN (PERBAIKAN)
+        |--------------------------------------------------------------------------
+        |
+        | Jika alumni terhubung dengan data pendaftaran yang sudah memiliki
+        | divisi, divisi diambil dari pendaftaran. Divisi manual hanya
+        | dipakai untuk alumni lama tanpa data pendaftaran.
+        |
+        */
+
+        $validated['division_id'] = $this->divisiManualAlumni(
+            $validated['pendaftaran_id'] ?? null,
+            $validated['division_id'] ?? null
+        );
+
+
         /*
         |--------------------------------------------------------------------------
         | UPLOAD FOTO
@@ -969,6 +986,11 @@ class AlumniController extends Controller
         // Set kolom 'nama' di tabel alumni dengan nama dari relation user
         $validated['nama'] = $pendaftaran->user?->name;
 
+        $validated['division_id'] = $this->divisiManualAlumni(
+            $validated['pendaftaran_id'] ?? null,
+            $validated['division_id'] ?? null
+        );
+
 
         /*
         |--------------------------------------------------------------------------
@@ -1326,5 +1348,28 @@ class AlumniController extends Controller
                 'success',
                 'Data alumni berhasil dihapus.'
             );
+    }
+
+
+    /**
+     * Divisi manual hanya disimpan bila alumni tidak memiliki
+     * data pendaftaran yang sudah berisi divisi.
+     */
+    private function divisiManualAlumni(
+        $pendaftaranId,
+        $divisionId
+    ): ?int {
+        if ($pendaftaranId) {
+
+            $divisiPendaftaran = Pendaftaran::query()
+                ->whereKey($pendaftaranId)
+                ->value('division_id');
+
+            if ($divisiPendaftaran) {
+                return null;
+            }
+        }
+
+        return $divisionId ? (int) $divisionId : null;
     }
 }

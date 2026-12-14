@@ -1265,6 +1265,48 @@ textarea.division-input {
 
 }
 
+
+/* =========================================================
+   PERBAIKAN: KUOTA & JURUSAN TERKAIT
+========================================================= */
+
+.division-status.kuota-penuh {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.division-status.kuota-tersedia {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.division-kuota-form {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.division-action.kuota {
+    width: 100%;
+    background: #f8fafc;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.division-action.kuota:hover {
+    background: #f1f5f9;
+}
+
+.division-jurusan {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 8px;
+    line-height: 1.6;
+}
+
+.division-jurusan strong {
+    color: #334155;
+}
+
 </style>
 
 
@@ -1941,6 +1983,13 @@ textarea.division-input {
 
                                             @endif
 
+
+                                            {{-- KUOTA (PERBAIKAN NO. 5) --}}
+                                            <span class="division-status {{ $division->isKuotaPenuh() ? 'kuota-penuh' : 'kuota-tersedia' }}">
+                                                <span class="division-status-dot"></span>
+                                                {{ $division->kuotaLabel() }}
+                                            </span>
+
                                         </div>
 
 
@@ -1953,6 +2002,12 @@ textarea.division-input {
                                             </div>
 
                                         @endif
+
+
+                                        <div class="division-jurusan">
+                                            <strong>Jurusan terkait:</strong>
+                                            {{ $division->daftarJurusan() ? implode(', ', $division->daftarJurusan()) : 'belum diisi (peserta tidak akan ditempatkan otomatis ke divisi ini)' }}
+                                        </div>
 
                                     </div>
 
@@ -2212,6 +2267,26 @@ textarea.division-input {
 
                                     </button>
 
+                                </form>
+
+
+
+                                {{-- TANDAI KUOTA (PERBAIKAN NO. 5) --}}
+
+                                <form
+                                    action="{{ route('admin.divisi.kuota', $division) }}"
+                                    method="POST"
+                                    class="division-kuota-form"
+                                >
+                                    @csrf
+                                    @method('PUT')
+
+                                    <button
+                                        type="submit"
+                                        class="division-action kuota"
+                                    >
+                                        {{ $division->isKuotaPenuh() ? 'Tandai Kuota Tersedia' : 'Tandai Kuota Penuh' }}
+                                    </button>
                                 </form>
 
 
@@ -2651,6 +2726,34 @@ textarea.division-input {
 
 
 
+                    {{-- JURUSAN TERKAIT (PERBAIKAN NO. 6) --}}
+
+                    <div class="division-form-field full">
+
+                        <label
+                            for="create_jurusan_terkait"
+                            class="division-form-label"
+                        >
+                            Jurusan Terkait
+                        </label>
+
+                        <textarea
+                            id="create_jurusan_terkait"
+                            name="jurusan_terkait"
+                            rows="3"
+                            placeholder="Contoh: Informatika, Sistem Informasi, Rekayasa Perangkat Lunak"
+                            class="division-input"
+                        >{{ old('jurusan_terkait') }}</textarea>
+
+                        <p class="division-helper">
+                            Pisahkan dengan koma atau baris baru. Peserta dengan jurusan yang sesuai
+                            akan ditempatkan otomatis ke divisi ini selama kuota belum penuh.
+                        </p>
+
+                    </div>
+
+
+
                     {{-- FOTO DIVISI --}}
 
                     <div class="division-form-field full">
@@ -2728,6 +2831,38 @@ textarea.division-input {
 
                                 <div class="division-active-description">
                                     Divisi dapat langsung dipilih peserta.
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+
+                    {{-- KUOTA PENUH (PERBAIKAN NO. 5) --}}
+
+                    <div class="division-form-field full">
+
+                        <label class="division-active-box">
+
+                            <input
+                                type="checkbox"
+                                
+                                name="kuota_penuh"
+                                value="1"
+                                @checked(old('kuota_penuh'))
+                            >
+
+                            <div>
+
+                                <div class="division-active-title">
+                                    Kuota penuh
+                                </div>
+
+                                <div class="division-active-description">
+                                    Divisi tidak menerima penempatan baru dari sistem.
                                 </div>
 
                             </div>
@@ -3081,6 +3216,34 @@ textarea.division-input {
 
 
 
+                    {{-- JURUSAN TERKAIT (PERBAIKAN NO. 6) --}}
+
+                    <div class="division-form-field full">
+
+                        <label
+                            for="edit_jurusan_terkait"
+                            class="division-form-label"
+                        >
+                            Jurusan Terkait
+                        </label>
+
+                        <textarea
+                            id="edit_jurusan_terkait"
+                            name="jurusan_terkait"
+                            rows="3"
+                            placeholder="Contoh: Informatika, Sistem Informasi, Rekayasa Perangkat Lunak"
+                            class="division-input"
+                        ></textarea>
+
+                        <p class="division-helper">
+                            Pisahkan dengan koma atau baris baru. Peserta dengan jurusan yang sesuai
+                            akan ditempatkan otomatis ke divisi ini selama kuota belum penuh.
+                        </p>
+
+                    </div>
+
+
+
                     {{-- FOTO DIVISI --}}
 
                     <div class="division-form-field full">
@@ -3166,6 +3329,38 @@ textarea.division-input {
 
                                 <div class="division-active-description">
                                     Peserta dapat melihat divisi ini.
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+
+                    {{-- KUOTA PENUH (PERBAIKAN NO. 5) --}}
+
+                    <div class="division-form-field full">
+
+                        <label class="division-active-box">
+
+                            <input
+                                type="checkbox"
+                                id="edit_kuota_penuh"
+                                name="kuota_penuh"
+                                value="1"
+                                
+                            >
+
+                            <div>
+
+                                <div class="division-active-title">
+                                    Kuota penuh
+                                </div>
+
+                                <div class="division-active-description">
+                                    Divisi tidak menerima penempatan baru dari sistem.
                                 </div>
 
                             </div>
@@ -3541,6 +3736,38 @@ textarea.division-input {
                     ? division.benefits.join('\n')
                     : '';
 
+        }
+
+
+        /* JURUSAN TERKAIT */
+
+        const jurusanTerkait =
+            document.getElementById(
+                'edit_jurusan_terkait'
+            );
+
+        if (jurusanTerkait) {
+            jurusanTerkait.value =
+                Array.isArray(
+                    division.jurusan_terkait
+                )
+                    ? division.jurusan_terkait.join(', ')
+                    : '';
+        }
+
+
+        /* KUOTA PENUH */
+
+        const kuotaPenuh =
+            document.getElementById(
+                'edit_kuota_penuh'
+            );
+
+        if (kuotaPenuh) {
+            kuotaPenuh.checked =
+                Boolean(
+                    division.kuota_penuh
+                );
         }
 
 

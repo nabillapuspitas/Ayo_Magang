@@ -83,9 +83,10 @@ class AuthController extends Controller
                 ],
 
                 'no_hp' => [
-                    'nullable',
+                    'required',
                     'string',
                     'max:30',
+                    'regex:/^(\+?62|0)8[0-9\s\-]{7,15}$/',
                 ],
             ],
             [
@@ -136,6 +137,10 @@ class AuthController extends Controller
 
                 'no_hp.max' =>
                     'Nomor HP maksimal 30 karakter.',
+                'no_hp.required' =>
+                    'Nomor WhatsApp wajib diisi untuk menerima konfirmasi penerimaan.',
+                'no_hp.regex' =>
+                    'Nomor WhatsApp tidak valid. Contoh: 081234567890.',
             ]
         );
 
@@ -171,6 +176,7 @@ class AuthController extends Controller
                         'required',
                         'string',
                         'max:50',
+                        'unique:users,nim',
                     ],
 
                     'jenjang' => [
@@ -192,6 +198,8 @@ class AuthController extends Controller
 
                     'nim.max' =>
                         'NIM maksimal 50 karakter.',
+                    'nim.unique' =>
+                        'NIM sudah terdaftar pada akun lain. Satu peserta hanya boleh memiliki satu akun.',
 
                     'jenjang.required' =>
                         'Jenjang pendidikan wajib dipilih.',
@@ -236,6 +244,7 @@ class AuthController extends Controller
                         'required',
                         'string',
                         'max:50',
+                        'unique:users,nisn',
                     ],
 
                     'kelas' => [
@@ -249,6 +258,8 @@ class AuthController extends Controller
 
                     'nisn.max' =>
                         'NISN maksimal 50 karakter.',
+                    'nisn.unique' =>
+                        'NISN sudah terdaftar pada akun lain. Satu peserta hanya boleh memiliki satu akun.',
 
                     'kelas.required' =>
                         'Kelas wajib dipilih.',
@@ -759,6 +770,7 @@ class AuthController extends Controller
                         'nullable',
                         'string',
                         'max:50',
+                        Rule::unique('users', 'nim')->ignore($user->id),
                     ],
 
                     'jenjang' => [
@@ -777,6 +789,8 @@ class AuthController extends Controller
                 [
                     'nim.max' =>
                         'NIM maksimal 50 karakter.',
+                    'nim.unique' =>
+                        'NIM sudah dipakai akun lain.',
 
                     'jenjang.max' =>
                         'Jenjang maksimal 100 karakter.',
@@ -828,6 +842,7 @@ class AuthController extends Controller
                         'nullable',
                         'string',
                         'max:50',
+                        Rule::unique('users', 'nisn')->ignore($user->id),
                     ],
 
                     'kelas' => [
@@ -838,6 +853,8 @@ class AuthController extends Controller
                 [
                     'nisn.max' =>
                         'NISN maksimal 50 karakter.',
+                    'nisn.unique' =>
+                        'NISN sudah dipakai akun lain.',
 
                     'kelas.in' =>
                         'Kelas harus X, XI, atau XII.',

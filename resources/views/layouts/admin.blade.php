@@ -309,6 +309,47 @@
 
         </div>
 
+
+        {{-- =====================================================
+             KELOLA AKUN (PERBAIKAN NO. 10)
+        ====================================================== --}}
+
+        <div class="nav-item">
+
+            <a
+                href="{{ route('admin.akun') }}"
+                class="nav-link {{ request()->routeIs('admin.akun*') ? 'active' : '' }}"
+                aria-current="{{ request()->routeIs('admin.akun*') ? 'page' : 'false' }}"
+            >
+
+                <span
+                    class="nav-icon"
+                    aria-hidden="true"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        width="20"
+                        height="20"
+                    >
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                        <path d="M19 4l1.5 1.5L23 3" />
+                    </svg>
+                </span>
+
+                <span class="nav-label">
+                    Kelola Akun
+                </span>
+
+            </a>
+
+        </div>
+
     </div>
 
 @endsection

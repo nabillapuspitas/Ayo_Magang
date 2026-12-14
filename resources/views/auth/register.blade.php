@@ -1331,6 +1331,7 @@
 
                             <label for="no_hp">
                                 Nomor HP / WhatsApp
+                                <span class="required">*</span>
                             </label>
 
                             <input
@@ -1340,10 +1341,13 @@
                                 value="{{ old('no_hp') }}"
                                 placeholder="Contoh: 081234567890"
                                 autocomplete="tel"
+                                inputmode="tel"
+                                required
                             >
 
                             <div class="info">
-                                Nomor HP digunakan sebagai informasi kontak peserta.
+                                Pastikan nomor aktif di WhatsApp. Konfirmasi penerimaan,
+                                surat balasan, dan sertifikat juga dikirim ke nomor ini.
                             </div>
 
                         </div>

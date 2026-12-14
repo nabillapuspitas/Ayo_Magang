@@ -932,6 +932,131 @@
     font-size: 11px;
 }
 
+
+/* =========================================================
+   PERBAIKAN: PENEMPATAN, DOKUMEN ADMIN, RIWAYAT STATUS
+========================================================= */
+
+.detail-placement-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.detail-placement-badge.sistem { background: #eff6ff; color: #1d4ed8; }
+.detail-placement-badge.sekretariat { background: #f5f3ff; color: #6d28d9; }
+.detail-placement-badge.menunggu { background: #fff7ed; color: #c2410c; }
+
+.detail-alert-inline {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.detail-form-file {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.detail-submit.secondary {
+    background: #ffffff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    box-shadow: none;
+}
+
+.detail-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 11px 12px;
+    border: 1px solid #dcfce7;
+    border-radius: 10px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 11px;
+}
+
+.detail-file-row a {
+    color: #15803d;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.detail-meta-line {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.detail-timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: none;
+}
+
+.detail-timeline::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 5px;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.detail-timeline-item {
+    position: relative;
+    padding: 0 0 14px 10px;
+}
+
+.detail-timeline-item:last-child { padding-bottom: 0; }
+
+.detail-timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -17px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.detail-timeline-title { color: #334155; font-size: 12px; font-weight: 800; }
+.detail-timeline-meta { margin-top: 2px; color: #94a3b8; font-size: 10px; }
+
+.detail-timeline-text {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
 </style>
 
 
@@ -1318,14 +1443,18 @@
                 </section>
 
 
-                {{-- DIVISI --}}
+                {{-- DIVISI & PENEMPATAN (PERBAIKAN NO. 6) --}}
                 <section class="detail-card">
 
                     <div class="detail-card-header">
 
                         <h2 class="detail-card-title">
-                            Divisi Magang
+                            Divisi Penempatan
                         </h2>
+
+                        <p class="detail-card-subtitle">
+                            Ditempatkan otomatis sesuai jurusan, atau ditetapkan Sekretariat bila kuota penuh atau tidak ada divisi yang sesuai.
+                        </p>
 
                     </div>
 
@@ -1334,18 +1463,80 @@
                         <div class="detail-note">
 
                             <div class="detail-data-value">
-                                {{ $pendaftaran->division?->name ?? '-' }}
+                                {{ $pendaftaran->division?->name ?? 'Belum ditempatkan' }}
                             </div>
 
-                            @if($pendaftaran->division?->hero_description)
-
-                                <div class="detail-note-text">
-                                    {{ $pendaftaran->division->hero_description }}
-                                </div>
-
+                            @if($pendaftaran->division_id === null)
+                                <span class="detail-placement-badge menunggu">
+                                    Menunggu penetapan Sekretariat
+                                </span>
+                            @elseif($pendaftaran->ditempatkan_oleh === 'sistem')
+                                <span class="detail-placement-badge sistem">
+                                    Ditempatkan oleh Sistem (sesuai jurusan)
+                                </span>
+                            @elseif($pendaftaran->ditempatkan_oleh === 'sekretariat')
+                                <span class="detail-placement-badge sekretariat">
+                                    Ditetapkan oleh Sekretariat
+                                </span>
                             @endif
 
+                            <div class="detail-note-text">
+                                Jurusan peserta: <strong>{{ $pendaftaran->user?->jurusan ?: '-' }}</strong>
+                                @if($pendaftaran->division?->isKuotaPenuh())
+                                    <br>Divisi ini sedang ditandai <strong>kuota penuh</strong>.
+                                @endif
+                            </div>
+
                         </div>
+
+                        @if(!$pendaftaran->isFinal())
+
+                            <form
+                                action="{{ route('admin.pendaftaran.divisi', $pendaftaran) }}"
+                                method="POST"
+                            >
+                                @csrf
+                                @method('PUT')
+
+                                <div class="detail-form-group">
+
+                                    <label
+                                        for="division_id"
+                                        class="detail-form-label"
+                                    >
+                                        {{ $pendaftaran->division_id ? 'Pindahkan ke Divisi Lain' : 'Tetapkan Divisi (Sekretariat)' }}
+                                    </label>
+
+                                    <select
+                                        name="division_id"
+                                        id="division_id"
+                                        class="detail-form-select"
+                                        required
+                                    >
+                                        <option value="">-- Pilih Divisi --</option>
+
+                                        @foreach($divisiPilihan as $divisi)
+                                            <option
+                                                value="{{ $divisi->id }}"
+                                                @selected((int) old('division_id', $pendaftaran->division_id) === $divisi->id)
+                                            >
+                                                {{ $divisi->name }}{{ $divisi->cocokDenganJurusan($pendaftaran->user?->jurusan) ? ' - sesuai jurusan' : '' }}{{ $divisi->isKuotaPenuh() ? ' (kuota penuh)' : '' }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="detail-submit secondary"
+                                >
+                                    Simpan Penempatan
+                                </button>
+
+                            </form>
+
+                        @endif
 
                     </div>
 
@@ -1543,6 +1734,13 @@
                             mengirimkannya kembali untuk diverifikasi.
                         </p>
 
+
+                        @if($pendaftaran->division_id === null)
+                            <div class="detail-alert-inline">
+                                Divisi peserta belum ditetapkan. Tetapkan divisi pada kartu
+                                <strong>Divisi Penempatan</strong> sebelum memilih keputusan <strong>Diterima</strong>.
+                            </div>
+                        @endif
 
                         <form
                             id="verificationForm"
@@ -1788,6 +1986,195 @@
                 @endif
 
 
+                {{-- =================================================
+                     KONFIRMASI PENERIMAAN (PERBAIKAN NO. 2)
+                ================================================== --}}
+                @if($pendaftaran->status === 'diterima')
+
+                    <section class="detail-completed">
+
+                        <h2 class="detail-completed-title">
+                            Konfirmasi Penerimaan
+                        </h2>
+
+                        <p class="detail-completed-text">
+                            Konfirmasi dikirim otomatis ke email dan WhatsApp peserta saat status diubah menjadi Diterima.
+                        </p>
+
+                        <div class="detail-meta-line">
+                            Email: <strong>{{ $pendaftaran->user?->email ?? '-' }}</strong><br>
+                            WhatsApp: <strong>{{ $pendaftaran->user?->no_hp ?: '-' }}</strong>
+                        </div>
+
+                        @if($pendaftaran->konfirmasi_terkirim_at)
+                            <div class="detail-file-row">
+                                <span>Terkirim {{ $pendaftaran->konfirmasi_terkirim_at->format('d/m/Y H:i') }}</span>
+                            </div>
+                        @else
+                            <div class="detail-alert-inline">
+                                Konfirmasi belum berhasil terkirim ke email maupun WhatsApp.
+                            </div>
+                        @endif
+
+                        <form
+                            action="{{ route('admin.pendaftaran.konfirmasi', $pendaftaran) }}"
+                            method="POST"
+                        >
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="detail-submit secondary"
+                            >
+                                {{ $pendaftaran->konfirmasi_terkirim_at ? 'Kirim Ulang Konfirmasi' : 'Kirim Konfirmasi' }}
+                            </button>
+                        </form>
+
+                    </section>
+
+                @endif
+
+
+                {{-- =================================================
+                     SURAT BALASAN (PERBAIKAN NO. 3)
+                ================================================== --}}
+                @if($pendaftaran->bisaUnggahSuratBalasan())
+
+                    <section class="detail-completed">
+
+                        <h2 class="detail-completed-title">
+                            Surat Balasan
+                        </h2>
+
+                        <p class="detail-completed-text">
+                            Unggah surat balasan resmi. Surat dikirim ke email peserta, diberitahukan lewat
+                            WhatsApp dan notifikasi website, dan dapat diunduh dari halaman status peserta.
+                        </p>
+
+                        @if($pendaftaran->surat_balasan)
+                            <div class="detail-file-row">
+                                <span>
+                                    Terkirim {{ $pendaftaran->surat_balasan_dikirim_at?->format('d/m/Y H:i') ?? '-' }}
+                                </span>
+                                <a href="{{ route('admin.pendaftaran.dokumen', [$pendaftaran, 'surat-balasan']) }}">
+                                    Unduh
+                                </a>
+                            </div>
+                        @endif
+
+                        <form
+                            action="{{ route('admin.pendaftaran.surat-balasan', $pendaftaran) }}"
+                            method="POST"
+                            enctype="multipart/form-data"
+                        >
+                            @csrf
+
+                            <div class="detail-form-group">
+                                <label
+                                    for="surat_balasan"
+                                    class="detail-form-label"
+                                >
+                                    {{ $pendaftaran->surat_balasan ? 'Ganti Surat Balasan' : 'File Surat Balasan' }}
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="surat_balasan"
+                                    id="surat_balasan"
+                                    accept="application/pdf,.pdf"
+                                    class="detail-form-file"
+                                    data-max-mb="5"
+                                    required
+                                >
+
+                                <div class="detail-form-hint">
+                                    Format PDF, ukuran maksimal 5 MB.
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="detail-submit"
+                            >
+                                Unggah &amp; Kirim Surat Balasan
+                            </button>
+                        </form>
+
+                    </section>
+
+                @endif
+
+
+                {{-- =================================================
+                     SERTIFIKAT (PERBAIKAN NO. 4)
+                ================================================== --}}
+                @if($pendaftaran->bisaUnggahSertifikat())
+
+                    <section class="detail-completed">
+
+                        <h2 class="detail-completed-title">
+                            Sertifikat Magang
+                        </h2>
+
+                        <p class="detail-completed-text">
+                            Unggah sertifikat. Sertifikat dikirim ke email peserta, diberitahukan lewat
+                            WhatsApp dan notifikasi website, dan dapat diunduh dari dashboard peserta.
+                        </p>
+
+                        @if($pendaftaran->sertifikat)
+                            <div class="detail-file-row">
+                                <span>
+                                    Terkirim {{ $pendaftaran->sertifikat_dikirim_at?->format('d/m/Y H:i') ?? '-' }}
+                                </span>
+                                <a href="{{ route('admin.pendaftaran.dokumen', [$pendaftaran, 'sertifikat']) }}">
+                                    Unduh
+                                </a>
+                            </div>
+                        @endif
+
+                        <form
+                            action="{{ route('admin.pendaftaran.sertifikat', $pendaftaran) }}"
+                            method="POST"
+                            enctype="multipart/form-data"
+                        >
+                            @csrf
+
+                            <div class="detail-form-group">
+                                <label
+                                    for="sertifikat"
+                                    class="detail-form-label"
+                                >
+                                    {{ $pendaftaran->sertifikat ? 'Ganti Sertifikat' : 'File Sertifikat' }}
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="sertifikat"
+                                    id="sertifikat"
+                                    accept="application/pdf,.pdf"
+                                    class="detail-form-file"
+                                    data-max-mb="5"
+                                    required
+                                >
+
+                                <div class="detail-form-hint">
+                                    Format PDF, ukuran maksimal 5 MB.
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="detail-submit finish"
+                            >
+                                Unggah &amp; Kirim Sertifikat
+                            </button>
+                        </form>
+
+                    </section>
+
+                @endif
+
+
                 {{-- RIWAYAT --}}
 
                 <section class="detail-card detail-history-card">
@@ -1797,11 +2184,11 @@
                         <div>
 
                             <h2 class="detail-card-title">
-                                Informasi Riwayat
+                                Riwayat Status
                             </h2>
 
                             <p class="detail-card-subtitle">
-                                Informasi penyimpanan riwayat pendaftaran peserta.
+                                Setiap perubahan status dicatat beserta pengubah dan waktunya.
                             </p>
 
                         </div>
@@ -1810,69 +2197,51 @@
 
                     <div class="detail-card-body">
 
-                        <div class="detail-history">
+                        @if($pendaftaran->statusHistories->isEmpty())
 
-                            <div class="detail-history-item">
-
-                                <div class="detail-history-icon">
-                                    📋
+                            <div class="detail-note">
+                                <div class="detail-note-text" style="margin-top:0;">
+                                    Belum ada riwayat tercatat. Riwayat mulai dicatat sejak pembaruan sistem ini.
                                 </div>
-
-                                <div class="detail-history-content">
-
-                                    <div class="detail-history-title">
-                                        Riwayat Pendaftaran Tersimpan
-                                    </div>
-
-                                    <div class="detail-history-text">
-                                        Setiap pengajuan pendaftaran disimpan sebagai data
-                                        tersendiri agar riwayat peserta tetap tercatat.
-                                    </div>
-
-                                </div>
-
                             </div>
 
+                        @else
 
-                            <div class="detail-history-item">
+                            <ol class="detail-timeline">
 
-                                <div class="detail-history-icon">
-                                    ↻
-                                </div>
+                                @foreach($pendaftaran->statusHistories as $riwayat)
 
-                                <div class="detail-history-content">
+                                    <li class="detail-timeline-item">
 
-                                    <div class="detail-history-title">
-                                        Pendaftaran Berikutnya
-                                    </div>
+                                        <div class="detail-timeline-title">
+                                            @if($riwayat->status_lama && $riwayat->status_lama !== $riwayat->status_baru)
+                                                {{ $riwayat->statusLamaLabel() }} &rarr; {{ $riwayat->statusBaruLabel() }}
+                                            @else
+                                                {{ $riwayat->statusBaruLabel() }}
+                                            @endif
+                                        </div>
 
-                                    <div class="detail-history-text">
-                                        Jika peserta melakukan pendaftaran kembali setelah
-                                        status sebelumnya <strong>Selesai Magang</strong>
-                                        atau <strong>Ditolak</strong>, data sebelumnya
-                                        tetap tersimpan sebagai riwayat.
-                                    </div>
+                                        <div class="detail-timeline-meta">
+                                            {{ $riwayat->created_at?->format('d/m/Y H:i') }}
+                                            &middot; oleh {{ $riwayat->namaPengubah() }}
+                                        </div>
 
-                                </div>
+                                        @if($riwayat->keterangan)
+                                            <div class="detail-timeline-text">{{ $riwayat->keterangan }}</div>
+                                        @endif
 
-                            </div>
+                                    </li>
 
+                                @endforeach
 
-                            <div class="detail-history-id">
+                            </ol>
 
-                                <span>ID Pendaftaran</span>
-
-                                <strong>
-                                    #{{ $pendaftaran->id }}
-                                </strong>
-
-                            </div>
-
-                        </div>
+                        @endif
 
                     </div>
 
-                </section>
+                
+</section>
 
             </aside>
 
@@ -1886,6 +2255,20 @@
 <script>
 
 document.addEventListener('DOMContentLoaded', function () {
+
+    /* Pesan bila ukuran file melebihi batas (Gambar 40) */
+    document.querySelectorAll('input[type="file"][data-max-mb]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            const maks = parseFloat(input.dataset.maxMb) * 1024 * 1024;
+            const file = input.files && input.files[0];
+
+            if (file && file.size > maks) {
+                alert('Ukuran file melebihi ' + input.dataset.maxMb + ' MB. Silakan pilih file yang lebih kecil.');
+                input.value = '';
+            }
+        });
+    });
+
 
     const statusSelect =
         document.getElementById('status');

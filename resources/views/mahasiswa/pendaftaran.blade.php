@@ -1937,64 +1937,6 @@
 
 
 
-            {{-- =================================================
-                 BELUM ADA DIVISI
-            ================================================== --}}
-
-            @if(!$kesekDivision)
-
-
-                <section class="registration-empty">
-
-                    <div class="registration-empty-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.7"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <circle cx="12" cy="12" r="9"/>
-
-                            <path d="M12 11v5"/>
-
-                            <path d="M12 8h.01"/>
-
-                        </svg>
-
-                    </div>
-
-
-                    <h2 class="registration-empty-title">
-                        Bagian Kesekretariatan Belum Tersedia
-                    </h2>
-
-
-                    <p class="registration-empty-description">
-
-                        Saat ini belum ada divisi magang yang tersedia.
-                        Silakan kembali lagi nanti untuk melihat
-                        informasi divisi yang tersedia.
-
-                    </p>
-
-
-                    <a
-                        href="{{ route('mahasiswa.divisi') }}"
-                        class="registration-empty-button"
-                    >
-
-                        Lihat Informasi Divisi
-
-                    </a>
-
-                </section>
-
-
-            @else
 
 
                 {{-- =================================================
@@ -2263,7 +2205,7 @@
                     </section>
 
                     {{-- =================================================
-                         PENDAFTARAN MELALUI BAGIAN KESEKRETARIATAN
+                         PENEMPATAN DIVISI (PERBAIKAN NO. 6)
                     ================================================== --}}
 
                     <section class="registration-section">
@@ -2271,60 +2213,60 @@
                             <div class="registration-section-number">02</div>
                             <div>
                                 <h2 class="registration-section-title">
-                                    Pendaftaran melalui Bagian Kesekretariatan
+                                    Penempatan Divisi
                                 </h2>
                                 <p class="registration-section-description">
-                                    Seluruh peserta magang melakukan pendaftaran melalui Bagian Kesekretariatan.
+                                    Anda tidak perlu memilih divisi. Penempatan ditentukan sesuai jurusan.
                                 </p>
                             </div>
                         </div>
-
-                        {{-- division_id tetap dikirim agar backend dan database tetap berjalan --}}
-                        <input type="hidden" id="division_id" name="division_id"
-                               value="{{ $kesekDivision->id }}">
 
                         <div class="registration-selected">
                             <div class="registration-selected-label">
-                                Bagian Pendaftaran
+                                Jurusan Anda
                             </div>
 
                             <div class="registration-selected-name">
-                                {{ $kesekDivision->name }}
+                                {{ $user->jurusan ?: 'Belum diisi di profil' }}
                             </div>
-
-                            @if($kesekDivision->category)
-                                <div class="registration-selected-category">
-                                    {{ $kesekDivision->category }}
-                                </div>
-                            @endif
 
                             <div class="registration-selected-info">
                                 <div class="registration-selected-info-title">
-                                    Penempatan Peserta Magang
+                                    @if($perkiraanDivisi)
+                                        Perkiraan penempatan: {{ $perkiraanDivisi->name }}
+                                    @else
+                                        Penempatan ditentukan Sekretariat
+                                    @endif
                                 </div>
                                 <div class="registration-selected-info-description">
-                                    Peserta tidak perlu memilih divisi atau bidang magang saat melakukan pendaftaran. Penempatan akan dilakukan setelah proses administrasi dan verifikasi selesai.
+                                    @if($perkiraanDivisi)
+                                        Sistem akan menempatkan Anda di divisi yang sesuai dengan jurusan dan masih memiliki kuota.
+                                        Penempatan akhir tetap dikonfirmasi admin saat verifikasi.
+                                    @else
+                                        Saat ini belum ada divisi yang sesuai jurusan Anda atau kuotanya sedang penuh.
+                                        Pendaftaran tetap dapat dikirim, lalu Sekretariat akan menetapkan divisi penempatan Anda.
+                                    @endif
                                 </div>
                             </div>
                         </div>
 
-                        <div class="registration-division-info" style="margin-top:18px;">
-                            <div>
-                                <h3 class="registration-division-info-title">
-                                    Informasi Penempatan Peserta Magang
-                                </h3>
-                                <p class="registration-division-info-category">
-                                    Ketentuan Penempatan
-                                </p>
-                                <p class="registration-division-info-description">
-                                    Divisi atau bidang tempat pelaksanaan magang akan ditentukan oleh Bagian Kesekretariatan berdasarkan kebutuhan, ketersediaan, serta pertimbangan yang berlaku di Diskominfo Kabupaten Grobogan.
-                                </p>
+                        @if(!$user->jurusan)
+                            <div class="registration-division-info" style="margin-top:18px;">
+                                <div>
+                                    <h3 class="registration-division-info-title">
+                                        Lengkapi jurusan di profil
+                                    </h3>
+                                    <p class="registration-division-info-description">
+                                        Jurusan dipakai untuk menempatkan Anda secara otomatis.
+                                        <a href="{{ route('mahasiswa.profile') }}">Buka halaman profil</a>.
+                                    </p>
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <a href="{{ route('mahasiswa.divisi') }}"
                            class="registration-division-link">
-                            Lihat informasi seluruh divisi
+                            Lihat detail divisi dan status kuota
                             <svg viewBox="0 0 24 24" fill="none"
                                  stroke="currentColor" stroke-width="2"
                                  stroke-linecap="round" stroke-linejoin="round">
@@ -2535,9 +2477,6 @@
                 </form>
 
 
-            @endif
-
-
         @endif
 
 
@@ -2548,10 +2487,10 @@
      CATATAN PENDAFTARAN
 ========================================================= --}}
 
-{{-- 
-    Peserta tidak memilih divisi secara manual.
-    division_id Bagian Kesekretariatan dikirim melalui hidden input.
-    Penempatan divisi peserta ditentukan oleh pihak Kesekretariatan.
+{{--
+    Peserta tidak memilih divisi (perbaikan no. 6).
+    Sistem menempatkan sesuai jurusan; bila tidak ada / kuota penuh,
+    Sekretariat yang menetapkan.
 --}}
 
 <script>

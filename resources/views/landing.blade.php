@@ -71,8 +71,13 @@
             font: inherit;
         }
 
+        /*
+         | Perbaikan no. 7: "overflow: hidden" membuat header
+         | (position: sticky) ikut tergulir. "clip" tetap memotong
+         | elemen yang keluar layar tanpa mematikan sticky.
+         */
         .landing {
-            overflow: hidden;
+            overflow-x: clip;
         }
 
         .container {
@@ -85,9 +90,10 @@
         ====================================================== */
 
         .navbar {
+            position: -webkit-sticky;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
             background: rgba(255, 255, 255, .94);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(226, 232, 240, .9);
@@ -1369,7 +1375,7 @@
 }
 
 html{scroll-behavior:smooth}
-body{overflow-x:hidden}
+body{overflow-x:clip}
 
 /* ---------- subtle page atmosphere ---------- */
 main{position:relative}
@@ -1647,6 +1653,19 @@ header{
 }
 .division-badge{
     box-shadow:0 7px 18px rgba(37,99,235,.10);
+}
+
+/* ---------- perbaikan no. 5: status kuota ---------- */
+.division-status.kuota-penuh{
+    background:#fef2f2!important;
+    color:#dc2626!important;
+    border-color:#fecaca!important;
+}
+.division-jurusan-info{
+    margin:8px 0 0;
+    color:#64748b;
+    font-size:12px;
+    line-height:1.5;
 }
 
 /* ---------- process ---------- */
@@ -2717,9 +2736,9 @@ a.footer-information-card {
                     </h2>
 
                     <p class="section-description">
-                        Pilih divisi aktif yang tersedia dan
-                        pelajari informasi program sebelum
-                        melakukan pendaftaran.
+                        Kenali divisi beserta status kuotanya.
+                        Peserta tidak memilih divisi: penempatan
+                        ditentukan sesuai jurusan.
                     </p>
 
                 </div>
@@ -2789,13 +2808,20 @@ a.footer-information-card {
                                 </p>
 
 
+                                @if($division->daftarJurusan())
+                                    <p class="division-jurusan-info">
+                                        Jurusan: {{ implode(', ', $division->daftarJurusan()) }}
+                                    </p>
+                                @endif
+
+
                                 <div class="division-footer">
 
-                                    <span class="division-status">
+                                    <span class="division-status {{ $division->isKuotaPenuh() ? 'kuota-penuh' : '' }}">
 
                                         <span class="division-status-dot"></span>
 
-                                        Divisi Aktif
+                                        {{ $division->kuotaLabel() }}
 
                                     </span>
 

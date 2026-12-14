@@ -6,6 +6,7 @@ use App\Models\Division;
 use App\Models\Notification;
 use App\Models\Pendaftaran;
 use App\Models\User;
+use App\Services\PenempatanService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -150,6 +151,9 @@ class PendaftaranController extends Controller
                 'pendaftaranAktif' => $pendaftaranAktif,
                 'selectedDivision' => $kesekDivision,
                 'kesekDivision' => $kesekDivision,
+
+                // Perkiraan penempatan sesuai jurusan (perbaikan no. 6)
+                'perkiraanDivisi' => app(PenempatanService::class)->cariDivisi($user),
             ]
         );
     }
@@ -248,33 +252,22 @@ class PendaftaranController extends Controller
 
         /*
          * =====================================================
-         * BAGIAN KESEKRETARIATAN
+         * PENEMPATAN OTOMATIS SESUAI JURUSAN (PERBAIKAN NO. 6)
          * =====================================================
          *
-         * Divisi tujuan ditentukan dari backend.
-         * Input division_id dari request tidak digunakan.
+         * Peserta tidak memilih divisi. Sistem mencari divisi
+         * yang sesuai jurusan dan kuotanya belum penuh.
+         * Jika tidak ada, penempatan diserahkan ke Sekretariat
+         * (division_id dibiarkan kosong).
          */
 
-        $division = Division::query()
-            ->where('is_active', true)
-            ->orderBy('name')
-            ->get()
-            ->filter(function ($division) {
-                return stripos(
-                    $division->name ?? '',
-                    'sekretariat'
-                ) !== false;
-            })
-            ->first();
+        $penempatan = app(PenempatanService::class);
 
-        if (!$division) {
-            return back()
-                ->withInput()
-                ->withErrors([
-                    'pendaftaran' =>
-                        'Bagian Kesekretariatan belum tersedia atau sedang tidak aktif. Silakan hubungi administrator.',
-                ]);
-        }
+        $division = $penempatan->cariDivisi($user);
+
+        $alasanSekretariat = $division
+            ? null
+            : $penempatan->alasanTidakDitempatkan($user);
 
         /*
          * =====================================================
@@ -453,12 +446,11 @@ class PendaftaranController extends Controller
             'user_id' =>
                 $user->id,
 
-            /*
-             * Selalu menggunakan Bagian Kesekretariatan.
-             * Bukan dari input pengguna.
-             */
             'division_id' =>
-                $division->id,
+                $division?->id,
+
+            'ditempatkan_oleh' =>
+                $division ? 'sistem' : null,
 
             'no_hp' =>
                 $validated['no_hp'],
@@ -525,10 +517,20 @@ class PendaftaranController extends Controller
                 function () use (
                     $data,
                     $user,
-                    $division
+                    $division,
+                    $alasanSekretariat
                 ) {
                     $pendaftaran = Pendaftaran::create(
                         $data
+                    );
+
+                    $pendaftaran->catatRiwayat(
+                        null,
+                        'verifikasi',
+                        $division
+                            ? 'Pendaftaran dikirim. Ditempatkan otomatis di ' . $division->name . ' sesuai jurusan.'
+                            : 'Pendaftaran dikirim. ' . $alasanSekretariat . ' Penempatan menunggu Sekretariat.',
+                        $user->id
                     );
 
                     $admins = User::query()
@@ -559,9 +561,12 @@ class PendaftaranController extends Controller
                                 $user->name .
                                 ' (' .
                                 $jenisPeserta .
-                                ') mengirim pendaftaran magang melalui Bagian "' .
-                                $division->name .
-                                '". Penempatan divisi peserta akan ditentukan oleh pihak Kesekretariatan.',
+                                ') mengirim pendaftaran magang. ' .
+                                (
+                                    $division
+                                        ? 'Ditempatkan otomatis di "' . $division->name . '" sesuai jurusan.'
+                                        : $alasanSekretariat . ' Mohon Sekretariat menetapkan divisi.'
+                                ),
 
                             'related_id' =>
                                 $pendaftaran->id,
@@ -597,7 +602,9 @@ class PendaftaranController extends Controller
             )
             ->with(
                 'success',
-                'Pendaftaran magang berhasil dikirim melalui Bagian Kesekretariatan dan sedang menunggu verifikasi admin. Penempatan divisi akan ditentukan kemudian oleh pihak Kesekretariatan.'
+                $division
+                    ? 'Pendaftaran magang berhasil dikirim dan sedang menunggu verifikasi admin. Sesuai jurusan Anda, penempatan sementara di ' . $division->name . '.'
+                    : 'Pendaftaran magang berhasil dikirim dan sedang menunggu verifikasi admin. Divisi penempatan akan ditentukan oleh Sekretariat.'
             );
     }
 
@@ -718,6 +725,13 @@ class PendaftaranController extends Controller
                      * =================================================
                      */
 
+                    $pendaftaran->catatRiwayat(
+                        'perlu_perbaikan',
+                        'verifikasi',
+                        'Peserta mengunggah ulang surat pengantar yang sudah diperbaiki.',
+                        $user->id
+                    );
+
                     $pendaftaran->update([
 
                         'surat_pengantar' =>
@@ -833,6 +847,30 @@ class PendaftaranController extends Controller
         return $this->kirimUlangPerbaikan(
             $request,
             $pendaftaran
+        );
+    }
+
+
+    /**
+     * =====================================================
+     * UNDUH SURAT BALASAN / SERTIFIKAT (PERBAIKAN NO. 3 & 4)
+     * =====================================================
+     *
+     * File disimpan privat, hanya pemilik pendaftaran yang
+     * dapat mengunduhnya.
+     */
+    public function unduhDokumen(
+        Request $request,
+        Pendaftaran $pendaftaran,
+        string $jenis
+    ) {
+        if ($pendaftaran->user_id !== $request->user()->id) {
+            abort(403, 'Anda tidak memiliki akses ke dokumen ini.');
+        }
+
+        return \App\Http\Controllers\Admin\PendaftaranController::responsUnduh(
+            $pendaftaran,
+            $jenis
         );
     }
 }

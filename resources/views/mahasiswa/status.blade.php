@@ -2025,13 +2025,13 @@
 
 
                     <div class="status-summary-label">
-                        Divisi Terpilih
+                        Divisi Penempatan
                     </div>
 
 
                     <div class="status-summary-value">
 
-                        {{ $pendaftaran->division?->name ?? '-' }}
+                        {{ $pendaftaran->division?->name ?? 'Menunggu Sekretariat' }}
 
                     </div>
 
@@ -2421,11 +2421,10 @@
 
                                         <div class="status-step-description">
 
-                                            Pendaftaran untuk divisi
-                                            <strong>
-                                                {{ $pendaftaran->division?->name ?? '-' }}
-                                            </strong>
-                                            telah berhasil dikirim.
+                                            Pendaftaran magang telah berhasil dikirim.
+                                            @if($pendaftaran->division)
+                                                Penempatan: <strong>{{ $pendaftaran->division->name }}</strong>.
+                                            @endif
 
                                         </div>
 
@@ -2841,9 +2840,19 @@
 
                                         {{
                                             $pendaftaran->division?->name
-                                            ?? '-'
+                                            ?? 'Belum ditempatkan'
                                         }}
 
+                                    </div>
+
+                                    <div class="status-detail-secondary">
+                                        @if($pendaftaran->division_id === null)
+                                            Penempatan menunggu keputusan Sekretariat karena belum ada divisi yang sesuai jurusan atau kuotanya sedang penuh.
+                                        @elseif($pendaftaran->ditempatkan_oleh === 'sistem')
+                                            Ditempatkan otomatis sesuai jurusan.
+                                        @elseif($pendaftaran->ditempatkan_oleh === 'sekretariat')
+                                            Ditetapkan oleh Sekretariat.
+                                        @endif
                                     </div>
 
 
@@ -2991,6 +3000,93 @@
 
                     </section>
 
+
+
+                    {{-- =================================================
+                         SURAT BALASAN & SERTIFIKAT (PERBAIKAN NO. 3 & 4)
+                    ================================================== --}}
+
+                    @if(in_array($pendaftaran->status, ['diterima', 'selesai'], true))
+
+                        <section class="status-card">
+
+                            <div class="status-card-header">
+
+                                <h2 class="status-card-title">
+                                    Dokumen dari Diskominfo
+                                </h2>
+
+                                <p class="status-card-description">
+                                    Surat balasan dan sertifikat juga dikirim ke email dan WhatsApp Anda.
+                                </p>
+
+                            </div>
+
+                            <div class="status-card-body">
+
+                                @foreach([
+                                    'surat-balasan' => [
+                                        'label' => 'Surat Balasan',
+                                        'ada' => $pendaftaran->punyaSuratBalasan(),
+                                        'waktu' => $pendaftaran->surat_balasan_dikirim_at,
+                                        'kosong' => 'Surat balasan sedang disiapkan admin.',
+                                    ],
+                                    'sertifikat' => [
+                                        'label' => 'Sertifikat Magang',
+                                        'ada' => $pendaftaran->punyaSertifikat(),
+                                        'waktu' => $pendaftaran->sertifikat_dikirim_at,
+                                        'kosong' => $pendaftaran->status === 'selesai'
+                                            ? 'Sertifikat sedang disiapkan admin.'
+                                            : 'Sertifikat tersedia setelah magang selesai.',
+                                    ],
+                                ] as $jenis => $dok)
+
+                                    <div class="status-document" style="margin-bottom:10px;">
+
+                                        <div class="status-document-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                <path d="M14 2v6h6"/>
+                                                <path d="M12 12v6"/>
+                                                <path d="m9 15 3 3 3-3"/>
+                                            </svg>
+                                        </div>
+
+                                        <div>
+
+                                            <div class="status-document-name">
+                                                {{ $dok['label'] }}
+                                            </div>
+
+                                            @if($dok['ada'])
+                                                <a
+                                                    href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, $jenis]) }}"
+                                                    class="status-document-link"
+                                                >
+                                                    Unduh PDF
+                                                </a>
+                                                @if($dok['waktu'])
+                                                    <div class="status-detail-secondary">
+                                                        Dikirim {{ $dok['waktu']->format('d M Y, H:i') }}
+                                                    </div>
+                                                @endif
+                                            @else
+                                                <div class="status-detail-secondary">
+                                                    {{ $dok['kosong'] }}
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                    </div>
+
+                                @endforeach
+
+                            </div>
+
+                        </section>
+
+                    @endif
 
 
                     {{-- =================================================

@@ -503,6 +503,23 @@
             cursor: pointer;
         }
 
+        .forgot-link {
+            color: var(--blue);
+            font-size: 9px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-link-alert {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
+        }
+
         .remember-label input {
             width: 15px;
             height: 15px;
@@ -876,6 +893,14 @@
 
                             </ul>
 
+                            {{-- Tautan lupa password saat login gagal (Gambar 3 & 21) --}}
+                            <a
+                                href="{{ route('password.request') }}"
+                                class="forgot-link forgot-link-alert"
+                            >
+                                Lupa password? Atur ulang di sini
+                            </a>
+
                         </div>
 
                     @endif
@@ -1073,6 +1098,14 @@
                                 </span>
 
                             </label>
+
+                            {{-- LUPA PASSWORD (PERBAIKAN NO. 8) --}}
+                            <a
+                                href="{{ route('password.request') }}"
+                                class="forgot-link"
+                            >
+                                Lupa password?
+                            </a>
 
                         </div>
 

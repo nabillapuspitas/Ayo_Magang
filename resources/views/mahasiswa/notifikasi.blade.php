@@ -1606,6 +1606,23 @@
     }
 }
 
+
+/* PERBAIKAN NO. 2: saluran pengiriman notifikasi */
+.notification-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notification-channel.channel-website { background: #eff6ff; color: #1d4ed8; }
+.notification-channel.channel-email { background: #fef3c7; color: #92400e; }
+.notification-channel.channel-whatsapp { background: #dcfce7; color: #15803d; }
+
 </style>
 
 
@@ -1996,10 +2013,16 @@
                                             @else
 
                                                 <span class="notification-type info">
-                                                    Informasi
+                                                    {{ $notification->typeLabel() }}
                                                 </span>
 
                                             @endif
+
+
+                                            {{-- SALURAN: WEBSITE / EMAIL / WHATSAPP --}}
+                                            <span class="notification-channel {{ $notification->channelClass() }}">
+                                                {{ $notification->channelLabel() }}
+                                            </span>
 
                                         </div>
 
@@ -2010,7 +2033,7 @@
 
                                         {{
                                             $notification
-                                                ->created_at
+                                                ->waktuKirim()
                                                 ?->format('d/m/Y H:i')
                                         }}
 

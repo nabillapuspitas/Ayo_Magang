@@ -54,6 +54,12 @@ class Notification extends Model
         // Nama model yang berkaitan
         'related_type',
 
+        // Saluran pengiriman: website / email / whatsapp
+        'channel',
+
+        // Waktu dikirim
+        'sent_at',
+
         // Waktu notifikasi dibaca
         'read_at',
     ];
@@ -78,6 +84,7 @@ class Notification extends Model
              * notifikasi sudah dibaca.
              */
             'read_at' => 'datetime',
+            'sent_at' => 'datetime',
         ];
     }
 
@@ -234,6 +241,16 @@ class Notification extends Model
 
             'pendaftaran_status' =>
                 'Status Pendaftaran',
+            'dokumen_diperbaiki' =>
+                'Dokumen Diperbaiki',
+            'penempatan_divisi' =>
+                'Penempatan Divisi',
+            'konfirmasi_penerimaan' =>
+                'Konfirmasi Penerimaan',
+            'surat_balasan' =>
+                'Surat Balasan',
+            'sertifikat' =>
+                'Sertifikat Magang',
 
             default =>
                 'Notifikasi',
@@ -312,5 +329,35 @@ class Notification extends Model
             'created_at' =>
                 $this->created_at,
         ];
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | SALURAN PENGIRIMAN (WEBSITE / EMAIL / WHATSAPP)
+    |--------------------------------------------------------------------------
+    */
+
+    public function channelLabel(): string
+    {
+        return match ($this->channel) {
+            'email' => 'Email',
+            'whatsapp' => 'WhatsApp',
+            default => 'Website',
+        };
+    }
+
+    public function channelClass(): string
+    {
+        return match ($this->channel) {
+            'email' => 'channel-email',
+            'whatsapp' => 'channel-whatsapp',
+            default => 'channel-website',
+        };
+    }
+
+    public function waktuKirim()
+    {
+        return $this->sent_at ?? $this->created_at;
     }
 }

@@ -410,9 +410,13 @@
 
                         {{ $pendaftaran->division->name }}
 
+                    @elseif($pendaftaran)
+
+                        Menunggu Sekretariat
+
                     @else
 
-                        Belum Dipilih
+                        Belum Ditempatkan
 
                     @endif
 
@@ -946,7 +950,7 @@
                                             $pendaftaran
                                                 ->division
                                                 ?->name
-                                            ?? '-'
+                                            ?? 'Menunggu penetapan Sekretariat'
                                         }}
 
                                     </div>
@@ -1106,6 +1110,27 @@
                                 >
                                     Lihat Notifikasi
                                 </a>
+
+
+                                {{-- UNDUH DOKUMEN (PERBAIKAN NO. 3 & 4) --}}
+
+                                @if($pendaftaran->punyaSuratBalasan())
+                                    <a
+                                        href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-balasan']) }}"
+                                        class="md-action secondary"
+                                    >
+                                        Unduh Surat Balasan
+                                    </a>
+                                @endif
+
+                                @if($pendaftaran->punyaSertifikat())
+                                    <a
+                                        href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'sertifikat']) }}"
+                                        class="md-action primary"
+                                    >
+                                        Unduh Sertifikat
+                                    </a>
+                                @endif
 
                             </div>
 

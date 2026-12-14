@@ -1195,6 +1195,36 @@
 
 }
 
+
+/* PERBAIKAN NO. 5: status kuota */
+.division-status.kuota-penuh {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.division-card-jurusan {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.division-card-jurusan strong {
+    color: #334155;
+}
+
+.division-placement-note {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
 </style>
 
 
@@ -1254,9 +1284,9 @@
 
 
                 <p class="division-hero-description">
-                    Kenali bidang, tugas, kualifikasi, dan pengalaman
-                    yang ditawarkan setiap divisi sebelum menentukan
-                    pilihan magangmu.
+                    Kenali bidang, tugas, kualifikasi, dan status kuota
+                    setiap divisi. Kamu tidak perlu memilih divisi:
+                    penempatan ditentukan sesuai jurusanmu.
                 </p>
 
             </div>
@@ -1447,11 +1477,11 @@
 
 
                                 {{-- STATUS --}}
-                                <span class="division-status">
+                                <span class="division-status {{ $division->isKuotaPenuh() ? 'kuota-penuh' : '' }}">
 
                                     <span class="division-status-dot"></span>
 
-                                    Tersedia
+                                    {{ $division->kuotaLabel() }}
 
                                 </span>
 
@@ -1492,6 +1522,13 @@
 
                             </p>
 
+                            @if($division->daftarJurusan())
+                                <p class="division-card-jurusan">
+                                    <strong>Jurusan yang sesuai:</strong>
+                                    {{ implode(', ', $division->daftarJurusan()) }}
+                                </p>
+                            @endif
+
 
                             {{-- =================================================
                                  FOOTER
@@ -1529,7 +1566,7 @@
 
 
                                 <span class="division-detail-hint">
-                                    Pelajari sebelum mendaftar
+                                    Penempatan sesuai jurusan
                                 </span>
 
                             </div>
