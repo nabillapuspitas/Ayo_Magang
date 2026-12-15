@@ -116,6 +116,10 @@
         color: #4ADE80;
     }
 
+    .lp-sky-badge.tutup i { background: #F87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .25); }
+    .lp-sky-badge.tutup i::after { display: none; }
+    .lp-sky-tutup { max-width: 520px; margin: 12px auto 0; padding: 10px 16px; border-radius: 14px; background: rgba(15, 23, 42, .28); border: 1px solid rgba(255, 255, 255, .25); color: #FFFFFF; font-size: 13.5px; line-height: 1.5; }
+
     .lp-sky-badge i::after {
         content: "";
         position: absolute;
@@ -532,7 +536,12 @@
     <span class="lp-cloud c5"></span>
 
     <div class="lp-sky-head">
-        <span class="lp-sky-badge lp-in-anim"><i></i>Portal Magang Resmi Diskominfo Grobogan</span>
+        @if(\App\Models\Pengaturan::pendaftaranDibuka())
+            <span class="lp-sky-badge lp-in-anim"><i></i>Pendaftaran Dibuka · Portal Magang Resmi Diskominfo Grobogan</span>
+        @else
+            <span class="lp-sky-badge lp-in-anim tutup"><i></i>Pendaftaran Sedang Ditutup</span>
+            <p class="lp-sky-tutup lp-in-anim">{{ \App\Models\Pengaturan::nilai('pesan_pendaftaran_ditutup') }}</p>
+        @endif
 
         <h1 class="lp-sky-title">
             Bangun Pengalaman,

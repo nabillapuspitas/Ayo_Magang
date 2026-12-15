@@ -169,4 +169,32 @@ class AkunController extends Controller
             ->route('admin.akun')
             ->with('success', $akun->name . ' sekarang berlevel ' . $akun->roleLabel() . '.');
     }
+
+    /**
+     * Super Admin mengatur ulang password akun Admin / Super Admin lain.
+     */
+    public function resetPassword(Request $request, User $akun): RedirectResponse
+    {
+        if (! $akun->isAdmin()) {
+            return back()->with('error', 'Password peserta diatur ulang sendiri lewat menu "Lupa password".');
+        }
+
+        if ($akun->id === auth()->id()) {
+            return back()->with('error', 'Ubah password akun Anda sendiri melalui halaman profil.');
+        }
+
+        $validated = $request->validateWithBag('resetPassword', [
+            'password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'password.required' => 'Password baru wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak sesuai.',
+            'password.min' => 'Password minimal 8 karakter.',
+        ]);
+
+        $akun->forceFill(['password' => $validated['password']])->save();
+
+        return redirect()
+            ->route('admin.akun')
+            ->with('success', 'Password ' . $akun->name . ' berhasil diatur ulang. Sampaikan password baru secara langsung ke yang bersangkutan.');
+    }
 }

@@ -396,6 +396,83 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertModelExists($super);
     }
 
+    public function test_pengaturan_sistem_dan_reset_password(): void
+    {
+        $super = $this->superAdmin();
+        $admin = $this->admin();
+        $peserta = $this->peserta();
+
+        // admin biasa tidak boleh membuka pengaturan
+        $this->actingAs($admin)->get(route('admin.pengaturan'))->assertForbidden();
+        $this->actingAs($admin)->put(route('admin.akun.password', $super), [
+            'password' => 'passbaru123', 'password_confirmation' => 'passbaru123',
+        ])->assertForbidden();
+
+        $this->actingAs($super)->get(route('admin.dashboard'))->assertSee(route('admin.pengaturan'));
+        $this->actingAs($super)->get(route('admin.pengaturan'))->assertOk()->assertSee('Pendaftaran Magang');
+
+        // tutup pendaftaran + ubah kontak
+        $this->actingAs($super)->put(route('admin.pengaturan.update'), [
+            'pesan_pendaftaran_ditutup' => 'Kuota periode Januari sudah penuh.',
+            'kontak_alamat' => 'Jl. Uji Coba No. 1',
+            'kontak_alamat_sub' => 'Grobogan',
+            'kontak_telepon' => '(0292) 123456',
+            'kontak_email' => 'uji@grobogan.go.id',
+            'jam_layanan_hari' => 'Senin – Kamis',
+            'jam_layanan_jam' => 'Tutup pukul 14.00 WIB',
+            'jam_layanan_catatan' => '',
+        ])->assertRedirect(route('admin.pengaturan'))->assertSessionHas('success');
+
+        $this->assertFalse(\App\Models\Pengaturan::pendaftaranDibuka());
+
+        $this->get('/')->assertOk()
+            ->assertSee('Pendaftaran Sedang Ditutup')
+            ->assertSee('Kuota periode Januari sudah penuh.')
+            ->assertSee('Jl. Uji Coba No. 1')
+            ->assertSee('uji@grobogan.go.id')
+            ->assertSee('Senin – Kamis');
+
+        $this->actingAs($peserta)->get(route('mahasiswa.pendaftaran'))
+            ->assertRedirect(route('mahasiswa.dashboard'))
+            ->assertSessionHas('error', 'Kuota periode Januari sudah penuh.');
+        $this->actingAs($peserta)->post(route('mahasiswa.pendaftaran.store'), [])
+            ->assertRedirect(route('mahasiswa.dashboard'));
+
+        // buka lagi
+        $this->actingAs($super)->put(route('admin.pengaturan.update'), [
+            'pendaftaran_dibuka' => '1',
+            'kontak_alamat' => 'Jl. Uji Coba No. 1',
+            'kontak_telepon' => '(0292) 123456',
+            'kontak_email' => 'uji@grobogan.go.id',
+            'jam_layanan_hari' => 'Senin – Kamis',
+            'jam_layanan_jam' => 'Tutup pukul 14.00 WIB',
+        ]);
+        $this->assertTrue(\App\Models\Pengaturan::pendaftaranDibuka());
+        $this->actingAs($peserta)->get(route('mahasiswa.pendaftaran'))->assertOk();
+
+        // validasi
+        $this->actingAs($super)->put(route('admin.pengaturan.update'), [
+            'kontak_alamat' => '', 'kontak_telepon' => 'abc', 'kontak_email' => 'bukan-email',
+            'jam_layanan_hari' => 'x', 'jam_layanan_jam' => 'y',
+        ])->assertSessionHasErrors(['kontak_alamat', 'kontak_telepon', 'kontak_email']);
+
+        // reset password admin
+        $this->actingAs($super)->put(route('admin.akun.password', $admin), [
+            'password' => 'passbaru123', 'password_confirmation' => 'passbaru123',
+        ])->assertSessionHas('success');
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('passbaru123', $admin->fresh()->password));
+
+        $this->actingAs($super)->put(route('admin.akun.password', $peserta), [
+            'password' => 'passbaru123', 'password_confirmation' => 'passbaru123',
+        ])->assertSessionHas('error');
+        $this->actingAs($super)->put(route('admin.akun.password', $super), [
+            'password' => 'passbaru123', 'password_confirmation' => 'passbaru123',
+        ])->assertSessionHas('error');
+        $this->actingAs($super)->put(route('admin.akun.password', $admin), [
+            'password' => 'pendek', 'password_confirmation' => 'pendek',
+        ])->assertSessionHasErrors('password', null, 'resetPassword');
+    }
+
     public function test_level_superadmin(): void
     {
         $super = $this->superAdmin();

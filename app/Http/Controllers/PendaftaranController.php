@@ -55,9 +55,15 @@ class PendaftaranController extends Controller
      * verifikasi, peserta dapat ditempatkan pada divisi
      * atau bidang sesuai keputusan pihak Kesekretariatan.
      */
-    public function create(Request $request): View
+    public function create(Request $request): View|RedirectResponse
     {
         $user = Auth::user();
+
+        if (! \App\Models\Pengaturan::pendaftaranDibuka()) {
+            return redirect()
+                ->route('mahasiswa.dashboard')
+                ->with('error', \App\Models\Pengaturan::nilai('pesan_pendaftaran_ditutup'));
+        }
 
         /*
          * =====================================================
@@ -174,6 +180,12 @@ class PendaftaranController extends Controller
         Request $request
     ): RedirectResponse {
         $user = $request->user();
+
+        if (! \App\Models\Pengaturan::pendaftaranDibuka()) {
+            return redirect()
+                ->route('mahasiswa.dashboard')
+                ->with('error', \App\Models\Pengaturan::nilai('pesan_pendaftaran_ditutup'));
+        }
 
         /*
          * =====================================================

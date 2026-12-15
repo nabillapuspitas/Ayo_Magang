@@ -49,6 +49,7 @@ use App\Http\Controllers\Admin\NotificationController as AdminNotificationContro
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\AkunController;
+use App\Http\Controllers\Admin\PengaturanController;
 
 
 /*
@@ -870,6 +871,15 @@ Route::middleware([
 
             Route::delete('/akun/{akun}', [AkunController::class, 'destroy'])
                 ->name('admin.akun.destroy');
+
+            Route::put('/akun/{akun}/password', [AkunController::class, 'resetPassword'])
+                ->name('admin.akun.password');
+
+            Route::get('/pengaturan', [PengaturanController::class, 'index'])
+                ->name('admin.pengaturan');
+
+            Route::put('/pengaturan', [PengaturanController::class, 'update'])
+                ->name('admin.pengaturan.update');
         });
 
     });
