@@ -1843,6 +1843,94 @@
 
 
             {{-- =====================================================
+                 BANNER STATUS — selaras dashboard
+            ====================================================== --}}
+            @php
+                $stS = $pendaftaran->status;
+                $tonS = match ($stS) { 'diterima', 'selesai' => 'ok', 'perlu_perbaikan' => 'warn', 'ditolak' => 'bad', default => 'wait' };
+                $judulS = match ($stS) {
+                    'diterima' => 'Kamu sedang menjalani magang 🎉',
+                    'selesai' => 'Magangmu telah selesai. Terima kasih! 🎓',
+                    'perlu_perbaikan' => 'Surat pengantarmu perlu diperbaiki',
+                    'ditolak' => 'Pendaftaranmu belum dapat diterima',
+                    default => 'Pendaftaranmu sedang diperiksa admin',
+                };
+                $tahapS = [
+                    ['judul' => 'Dikirim', 'ket' => optional($pendaftaran->created_at)?->locale('id')->translatedFormat('d M Y'), 'selesai' => true],
+                    ['judul' => 'Penempatan', 'ket' => $pendaftaran->division?->name ? \Illuminate\Support\Str::limit($pendaftaran->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pendaftaran->division_id],
+                    ['judul' => 'Verifikasi', 'ket' => in_array($stS, ['verifikasi', 'perlu_perbaikan'], true) ? ($stS === 'perlu_perbaikan' ? 'Perlu perbaikan' : 'Sedang diperiksa') : 'Selesai diperiksa', 'selesai' => ! in_array($stS, ['verifikasi', 'perlu_perbaikan'], true)],
+                    ['judul' => $stS === 'ditolak' ? 'Ditolak' : 'Diterima', 'ket' => $stS === 'ditolak' ? 'Lihat catatan admin' : (in_array($stS, ['diterima', 'selesai'], true) ? 'Surat balasan dikirim' : 'Belum diputuskan'), 'selesai' => in_array($stS, ['diterima', 'selesai', 'ditolak'], true), 'gagal' => $stS === 'ditolak'],
+                    ['judul' => 'Selesai', 'ket' => $stS === 'selesai' ? 'Sertifikat terbit' : 'Setelah magang', 'selesai' => $stS === 'selesai'],
+                ];
+                $idxS = collect($tahapS)->search(fn ($t) => ! $t['selesai']);
+            @endphp
+
+            <section class="dt-hero st-hero">
+                <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+                <span class="dt-hero-tint" aria-hidden="true"></span>
+                <span class="pd-cloud a"></span>
+
+                <div class="dt-hero-top">
+                    <span class="dt-status-pill {{ $tonS }}"><i></i>{{ $statusLabel }}</span>
+                    <span class="dt-id">Pendaftaran #{{ $pendaftaran->id }}</span>
+                </div>
+
+                <div class="dt-hero-main">
+                    <div>
+                        <span class="dt-kicker">Status Pendaftaran</span>
+                        <h2 class="dt-name">{{ $judulS }}</h2>
+                        <p class="ra-desc">{{ $statusDescription }}</p>
+                    </div>
+
+                    <div class="st-actions">
+                        @if($stS === 'perlu_perbaikan')
+                            <a href="#perbaikan-dokumen" class="pd-btn primary">
+                                Unggah Ulang Dokumen
+                                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></b>
+                            </a>
+                        @endif
+                        @if($pendaftaran->punyaSertifikat())
+                            <a href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'sertifikat']) }}" class="pd-btn primary">
+                                Unduh Sertifikat
+                                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></b>
+                            </a>
+                        @endif
+                        @if($pendaftaran->punyaSuratBalasan())
+                            <a href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-balasan']) }}" class="pd-btn {{ $pendaftaran->punyaSertifikat() ? 'ghost' : 'primary' }}">
+                                Unduh Surat Balasan
+                                @unless($pendaftaran->punyaSertifikat())
+                                    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></b>
+                                @endunless
+                            </a>
+                        @endif
+                        @if(in_array($stS, ['selesai', 'ditolak'], true))
+                            <a href="{{ route('mahasiswa.pendaftaran') }}" class="pd-btn ghost">Daftar Magang Lagi</a>
+                        @endif
+                    </div>
+                </div>
+
+                <ol class="dt-steps">
+                    @foreach($tahapS as $t)
+                        <li class="{{ ($t['gagal'] ?? false) ? 'gagal' : ($t['selesai'] ? 'done' : ($loop->index === $idxS ? 'now' : '')) }}">
+                            <span class="dt-step-dot">
+                                @if($t['gagal'] ?? false)
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                                @elseif($t['selesai'])
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                                @else
+                                    {{ $loop->iteration }}
+                                @endif
+                            </span>
+                            <span class="dt-step-text">
+                                <strong>{{ $t['judul'] }}</strong>
+                                <small>{{ $t['ket'] }}</small>
+                            </span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            {{-- =====================================================
                  SUMMARY
             ====================================================== --}}
 
@@ -2269,7 +2357,7 @@
 
                             {{-- PERBAIKAN DOKUMEN --}}
                             @if($pendaftaran->status === 'perlu_perbaikan')
-                                <div class="status-repair-box">
+                                <div class="status-repair-box" id="perbaikan-dokumen">
                                     <h3 class="status-repair-title">Surat Pengantar Perlu Diperbaiki</h3>
 
                                     <p class="status-repair-description">
@@ -2376,7 +2464,7 @@
                                                 {{
                                                     $pendaftaran
                                                         ->created_at
-                                                        ->format('d M Y')
+                                                        ->locale('id')->translatedFormat('d M Y')
                                                 }}
 
                                             </span>
@@ -2441,7 +2529,7 @@
                                                 {{
                                                     $pendaftaran
                                                         ->created_at
-                                                        ->format('d M Y')
+                                                        ->locale('id')->translatedFormat('d M Y')
                                                 }}
 
                                             </span>
@@ -2602,7 +2690,7 @@
                                                 {{
                                                     $pendaftaran
                                                         ->updated_at
-                                                        ->format('d M Y')
+                                                        ->locale('id')->translatedFormat('d M Y')
                                                 }}
 
                                             </span>
@@ -2651,7 +2739,7 @@
                                             @endif
                                         </div>
                                         @if(in_array($pendaftaran->status, ['diterima', 'selesai', 'ditolak'], true) && $pendaftaran->updated_at)
-                                            <span class="status-step-date">Selesai {{ $pendaftaran->updated_at->format('d M Y') }}</span>
+                                            <span class="status-step-date">Selesai {{ $pendaftaran->updated_at->locale('id')->translatedFormat('d M Y') }}</span>
                                         @endif
                                     </div>
                                 </div>
@@ -2663,7 +2751,7 @@
                                         <div class="status-step-content">
                                             <div class="status-step-title">Kegiatan Magang Selesai</div>
                                             <div class="status-step-description">Admin telah menandai kegiatan magang Anda sebagai selesai. Anda dapat mengajukan pendaftaran magang kembali.</div>
-                                            @if($pendaftaran->updated_at)<span class="status-step-date">Selesai {{ $pendaftaran->updated_at->format('d M Y') }}</span>@endif
+                                            @if($pendaftaran->updated_at)<span class="status-step-date">Selesai {{ $pendaftaran->updated_at->locale('id')->translatedFormat('d M Y') }}</span>@endif
                                         </div>
                                     </div>
                                 @elseif($pendaftaran->status === 'diterima')
@@ -3065,7 +3153,7 @@
                                                 </a>
                                                 @if($dok['waktu'])
                                                     <div class="status-detail-secondary">
-                                                        Dikirim {{ $dok['waktu']->format('d M Y, H:i') }}
+                                                        Dikirim {{ $dok['waktu']->locale('id')->translatedFormat('d M Y, H:i') }}
                                                     </div>
                                                 @endif
                                             @else

@@ -1036,6 +1036,42 @@
         .dv-stats div { flex: 1; min-width: 0; }
     }
 
+    /* =====================================================
+       STATUS PENDAFTARAN (PESERTA)
+    ====================================================== */
+    .status-page { background: transparent !important; }
+    .status-page:has(.st-hero) .status-header { display: none !important; }
+    .st-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; flex: none; max-width: 420px; }
+    .status-repair-box { scroll-margin-top: 100px; }
+
+    /* kotak "status saat ini" lama sudah diwakili banner */
+    .status-page:has(.st-hero) .status-hero { display: none !important; }
+
+    .status-page .status-card {
+        border: 1px solid #E6EBF3 !important;
+        border-radius: 24px !important;
+        box-shadow: none !important;
+    }
+
+    .status-page .status-detail-item {
+        border: 0 !important;
+        border-radius: 14px !important;
+        background: #F6F9FE !important;
+    }
+
+    .status-page .status-document-link,
+    .status-page .status-repair-box button { border-radius: 999px !important; }
+
+    .status-page .status-repair-box {
+        border-radius: 20px !important;
+        border: 1.5px dashed #FCD34D !important;
+        background: #FFFBEB !important;
+    }
+
+    @media (max-width: 1100px) {
+        .st-actions { justify-content: flex-start; max-width: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }
