@@ -884,6 +884,91 @@
         .fp-back { white-space: nowrap; }
     }
 
+    /* =====================================================
+       PENDAFTARAN AKTIF (PESERTA)
+    ====================================================== */
+    .registration-page:has(.ra-hero) :is(.registration-steps, .registration-header, .registration-hero) { display: none !important; }
+
+    .ra-hero .dt-status-pill { font-size: 13px; }
+    .ra-desc { max-width: 620px; margin: 8px 0 0; color: rgba(255, 255, 255, .82); font-size: 14.5px; line-height: 1.65; }
+    .ra-actions { flex: none; }
+
+    .ra-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 22px;
+    }
+
+    .ra-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: 22px;
+        border-radius: 24px;
+        transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
+    }
+
+    .ra-card:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -28px rgba(15, 61, 122, .5); }
+
+    .ra-card.navy { background: radial-gradient(120% 90% at 100% 100%, rgba(59, 130, 246, .35), transparent 60%), linear-gradient(160deg, #0B1F3F, #0F3D7A); color: #FFFFFF; }
+    .ra-card.accent { background: linear-gradient(150deg, #DBEAFE, #BFDBFE); color: #0F2E5C; }
+    .ra-card.white { background: #FFFFFF; border: 1px solid #E6EBF3; color: #0F172A; }
+
+    .ra-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .ra-label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+
+    .ra-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #FFFFFF; color: #1D4ED8; }
+    .ra-icon svg { width: 17px; height: 17px; }
+    .ra-card.navy .ra-icon { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); color: #FFFFFF; }
+    .ra-card.white .ra-icon { background: #EFF6FF; }
+
+    .ra-title { margin: 0 !important; color: inherit !important; font-size: 19px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: -.02em !important; }
+    .ra-tag { width: fit-content; margin-top: 10px; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: 12px; font-weight: 600; }
+    .ra-text { margin: 12px 0 0; font-size: 13.5px; line-height: 1.6; opacity: .78; }
+
+    .ra-link {
+        display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+        margin-top: auto; padding-top: 16px;
+        color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; text-decoration: none !important;
+    }
+
+    .ra-link svg { width: 15px; height: 15px; transition: transform .25s ease; }
+    .ra-link:hover svg { transform: translate(2px, -2px); }
+
+    .ra-list { display: grid; gap: 10px; margin: 0; }
+    .ra-list div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(15, 46, 92, .15); }
+    .ra-list div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ra-list dt { color: #475569; font-size: 13px; }
+    .ra-list dd { margin: 0; color: #0F172A; font-size: 13.5px; font-weight: 600; text-align: right; }
+
+    .ra-docs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+    .ra-docs li {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 11px 12px; border-radius: 14px; background: #F6F9FE;
+        font-size: 13.5px; font-weight: 600;
+    }
+
+    .ra-docs a {
+        padding: 5px 12px; border-radius: 999px; background: #0F172A;
+        color: #FFFFFF !important; font-size: 12px; font-weight: 600; text-decoration: none !important;
+        transition: background .25s ease;
+    }
+
+    .ra-docs a:hover { background: #2563EB; }
+    .ra-docs em { color: #94A3B8; font-size: 12px; font-style: normal; font-weight: 500; }
+
+    @media (max-width: 1100px) {
+        .ra-grid { grid-template-columns: 1fr 1fr; }
+        .ra-grid .navy { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+        .ra-grid { grid-template-columns: 1fr; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }

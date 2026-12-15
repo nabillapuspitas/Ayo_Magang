@@ -1083,7 +1083,7 @@
                 default => 'wait',
             };
             $tahapDetail = [
-                ['judul' => 'Dikirim', 'ket' => optional($pendaftaran->created_at)->translatedFormat('d M Y'), 'selesai' => true],
+                ['judul' => 'Dikirim', 'ket' => optional($pendaftaran->created_at)?->locale('id')->translatedFormat('d M Y'), 'selesai' => true],
                 ['judul' => 'Penempatan', 'ket' => $pendaftaran->division?->name ? \Illuminate\Support\Str::limit($pendaftaran->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pendaftaran->division_id],
                 ['judul' => 'Verifikasi', 'ket' => in_array($statusNow, ['verifikasi', 'perlu_perbaikan'], true) ? $statusLabel : 'Selesai diperiksa', 'selesai' => ! in_array($statusNow, ['verifikasi', 'perlu_perbaikan'], true)],
                 ['judul' => $statusNow === 'ditolak' ? 'Ditolak' : 'Diterima', 'ket' => $statusNow === 'ditolak' ? 'Pendaftaran ditolak' : (in_array($statusNow, ['diterima', 'selesai'], true) ? 'Sedang / sudah magang' : 'Belum diputuskan'), 'selesai' => in_array($statusNow, ['diterima', 'selesai', 'ditolak'], true), 'gagal' => $statusNow === 'ditolak'],

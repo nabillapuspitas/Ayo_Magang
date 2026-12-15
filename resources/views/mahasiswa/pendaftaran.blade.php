@@ -1702,127 +1702,144 @@
 
         @if($pendaftaranAktif)
 
+            @php
+                $pa = $pendaftaranAktif;
+                $st = $pa->status;
+                $judulAktif = match ($st) {
+                    'diterima' => 'Selamat, kamu sedang magang! 🎉',
+                    'perlu_perbaikan' => 'Dokumenmu perlu diperbaiki',
+                    default => 'Pendaftaranmu sedang diperiksa',
+                };
+                $teksAktif = match ($st) {
+                    'diterima' => 'Pendaftaranmu telah diterima. Kamu belum bisa membuat pendaftaran baru sampai magang dinyatakan selesai oleh admin.',
+                    'perlu_perbaikan' => 'Admin meminta perbaikan dokumen. Baca catatan admin dan unggah ulang surat pengantar di halaman Status.',
+                    default => 'Admin sedang memeriksa data dan surat pengantarmu. Hasilnya akan dikirim lewat notifikasi, email, dan WhatsApp.',
+                };
+                $tonAktif = match ($st) { 'diterima' => 'ok', 'perlu_perbaikan' => 'warn', default => 'wait' };
+                $tahapAktif = [
+                    ['judul' => 'Dikirim', 'ket' => optional($pa->created_at)?->locale('id')->translatedFormat('d M Y'), 'selesai' => true],
+                    ['judul' => 'Penempatan', 'ket' => $pa->division?->name ? \Illuminate\Support\Str::limit($pa->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pa->division_id],
+                    ['judul' => 'Verifikasi', 'ket' => $st === 'diterima' ? 'Selesai diperiksa' : ($st === 'perlu_perbaikan' ? 'Perlu perbaikan' : 'Sedang diperiksa'), 'selesai' => $st === 'diterima'],
+                    ['judul' => 'Diterima', 'ket' => $st === 'diterima' ? 'Sedang magang' : 'Belum diputuskan', 'selesai' => $st === 'diterima'],
+                    ['judul' => 'Selesai', 'ket' => 'Sertifikat terbit', 'selesai' => false],
+                ];
+                $idxAktif = collect($tahapAktif)->search(fn ($t) => ! $t['selesai']);
+            @endphp
 
-            <section class="registration-active-card">
+            <section class="dt-hero ra-hero">
+                <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+                <span class="dt-hero-tint" aria-hidden="true"></span>
+                <span class="pd-cloud a"></span>
 
-                <div class="registration-active-layout">
-
-
-                    <div class="registration-active-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <circle cx="12" cy="12" r="8"/>
-
-                            <path d="M12 8v4l2.5 2"/>
-
-                        </svg>
-
-                    </div>
-
-
-                    <div style="flex:1;min-width:0;">
-
-                        <h2 class="registration-active-title">
-
-                            @if($pendaftaranAktif->status === 'diterima')
-
-                                Sedang Menjalani Kegiatan Magang
-
-                            @else
-
-                                Pendaftaran Sedang Diverifikasi
-
-                            @endif
-
-                        </h2>
-
-
-                        <p class="registration-active-description">
-
-                            @if($pendaftaranAktif->status === 'diterima')
-
-                                Pendaftaran Anda telah diterima dan saat ini
-                                Anda sedang menjalani kegiatan magang. Anda belum
-                                dapat membuat pendaftaran magang baru sampai
-                                kegiatan magang dinyatakan selesai oleh admin.
-
-                            @else
-
-                                Anda masih memiliki pendaftaran aktif.
-                                Admin sedang melakukan proses verifikasi.
-                                Anda belum dapat membuat pendaftaran baru
-                                sampai keputusan diberikan.
-
-                            @endif
-
-                        </p>
-
-
-
-                        @if($pendaftaranAktif->division)
-
-                            <div class="registration-selected">
-
-                                <div class="registration-selected-label">
-                                    Divisi yang Dipilih
-                                </div>
-
-
-                                <div class="registration-selected-name">
-
-                                    {{ $pendaftaranAktif->division->name }}
-
-                                </div>
-
-
-                                @if($pendaftaranAktif->division->category)
-
-                                    <div class="registration-selected-category">
-
-                                        {{ $pendaftaranAktif->division->category }}
-
-                                    </div>
-
-                                @endif
-
-                            </div>
-
-                        @endif
-
-
-                        <a
-                            href="{{ route('mahasiswa.status') }}"
-                            class="registration-status-link"
-                        >
-
-                            Lihat Status Pendaftaran
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            >
-                                <path d="M5 12h14"/>
-                                <path d="m13 6 6 6-6 6"/>
-                            </svg>
-
-                        </a>
-
-
-                    </div>
-
+                <div class="dt-hero-top">
+                    <span class="dt-status-pill {{ $tonAktif }}"><i></i>{{ \App\Models\Pendaftaran::labelStatus($st) }}</span>
+                    <span class="dt-id">Pendaftaran #{{ $pa->id }}</span>
                 </div>
 
+                <div class="dt-hero-main">
+                    <div>
+                        <span class="dt-kicker">Pendaftaran Aktif</span>
+                        <h2 class="dt-name">{{ $judulAktif }}</h2>
+                        <p class="ra-desc">{{ $teksAktif }}</p>
+                    </div>
+
+                    <div class="ra-actions">
+                        <a href="{{ route('mahasiswa.status') }}" class="pd-btn primary">
+                            {{ $st === 'perlu_perbaikan' ? 'Perbaiki Dokumen' : 'Lihat Status Pendaftaran' }}
+                            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b>
+                        </a>
+                    </div>
+                </div>
+
+                <ol class="dt-steps">
+                    @foreach($tahapAktif as $t)
+                        <li class="{{ $t['selesai'] ? 'done' : ($loop->index === $idxAktif ? 'now' : '') }}">
+                            <span class="dt-step-dot">
+                                @if($t['selesai'])
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                                @else
+                                    {{ $loop->iteration }}
+                                @endif
+                            </span>
+                            <span class="dt-step-text">
+                                <strong>{{ $t['judul'] }}</strong>
+                                <small>{{ $t['ket'] }}</small>
+                            </span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            <section class="ra-grid">
+                {{-- DIVISI PENEMPATAN --}}
+                <article class="ra-card navy">
+                    <div class="ra-card-top">
+                        <span class="ra-label">Divisi Penempatan</span>
+                        <span class="ra-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg></span>
+                    </div>
+                    @if($pa->division)
+                        <h3 class="ra-title">{{ $pa->division->name }}</h3>
+                        @if($pa->division->category)
+                            <span class="ra-tag">{{ $pa->division->category }}</span>
+                        @endif
+                        <p class="ra-text">Ditempatkan oleh {{ $pa->ditempatkanOlehLabel() }}{{ $pa->ditempatkan_oleh === 'sistem' ? ' — sesuai jurusanmu' : '' }}</p>
+                        <a href="{{ route('mahasiswa.divisi.detail', $pa->division) }}" class="ra-link">
+                            Lihat detail divisi
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                        </a>
+                    @else
+                        <h3 class="ra-title">Menunggu penetapan Sekretariat</h3>
+                        <p class="ra-text">Belum ada divisi yang sesuai jurusanmu atau kuotanya sedang penuh. Sekretariat akan menetapkan divisimu.</p>
+                    @endif
+                </article>
+
+                {{-- RINGKASAN --}}
+                <article class="ra-card accent">
+                    <div class="ra-card-top">
+                        <span class="ra-label">Ringkasan Pendaftaran</span>
+                        <span class="ra-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
+                    </div>
+                    <dl class="ra-list">
+                        <div><dt>Tanggal daftar</dt><dd>{{ optional($pa->created_at)?->locale('id')->translatedFormat('d F Y') }}</dd></div>
+                        <div><dt>{{ $user->isSiswaSMK() ? 'NISN' : 'NIM' }}</dt><dd>{{ $user->isSiswaSMK() ? ($pa->nisn ?: '-') : ($pa->nim ?: '-') }}</dd></div>
+                        <div><dt>Jurusan</dt><dd>{{ $user->jurusan ?: '-' }}</dd></div>
+                        <div><dt>Terakhir diperbarui</dt><dd>{{ optional($pa->updated_at)?->locale('id')->diffForHumans() }}</dd></div>
+                    </dl>
+                </article>
+
+                {{-- DOKUMEN --}}
+                <article class="ra-card white">
+                    <div class="ra-card-top">
+                        <span class="ra-label">Dokumen</span>
+                        <span class="ra-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                    </div>
+                    <ul class="ra-docs">
+                        <li>
+                            <span>Surat Pengantar</span>
+                            @if($pa->surat_pengantar)
+                                <a href="{{ route('mahasiswa.dokumen.unduh', [$pa, 'surat-pengantar']) }}" target="_blank" rel="noopener">Buka</a>
+                            @else
+                                <em>Belum ada</em>
+                            @endif
+                        </li>
+                        <li>
+                            <span>Surat Balasan</span>
+                            @if($pa->punyaSuratBalasan())
+                                <a href="{{ route('mahasiswa.dokumen.unduh', [$pa, 'surat-balasan']) }}">Unduh</a>
+                            @else
+                                <em>Disiapkan admin</em>
+                            @endif
+                        </li>
+                        <li>
+                            <span>Sertifikat Magang</span>
+                            @if($pa->punyaSertifikat())
+                                <a href="{{ route('mahasiswa.dokumen.unduh', [$pa, 'sertifikat']) }}">Unduh</a>
+                            @else
+                                <em>Setelah magang selesai</em>
+                            @endif
+                        </li>
+                    </ul>
+                </article>
             </section>
 
 
