@@ -501,13 +501,15 @@ class AuthController extends Controller
 
         if ($user->isAdmin()) {
 
+            \App\Models\LogAktivitas::catat($user, 'masuk', 'Masuk ke panel admin', null, $request->ip());
+
             return redirect()
                 ->intended(
                     route('admin.dashboard')
                 )
                 ->with(
                     'success',
-                    'Selamat datang, Admin.'
+                    'Selamat datang, ' . $user->roleLabel() . '.'
                 );
         }
 

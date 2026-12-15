@@ -135,7 +135,12 @@
                      USER CARD
                 ================================================== --}}
 
-                <div class="sidebar-user-card">
+                <a
+                    href="{{ auth()->user()->isAdmin() ? route('admin.akun-saya') : route('mahasiswa.profile') }}"
+                    class="sidebar-user-card"
+                    style="text-decoration:none;color:inherit"
+                    title="{{ auth()->user()->isAdmin() ? 'Akun saya & ganti password' : 'Profil saya' }}"
+                >
 
                     <div class="sidebar-user-avatar">
 
@@ -204,7 +209,7 @@
 
                     </span>
 
-                </div>
+                </a>
 
 
                 {{-- =================================================
