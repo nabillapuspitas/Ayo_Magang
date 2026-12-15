@@ -190,5 +190,8 @@ class DivisionSeeder extends Seeder
                 'updated_at' => now(),
             ],
         ]);
+
+        // isi jurusan terkait setiap divisi (dipakai untuk penempatan otomatis)
+        (include database_path('migrations/2026_12_15_000001_isi_jurusan_terkait_divisi.php'))->up();
     }
 }

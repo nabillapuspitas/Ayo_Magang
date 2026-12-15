@@ -503,6 +503,26 @@ class PerbaikanWebsiteTest extends TestCase
         ])->assertSessionHasErrors('surat_pengantar');
     }
 
+    public function test_jurusan_terkait_divisi_terisi_otomatis(): void
+    {
+        $ti = Division::create(['name' => 'Bidang Teknologi Informasi & Persandian', 'slug' => 'ti', 'is_active' => true]);
+        $egov = Division::create(['name' => 'Bidang Sistem Informasi, E-Government & Statistik', 'slug' => 'egov', 'is_active' => true]);
+        $ikp = Division::create(['name' => 'Bidang Pengelolaan Informasi dan Komunikasi Publik', 'slug' => 'ikp', 'is_active' => true]);
+        $sek = Division::create(['name' => 'Sekretariat', 'slug' => 'sek', 'is_active' => true]);
+        $manual = Division::create(['name' => 'Sekretariat Lama', 'slug' => 'sek-2', 'is_active' => true, 'jurusan_terkait' => ['Hukum']]);
+
+        (include database_path('migrations/2026_12_15_000001_isi_jurusan_terkait_divisi.php'))->up();
+
+        $this->assertTrue($egov->fresh()->cocokDenganJurusan('S1 Teknik Informatika'));
+        $this->assertTrue($egov->fresh()->cocokDenganJurusan('Statistika'));
+        $this->assertTrue($ti->fresh()->cocokDenganJurusan('Teknik Komputer dan Jaringan'));
+        $this->assertFalse($ti->fresh()->cocokDenganJurusan('S1 Teknik Informatika'));
+        $this->assertTrue($ikp->fresh()->cocokDenganJurusan('Ilmu Komunikasi'));
+        $this->assertFalse($ikp->fresh()->cocokDenganJurusan('Teknik Telekomunikasi'));
+        $this->assertTrue($sek->fresh()->cocokDenganJurusan('Administrasi Perkantoran'));
+        $this->assertSame(['Hukum'], $manual->fresh()->daftarJurusan());
+    }
+
     public function test_template_pdf_laporan_bisa_dirender(): void
     {
         $this->kirimPendaftaran($this->peserta());
