@@ -22,6 +22,37 @@
             linear-gradient(180deg, #0B3A78 0%, #1756C2 38%, #3B82F6 68%, #93C5FD 90%, #DBEAFE 100%);
     }
 
+    /* foto gedung kantor sebagai latar, diberi lapisan biru */
+    .lp-sky-photo {
+        position: absolute;
+        inset: 0;
+        z-index: -3;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 42%;
+        animation: lpKenBurns 30s ease-in-out infinite alternate;
+    }
+
+    .lp-sky-tint {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+            radial-gradient(70% 55% at 50% 30%, rgba(11, 58, 120, .55), transparent 75%),
+            linear-gradient(180deg,
+                rgba(11, 58, 120, .80) 0%,
+                rgba(23, 86, 194, .74) 38%,
+                rgba(37, 99, 235, .82) 62%,
+                rgba(96, 165, 250, .94) 82%,
+                #DBEAFE 100%);
+    }
+
+    @keyframes lpKenBurns {
+        from { transform: scale(1.04); }
+        to { transform: scale(1.14) translate(-1.5%, -1%); }
+    }
+
     /* awan lembut */
     .lp-cloud {
         position: absolute;
@@ -84,6 +115,7 @@
     }
 
     .lp-sky-title {
+        text-shadow: 0 2px 24px rgba(8, 30, 70, .35);
         margin: 20px 0 0;
         color: #FFFFFF !important;
         font-size: clamp(34px, 5vw, 56px) !important;
@@ -102,6 +134,7 @@
     }
 
     .lp-sky-desc {
+        text-shadow: 0 1px 12px rgba(8, 30, 70, .35);
         max-width: 560px;
         margin: 18px auto 0;
         color: rgba(255, 255, 255, .84);
@@ -399,11 +432,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .lp-cloud, .lp-oc-bars i, .lp-sky-badge i::after { animation: none !important; }
+        .lp-cloud, .lp-oc-bars i, .lp-sky-badge i::after, .lp-sky-photo { animation: none !important; }
     }
 </style>
 
 <section class="lp-sky" id="beranda">
+    <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="lp-sky-photo" aria-hidden="true">
+    <span class="lp-sky-tint" aria-hidden="true"></span>
     <span class="lp-cloud c1"></span>
     <span class="lp-cloud c2"></span>
     <span class="lp-cloud c3"></span>

@@ -84,15 +84,15 @@
         </div>
 
         <div class="lp2-bento">
-            <article class="lp2-card lp2-card-photo lp2-span-rows">
-                <img src="{{ asset('images/kantor-diskominfo.jpg') }}"
-                     alt="Gedung Kantor Dinas Komunikasi dan Informatika Kabupaten Grobogan"
-                     class="lp2-photo" loading="lazy">
+            <article class="lp2-card lp2-card-sky lp2-span-rows">
+                <span class="lp2-cloud a"></span>
+                <span class="lp2-cloud b"></span>
                 <div class="lp2-card-top">
-                    <span class="lp2-photo-tag">
-                        {!! $ikon['gedung'] !!}
-                        Kantor Diskominfo Grobogan
-                    </span>
+                    <span class="lp2-logo">Diskominfo Grobogan</span>
+                    <span class="lp2-round">{!! $ikon['gedung'] !!}</span>
+                </div>
+                <div class="lp2-sky-art">
+                    @include('partials.ilustrasi-magang')
                 </div>
                 <div class="lp2-float">
                     <span class="lp2-float-num stat-number">{{ number_format($divisiAktif ?? 0) }}</span>
