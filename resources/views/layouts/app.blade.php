@@ -92,7 +92,7 @@
                     </span>
 
                     <span class="brand-subtitle">
-                        Diskominfo Kabupaten Grobogan
+                        Diskominfo Grobogan
                     </span>
 
                 </div>

@@ -279,6 +279,224 @@
             url('{{ asset('images/kantor-diskominfo.jpg') }}') center 40% / cover no-repeat !important;
     }
 
+    /* =====================================================
+       HEADER ATAS + LOGO SIDEBAR — rapi, sejajar, bergaya landing
+    ====================================================== */
+    .app-shell .sidebar-brand {
+        height: 76px !important;
+        min-height: 76px !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 0 20px !important;
+        border-bottom: 1px solid #E6EBF3 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .app-shell .brand-link {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        min-width: 0;
+        text-decoration: none !important;
+    }
+
+    .app-shell .brand-visual { position: relative; flex: none; }
+
+    .app-shell .brand-mark {
+        width: 42px !important;
+        height: 42px !important;
+        transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .app-shell .brand-link:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+    .app-shell .brand-status { display: none !important; }
+
+    .app-shell .brand-content {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+        min-width: 0;
+    }
+
+    .app-shell .brand-title {
+        color: #0F172A !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        letter-spacing: -.02em !important;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+    }
+
+    .app-shell .brand-subtitle {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        color: #64748B !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+    }
+
+    .app-shell .brand-subtitle::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #22C55E;
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
+    }
+
+    .app-shell .topbar {
+        position: sticky !important;
+        top: 0;
+        z-index: 40;
+        height: 76px !important;
+        padding: 0 28px !important;
+        background: rgba(255, 255, 255, .86) !important;
+        backdrop-filter: blur(14px) saturate(1.4) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+        border-bottom: 1px solid #E6EBF3 !important;
+    }
+
+    .app-shell .topbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(37, 99, 235, .45), transparent);
+        pointer-events: none;
+    }
+
+    .app-shell .topbar .page-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .app-shell .topbar .page-kicker {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #94A3B8 !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        letter-spacing: .01em;
+    }
+
+    .app-shell .topbar .page-kicker::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #2563EB;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+    }
+
+    .app-shell .topbar .page-title {
+        color: #0F172A !important;
+        font-size: 21px !important;
+        font-weight: 700 !important;
+        letter-spacing: -.025em !important;
+        line-height: 1.2 !important;
+    }
+
+    .app-shell .topbar-right { gap: 8px !important; }
+
+    .app-shell .topbar-date {
+        height: 42px !important;
+        padding: 0 16px !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        background: #F1F5F9 !important;
+        color: #334155 !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+    }
+
+    .app-shell .notification-button {
+        position: relative;
+        width: 42px !important;
+        height: 42px !important;
+        border: 0 !important;
+        border-radius: 50% !important;
+        background: #F1F5F9 !important;
+        transition: background .25s ease, transform .25s ease !important;
+    }
+
+    .app-shell .notification-button:hover {
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        transform: translateY(-1px);
+    }
+
+    .app-shell .notification-button:hover svg { stroke: #FFFFFF !important; }
+
+    .app-shell .topbar-divider { display: none !important; }
+
+    .app-shell .topbar-user {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        height: 46px;
+        margin-left: 4px;
+        padding: 4px 4px 4px 16px !important;
+        border: 1px solid #E6EBF3 !important;
+        border-left: 1px solid #E6EBF3 !important;
+        border-radius: 999px !important;
+        background: #FFFFFF !important;
+        transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .app-shell .topbar-user:hover {
+        border-color: #BFDBFE !important;
+        box-shadow: 0 10px 24px -18px rgba(15, 61, 122, .6);
+    }
+
+    .app-shell .topbar-user-text {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        gap: 1px;
+    }
+
+    .app-shell .topbar-user-name {
+        color: #0F172A !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+    }
+
+    .app-shell .topbar-user-role {
+        color: #64748B !important;
+        font-size: 11.5px !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+    }
+
+    .app-shell .topbar .avatar {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #0B3A78, #2563EB) !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+    }
+
+    @media (max-width: 900px) {
+        .app-shell .topbar { padding: 0 16px !important; height: 68px !important; }
+        .app-shell .topbar-date { display: none !important; }
+        .app-shell .topbar-user { padding: 3px !important; height: auto; }
+        .app-shell .topbar-user-text { display: none !important; }
+        .app-shell .topbar .page-title { font-size: 18px !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }
