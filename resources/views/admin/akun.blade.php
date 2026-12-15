@@ -209,7 +209,7 @@
 .akun-row-actions { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .akun-row-actions .akun-btn { white-space: nowrap; }
 .akun-level-form { margin: 0; }
-.akun-btn.level { background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; }
+.akun-btn.level { gap: 5px; height: 32px; padding: 0 11px; font-size: 11.5px; background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; }
 .akun-btn.level:hover { background: #DBEAFE; }
 .akun-level-pilihan { display: grid; gap: 8px; }
 .akun-level-opsi { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid #E6EBF3; border-radius: 14px; cursor: pointer; }
@@ -500,9 +500,16 @@
                                                         @method('PUT')
                                                         <input type="hidden" name="level" value="{{ $item->isSuperAdmin() ? 'admin' : 'superadmin' }}">
                                                         <button type="submit" class="akun-btn level" title="{{ $item->isSuperAdmin() ? 'Ubah level menjadi Admin' : 'Ubah level menjadi Super Admin' }}">
-                                                            {{ $item->isSuperAdmin() ? 'Turunkan' : 'Naikkan' }}
+                                                            @if($item->isSuperAdmin())
+                                                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg> Jadikan Admin
+                                                            @else
+                                                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Jadikan Super Admin
+                                                            @endif
                                                         </button>
                                                     </form>
+                                                    <button type="button" class="akun-btn level" data-reset-url="{{ route('admin.akun.password', $item) }}" data-reset-nama="{{ $item->name }}">
+                                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Reset Password
+                                                    </button>
                                                 @endif
                                                 <button
                                                     type="button"
@@ -619,6 +626,38 @@
 </div>
 
 
+{{-- ================= MODAL RESET PASSWORD ================= --}}
+<div class="akun-modal {{ $errors->resetPassword->any() ? 'show' : '' }}" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetJudul">
+    <div class="akun-modal-box">
+        <h3 class="akun-modal-title" id="resetJudul">Reset password</h3>
+        <p class="akun-modal-text" id="resetTeks" style="margin-bottom:14px">Buat password baru untuk akun pengelola ini.</p>
+
+        <form method="POST" id="resetForm" action="{{ old('reset_url') }}">
+            @csrf
+            @method('PUT')
+            <input type="hidden" name="reset_url" id="resetUrl" value="{{ old('reset_url') }}">
+
+            <div class="akun-field">
+                <label for="reset_password">Password baru</label>
+                <input type="password" id="reset_password" name="password" minlength="8" autocomplete="new-password" required>
+                @error('password', 'resetPassword')
+                    <div class="akun-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="akun-field">
+                <label for="reset_password_confirmation">Ulangi password baru</label>
+                <input type="password" id="reset_password_confirmation" name="password_confirmation" minlength="8" autocomplete="new-password" required>
+            </div>
+
+            <div class="akun-modal-actions">
+                <button type="button" class="akun-btn light" id="resetBatal">Batal</button>
+                <button type="submit" class="akun-btn primary">Simpan Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 {{-- ================= MODAL KONFIRMASI HAPUS ================= --}}
 <div class="akun-modal" id="hapusModal" role="dialog" aria-modal="true" aria-labelledby="hapusJudul">
     <div class="akun-modal-box">
@@ -655,6 +694,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
             modal.classList.add('show');
         });
+    });
+
+    const resetModal = document.getElementById('resetModal');
+    const resetForm = document.getElementById('resetForm');
+
+    document.querySelectorAll('[data-reset-url]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            resetForm.reset();
+            resetForm.action = button.dataset.resetUrl;
+            document.getElementById('resetUrl').value = button.dataset.resetUrl;
+            document.getElementById('resetTeks').textContent =
+                'Buat password baru untuk akun "' + button.dataset.resetNama + '". Minimal 8 karakter.';
+            resetModal.classList.add('show');
+            setTimeout(function () { document.getElementById('reset_password').focus(); }, 50);
+        });
+    });
+
+    document.getElementById('resetBatal').addEventListener('click', function () {
+        resetModal.classList.remove('show');
+    });
+
+    resetModal.addEventListener('click', function (event) {
+        if (event.target === resetModal) {
+            resetModal.classList.remove('show');
+        }
     });
 
     document.getElementById('hapusBatal').addEventListener('click', function () {

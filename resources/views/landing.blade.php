@@ -3903,11 +3903,11 @@ a.footer-information-card {
                     </div>
 
                     <div class="footer-information-value">
-                        Jl. Mayjend Sutoyo Siswomiharjo No. 48, Jetis Timur, Purwodadi
+                        {{ \App\Models\Pengaturan::nilai('kontak_alamat') }}
                     </div>
 
                     <div class="footer-information-sub">
-                        Kabupaten Grobogan, Jawa Tengah 58111
+                        {{ \App\Models\Pengaturan::nilai('kontak_alamat_sub') }}
                     </div>
                 </div>
 
@@ -3915,7 +3915,7 @@ a.footer-information-card {
 
 
             <a
-                href="tel:0292421059"
+                href="tel:{{ preg_replace('/[^0-9+]/', '', \App\Models\Pengaturan::nilai('kontak_telepon')) }}"
                 class="footer-information-card footer-information-link"
             >
 
@@ -3947,7 +3947,7 @@ a.footer-information-card {
                     </div>
 
                     <div class="footer-information-value">
-                        (0292) 421059
+                        {{ \App\Models\Pengaturan::nilai('kontak_telepon') }}
                     </div>
                 </div>
 
@@ -3962,7 +3962,7 @@ a.footer-information-card {
 
 
             <a
-                href="mailto:diskominfo@grobogan.go.id"
+                href="mailto:{{ \App\Models\Pengaturan::nilai('kontak_email') }}"
                 class="footer-information-card footer-information-link"
             >
 
@@ -3984,7 +3984,7 @@ a.footer-information-card {
                     </div>
 
                     <div class="footer-information-value">
-                        diskominfo@grobogan.go.id
+                        {{ \App\Models\Pengaturan::nilai('kontak_email') }}
                     </div>
                 </div>
 
@@ -4066,13 +4066,13 @@ a.footer-information-card {
                 </div>
 
                 <div class="footer-operational-text">
-                    Senin – Jumat
+                    {{ \App\Models\Pengaturan::nilai('jam_layanan_hari') }}
                     <span>•</span>
-                    Tutup pukul 15.30 WIB
+                    {{ \App\Models\Pengaturan::nilai('jam_layanan_jam') }}
                 </div>
 
                 <div class="footer-operational-note">
-                    Sabtu, Minggu & Hari Libur Nasional Tutup
+                    {{ \App\Models\Pengaturan::nilai('jam_layanan_catatan', ' ') }}
                 </div>
 
             </div>
