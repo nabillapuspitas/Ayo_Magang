@@ -3,12 +3,26 @@
 @section('admin-content')
 
 <div class="alumni-form-page">
-    <div class="page-header">
-        <a href="{{ route('admin.alumni.index') }}" class="back-link">← Kembali ke Informasi Alumni</a>
-        <p class="eyebrow">INFORMASI ALUMNI</p>
-        <h1>Tambah Data Alumni</h1>
-        <p>Tambahkan informasi alumni yang telah menyelesaikan program magang.</p>
-    </div>
+    @include('partials.form-page-ui', [
+        'kicker' => 'Informasi Alumni',
+        'judul' => 'Lengkapi data alumni baru',
+        'deskripsi' => 'Tambahkan informasi alumni yang telah menyelesaikan program magang di Diskominfo Kabupaten Grobogan.',
+        'kembali' => route('admin.alumni.index'),
+        'kembaliLabel' => 'Kembali ke Informasi Alumni',
+    ])
+
+    <div class="fp-layout">
+        <aside class="fp-aside">
+            <p class="fp-aside-title">Langkah Pengisian</p>
+            <ol class="fp-steps" id="fpSteps"></ol>
+            <div class="fp-aside-tip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span>Kolom bertanda <b style="color:#DC2626">*</b> wajib diisi. Data alumni yang aktif akan tampil di halaman utama.</span>
+            </div>
+        </aside>
+
+        <div class="fp-main">
+
 
     @if ($errors->any())
         <div class="alert-error">
@@ -154,10 +168,13 @@
         </section>
 
         <div class="form-actions">
+            <span class="fp-actions-note" id="fpActionsNote"></span>
             <a href="{{ route('admin.alumni.index') }}" class="btn btn-secondary">Batal</a>
             <button type="submit" class="btn btn-primary">+ Simpan Data Alumni</button>
         </div>
     </form>
+        </div>
+    </div>
 </div>
 
 <style>
