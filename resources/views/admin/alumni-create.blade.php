@@ -34,31 +34,6 @@
     <form action="{{ route('admin.alumni.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         
-       {{-- ini adalah comment agar tidak jalan di blade
-        <section class="form-card">
-            <div class="section-heading">
-                <h2>Data Peserta</h2>
-                <p>Pilih peserta yang akan ditambahkan sebagai alumni.</p>
-            </div>
-        
-            <div class="form-group">
-                <label for="pendaftaran_id">Peserta Alumni <span>*</span></label>
-                <select id="pendaftaran_id" name="pendaftaran_id" class="@error('pendaftaran_id') is-invalid @enderror" required>
-                    <option value="">-- Pilih Peserta --</option>
-                    @foreach ($pendaftarans as $pendaftaran)
-                        <option value="{{ $pendaftaran->id }}" @selected((string) old('pendaftaran_id') === (string) $pendaftaran->id)>
-                            {{ $pendaftaran->user?->name ?? 'Nama tidak tersedia' }}
-                            — {{ $pendaftaran->user?->asal_instansi ?? 'Institusi tidak tersedia' }}
-                            @if($pendaftaran->division) — {{ $pendaftaran->division->name }} @endif
-                        </option>
-                    @endforeach
-                </select>
-                @error('pendaftaran_id') <small class="error-text">{{ $message }}</small> @enderror
-                <small class="help-text">Pilih peserta yang telah menyelesaikan program magang.</small>
-            </div>
-        </section>
-        --}}
-        
         <section class="form-card">
             <div class="section-heading">
                 <h2>Data Peserta</h2>
