@@ -2289,7 +2289,7 @@ textarea.division-input {
 
                                     <button
                                         type="submit"
-                                        class="division-action kuota"
+                                        class="division-action kuota {{ $division->isKuotaPenuh() ? 'is-penuh' : '' }}"
                                     >
                                         {{ $division->isKuotaPenuh() ? 'Tandai Kuota Tersedia' : 'Tandai Kuota Penuh' }}
                                     </button>

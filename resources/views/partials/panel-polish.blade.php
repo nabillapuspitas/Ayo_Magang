@@ -1199,6 +1199,60 @@
     #tambah-admin { scroll-margin-top: 100px; }
     #tambah-admin:target { box-shadow: 0 0 0 3px rgba(37, 99, 235, .25) !important; }
 
+    /* =====================================================
+       KELOLA DIVISI: tombol aksi kartu rapi (3 kolom + kuota penuh lebar)
+    ====================================================== */
+    .division-page .division-actions {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        align-items: stretch;
+    }
+
+    .division-page .division-actions > * {
+        grid-column: auto !important;
+        display: flex !important;
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    .division-page .division-actions > form { order: 2; }
+    .division-page .division-actions > :first-child { order: 1; }
+    .division-page .division-actions > form:has(.division-action.kuota) { order: 4; grid-column: 1 / -1 !important; }
+    .division-page .division-actions > :last-child:not(:has(.kuota)) { order: 3; }
+
+    .division-page .division-action {
+        width: 100% !important;
+        min-height: 40px !important;
+        padding: 0 10px !important;
+        border-radius: 999px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        white-space: nowrap;
+        transition: background .2s ease, transform .2s ease, box-shadow .2s ease !important;
+    }
+
+    .division-page .division-action.kuota {
+        justify-content: center;
+        gap: 8px;
+        border: 1px dashed #CBD5E1 !important;
+        background: #F8FAFC !important;
+        color: #334155 !important;
+    }
+
+    .division-page .division-action.kuota::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #EF4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, .15);
+    }
+
+    .division-page .division-action.kuota.is-penuh::before { background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, .15); }
+
+    .division-page .division-action.kuota:hover { background: #EFF6FF !important; border-color: #93C5FD !important; }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }
