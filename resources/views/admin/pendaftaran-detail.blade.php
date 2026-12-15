@@ -1062,61 +1062,108 @@
 
     <div class="detail-container">
 
-        {{-- TOP BAR --}}
-        <div class="detail-topbar">
+        {{-- =====================================================
+             BANNER DETAIL — selaras gaya dashboard
+        ====================================================== --}}
+        @php
+            $pesertaDetail = $pendaftaran->user;
+            $statusNow = $pendaftaran->status;
+            $deskripsiStatus = match ($statusNow) {
+                'verifikasi' => 'Pendaftaran sedang menunggu pemeriksaan admin.',
+                'perlu_perbaikan' => 'Dokumen dikembalikan ke peserta untuk diperbaiki.',
+                'diterima' => 'Peserta telah diterima dan sedang menjalani magang.',
+                'selesai' => 'Peserta telah menyelesaikan seluruh kegiatan magang.',
+                'ditolak' => 'Pendaftaran tidak dapat diterima.',
+                default => 'Status pendaftaran telah diperbarui.',
+            };
+            $tonStatus = match ($statusNow) {
+                'diterima', 'selesai' => 'ok',
+                'perlu_perbaikan' => 'warn',
+                'ditolak' => 'bad',
+                default => 'wait',
+            };
+            $tahapDetail = [
+                ['judul' => 'Dikirim', 'ket' => optional($pendaftaran->created_at)->translatedFormat('d M Y'), 'selesai' => true],
+                ['judul' => 'Penempatan', 'ket' => $pendaftaran->division?->name ? \Illuminate\Support\Str::limit($pendaftaran->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pendaftaran->division_id],
+                ['judul' => 'Verifikasi', 'ket' => in_array($statusNow, ['verifikasi', 'perlu_perbaikan'], true) ? $statusLabel : 'Selesai diperiksa', 'selesai' => ! in_array($statusNow, ['verifikasi', 'perlu_perbaikan'], true)],
+                ['judul' => $statusNow === 'ditolak' ? 'Ditolak' : 'Diterima', 'ket' => $statusNow === 'ditolak' ? 'Pendaftaran ditolak' : (in_array($statusNow, ['diterima', 'selesai'], true) ? 'Sedang / sudah magang' : 'Belum diputuskan'), 'selesai' => in_array($statusNow, ['diterima', 'selesai', 'ditolak'], true), 'gagal' => $statusNow === 'ditolak'],
+                ['judul' => 'Selesai', 'ket' => $statusNow === 'selesai' ? 'Magang selesai' : '—', 'selesai' => $statusNow === 'selesai'],
+            ];
+            $sekarangIdx = collect($tahapDetail)->search(fn ($t) => ! $t['selesai']);
+        @endphp
 
-            <a
-                href="{{ route('admin.pendaftaran') }}"
-                class="detail-back"
-            >
-                ← Kembali ke Pendaftaran
-            </a>
+        <section class="dt-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-            <span class="detail-label">
-                Detail Pendaftaran
-            </span>
-
-        </div>
-
-
-        {{-- HERO --}}
-        <section class="detail-hero">
-
-            <div class="detail-hero-content">
-
-                <div>
-
-                    <div class="detail-hero-eyebrow">
-                        Portal Magang Diskominfo
-                    </div>
-
-                    <h1 class="detail-hero-title">
-                        Detail Pendaftaran Magang
-                    </h1>
-
-                    <p class="detail-hero-text">
-                        Tinjau informasi peserta, dokumen, dan
-                        tentukan keputusan pendaftaran.
-                    </p>
-
-                </div>
-
-                <div class="detail-hero-id">
-
-                    <div class="detail-hero-id-label">
-                        ID Pendaftaran
-                    </div>
-
-                    <div class="detail-hero-id-number">
-                        #{{ $pendaftaran->id }}
-                    </div>
-
-                </div>
-
+            <div class="dt-hero-top">
+                <a href="{{ route('admin.pendaftaran') }}" class="fp-back dt-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Kembali ke Pendaftaran
+                </a>
+                <span class="dt-id">Pendaftaran #{{ $pendaftaran->id }}</span>
             </div>
 
-        </section>
+            <div class="dt-hero-main">
+                <div class="dt-person">
+                    <div class="dt-avatar">
+                        @if($pesertaDetail?->foto_profil)
+                            <img src="{{ asset('storage/' . $pesertaDetail->foto_profil) }}" alt="">
+                        @else
+                            {{ mb_strtoupper(mb_substr($pesertaDetail?->name ?? 'P', 0, 1)) }}
+                        @endif
+                    </div>
+                    <div>
+                        <span class="dt-kicker">Peserta Magang</span>
+                        <h2 class="dt-name">{{ $pesertaDetail?->name ?? 'Peserta tidak ditemukan' }}</h2>
+                        <div class="dt-chips">
+                            <span>{{ $pesertaDetail?->jenis_peserta === 'siswa_smk' ? 'Siswa SMK' : 'Mahasiswa' }}</span>
+                            @if($pesertaDetail?->jenis_peserta === 'siswa_smk' ? $pendaftaran->nisn : $pendaftaran->nim)
+                                <span>{{ $pesertaDetail?->jenis_peserta === 'siswa_smk' ? 'NISN ' . $pendaftaran->nisn : 'NIM ' . $pendaftaran->nim }}</span>
+                            @endif
+                            @if($pesertaDetail?->asal_instansi)
+                                <span>{{ \Illuminate\Support\Str::limit($pesertaDetail->asal_instansi, 40) }}</span>
+                            @endif
+                            @if($pesertaDetail?->jurusan)
+                                <span>{{ $pesertaDetail->jurusan }}</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
 
+                <div class="dt-status">
+                    <span class="dt-status-pill {{ $tonStatus }}"><i></i>{{ $statusLabel }}</span>
+                    <p>{{ $deskripsiStatus }}</p>
+                    @if($pendaftaran->surat_pengantar)
+                        <a href="{{ route('admin.pendaftaran.dokumen', [$pendaftaran, 'surat-pengantar']) }}" target="_blank" rel="noopener" class="pd-btn primary dt-doc">
+                            Buka Surat Pengantar
+                            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b>
+                        </a>
+                    @endif
+                </div>
+            </div>
+
+            <ol class="dt-steps">
+                @foreach($tahapDetail as $t)
+                    <li class="{{ ($t['gagal'] ?? false) ? 'gagal' : ($t['selesai'] ? 'done' : ($loop->index === $sekarangIdx ? 'now' : '')) }}">
+                        <span class="dt-step-dot">
+                            @if($t['gagal'] ?? false)
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                            @elseif($t['selesai'])
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                            @else
+                                {{ $loop->iteration }}
+                            @endif
+                        </span>
+                        <span class="dt-step-text">
+                            <strong>{{ $t['judul'] }}</strong>
+                            <small>{{ $t['ket'] }}</small>
+                        </span>
+                    </li>
+                @endforeach
+            </ol>
+        </section>
 
         {{-- ALERT --}}
         @if(session('success'))
@@ -1158,142 +1205,7 @@
         @endif
 
 
-        {{-- STATUS --}}
-        <section class="detail-status-card">
 
-            <div class="detail-status-main">
-
-                @if($pendaftaran->status === 'verifikasi')
-
-                    <div class="detail-status-icon waiting">
-                        ⏳
-                    </div>
-
-                    <div>
-
-                        <div class="detail-status-label">
-                            Status Pendaftaran
-                        </div>
-
-                        <div class="detail-status-title">
-                            Menunggu Verifikasi
-                        </div>
-
-                        <div class="detail-status-description">
-                            Pendaftaran sedang diperiksa oleh admin.
-                        </div>
-
-                    </div>
-
-                @elseif($pendaftaran->status === 'perlu_perbaikan')
-
-                    <div class="detail-status-icon revision">
-                        ↻
-                    </div>
-
-                    <div>
-
-                        <div class="detail-status-label">
-                            Status Dokumen
-                        </div>
-
-                        <div class="detail-status-title">
-                            Perlu Perbaikan
-                        </div>
-
-                        <div class="detail-status-description">
-                            Dokumen telah dikembalikan kepada peserta untuk diperbaiki dan dikirim ulang.
-                        </div>
-
-                    </div>
-
-                @elseif($pendaftaran->status === 'diterima')
-
-                    <div class="detail-status-icon accepted">
-                        ✓
-                    </div>
-
-                    <div>
-
-                        <div class="detail-status-label">
-                            Status Magang
-                        </div>
-
-                        <div class="detail-status-title">
-                            Sedang Magang
-                        </div>
-
-                        <div class="detail-status-description">
-                            Peserta telah diterima dan sedang menjalani kegiatan magang.
-                        </div>
-
-                    </div>
-
-                @elseif($pendaftaran->status === 'selesai')
-
-                    <div class="detail-status-icon completed">
-                        ✓
-                    </div>
-
-                    <div>
-
-                        <div class="detail-status-label">
-                            Status Magang
-                        </div>
-
-                        <div class="detail-status-title">
-                            Selesai Magang
-                        </div>
-
-                        <div class="detail-status-description">
-                            Peserta telah menyelesaikan seluruh kegiatan magang.
-                        </div>
-
-                    </div>
-
-                @elseif($pendaftaran->status === 'ditolak')
-
-                    <div class="detail-status-icon rejected">
-                        ✕
-                    </div>
-
-                    <div>
-
-                        <div class="detail-status-label">
-                            Status Pendaftaran
-                        </div>
-
-                        <div class="detail-status-title">
-                            Ditolak
-                        </div>
-
-                        <div class="detail-status-description">
-                            Pendaftaran telah ditolak.
-                        </div>
-
-                    </div>
-
-                @endif
-
-            </div>
-
-
-            <span
-                class="detail-status-pill
-                @if($pendaftaran->status === 'verifikasi') waiting
-                @elseif($pendaftaran->status === 'perlu_perbaikan') revision
-                @elseif($pendaftaran->status === 'diterima') accepted
-                @elseif($pendaftaran->status === 'selesai') completed
-                @elseif($pendaftaran->status === 'ditolak') rejected
-                @endif"
-            >
-                {{ $statusLabel }}
-            </span>
-
-        </section>
-
-
-        {{-- CONTENT --}}
         <div class="detail-content-grid">
 
 
