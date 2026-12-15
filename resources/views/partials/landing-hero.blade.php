@@ -6,6 +6,17 @@
 @php
     $kartuDivisi = $divisions->take(4);
     $ikonCek = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>';
+    $svg = fn ($d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' . $d . '</svg>';
+    $kartuInfo = [
+        ['chip' => 'Penempatan', 'judul' => 'Sesuai jurusanmu', 'ket' => 'Ditempatkan otomatis ke bidang yang cocok.',
+         'ikon' => $svg('<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/>')],
+        ['chip' => 'Status', 'judul' => 'Status real-time', 'ket' => 'Pantau setiap tahap dari akunmu.',
+         'ikon' => $svg('<path d="M3 12h4l3-8 4 16 3-8h4"/>')],
+        ['chip' => 'Notifikasi', 'judul' => 'WhatsApp & Email', 'ket' => 'Kabar penerimaan langsung ke HP.',
+         'ikon' => $svg('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>')],
+        ['chip' => 'Dokumen', 'judul' => 'Surat & sertifikat', 'ket' => 'Dokumen resmi, unduh dalam PDF.',
+         'ikon' => $svg('<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>')],
+    ];
 @endphp
 
 <style>
@@ -320,6 +331,36 @@
         object-position: center 35%;
     }
 
+    /* kartu info: kepala biru dengan ikon, tinggi sama dengan foto divisi */
+    .lp-oc-ikon-atas {
+        background:
+            radial-gradient(80% 90% at 85% 10%, rgba(255, 255, 255, .28), transparent 60%),
+            linear-gradient(135deg, #1D4ED8, #3B82F6);
+    }
+
+    .lp-oc-ikon-atas span {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .35);
+        color: #FFFFFF;
+    }
+
+    .lp-oc-ikon-atas svg { width: 26px; height: 26px; }
+
+    .lp-oc-ket {
+        margin: 4px 0 0;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #64748B;
+    }
+
+    .info .lp-oc-divisi-nama { -webkit-line-clamp: 1; flex-shrink: 0; }
+    .lp-oc-divisi-nama { flex-shrink: 0; }
+
     /* kartu divisi: foto di atas, label + nama rapi di bawah */
     .lp-orbit-card.divisi { display: flex; flex-direction: column; }
 
@@ -517,22 +558,6 @@
 
     <div class="lp-orbit" id="lpOrbit" aria-label="Sorotan program magang, geser untuk melihat">
 
-        <div class="lp-orbit-card">
-            <span class="lp-oc-kicker">Total Pendaftar</span>
-            <span class="lp-oc-big">{{ number_format($totalPendaftar ?? 0, 0, ',', '.') }}</span>
-            <div class="lp-oc-bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i></div>
-        </div>
-
-        <div class="lp-orbit-card dark">
-            <span class="lp-oc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/></svg></span>
-            <p class="lp-oc-title">Penempatan Otomatis</p>
-            <div class="lp-oc-match">
-                <div>Jurusan Informatika</div>
-                <div class="arrow">↓</div>
-                <div>Divisi yang sesuai</div>
-            </div>
-        </div>
-
         @foreach($kartuDivisi as $d)
             <div class="lp-orbit-card divisi">
                 <div class="lp-oc-img">
@@ -548,56 +573,34 @@
                 </div>
             </div>
 
-            @if($loop->index === 0)
-                <div class="lp-orbit-card">
-                    <span class="lp-oc-kicker">Status Pendaftaran</span>
-                    <div class="lp-oc-steps">
-                        <div class="lp-oc-step"><span>{!! $ikonCek !!}</span>Akun dibuat</div>
-                        <div class="lp-oc-step"><span>{!! $ikonCek !!}</span>Berkas dikirim</div>
-                        <div class="lp-oc-step"><span>{!! $ikonCek !!}</span>Ditempatkan di divisi</div>
-                        <div class="lp-oc-step todo"><span></span>Verifikasi admin</div>
+            @if(isset($kartuInfo[$loop->index]))
+                @php($info = $kartuInfo[$loop->index])
+                <div class="lp-orbit-card divisi info">
+                    <div class="lp-oc-img lp-oc-ikon-atas">
+                        <span>{!! $info['ikon'] !!}</span>
                     </div>
-                    <span class="lp-oc-pill">{!! $ikonCek !!} Sedang diproses</span>
-                </div>
-            @endif
-
-            @if($loop->index === 1)
-                <div class="lp-orbit-card glass">
-                    <span class="lp-oc-kicker">Notifikasi WhatsApp</span>
-                    <div class="lp-oc-chat">
-                        Selamat! Pendaftaran magangmu telah <b>diterima</b>.
-                        <small>Diskominfo Grobogan · baru saja</small>
+                    <div class="lp-oc-divisi-body">
+                        <span class="lp-oc-chip">{{ $info['chip'] }}</span>
+                        <p class="lp-oc-divisi-nama">{{ $info['judul'] }}</p>
+                        <p class="lp-oc-ket">{{ $info['ket'] }}</p>
                     </div>
-                </div>
-            @endif
-
-            @if($loop->index === 2)
-                <div class="lp-orbit-card dark">
-                    <span class="lp-oc-kicker">Diterima</span>
-                    <span class="lp-oc-big">{{ number_format($totalDiterima ?? 0, 0, ',', '.') }}</span>
-                    <p class="lp-oc-text">peserta sudah diterima magang di Diskominfo Grobogan.</p>
                 </div>
             @endif
         @endforeach
 
-        <div class="lp-orbit-card">
-            <span class="lp-oc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-            <p class="lp-oc-title">Surat Balasan Resmi</p>
-            <p class="lp-oc-text">Dikirim langsung ke akunmu dalam format PDF.</p>
-            <span class="lp-oc-pill">{!! $ikonCek !!} Siap diunduh</span>
-        </div>
-
-        <div class="lp-orbit-card glass">
-            <span class="lp-oc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span>
-            <p class="lp-oc-title">Sertifikat Magang</p>
-            <p class="lp-oc-text">Diterbitkan setelah program magangmu selesai.</p>
-        </div>
-
-        <div class="lp-orbit-card">
-            <span class="lp-oc-kicker">Divisi Aktif</span>
-            <span class="lp-oc-big">{{ $divisiAktif ?? 0 }}</span>
-            <p class="lp-oc-text">bidang siap menerima peserta magang sesuai jurusan.</p>
-        </div>
+        {{-- sisa kartu info bila divisi kurang dari 4 --}}
+        @foreach(array_slice($kartuInfo, $kartuDivisi->count()) as $info)
+            <div class="lp-orbit-card divisi info">
+                <div class="lp-oc-img lp-oc-ikon-atas">
+                    <span>{!! $info['ikon'] !!}</span>
+                </div>
+                <div class="lp-oc-divisi-body">
+                    <span class="lp-oc-chip">{{ $info['chip'] }}</span>
+                    <p class="lp-oc-divisi-nama">{{ $info['judul'] }}</p>
+                    <p class="lp-oc-ket">{{ $info['ket'] }}</p>
+                </div>
+            </div>
+        @endforeach
     </div>
 
     <p class="lp-sky-foot">
