@@ -701,7 +701,7 @@
                     <div class="brand-logo-row">
 
                         <div class="brand-logo">
-                            M
+                            <img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan">
                         </div>
 
                         <div>

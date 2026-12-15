@@ -77,7 +77,7 @@
                 <div class="brand-visual">
 
                     <div class="brand-mark">
-                        <span>M</span>
+                        <img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan">
                     </div>
 
                     <span class="brand-status"></span>

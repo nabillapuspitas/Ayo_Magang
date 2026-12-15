@@ -2184,7 +2184,7 @@ a.footer-information-card {
                 href="#beranda"
                 class="brand"
             >
-                <span class="brand-mark">M</span>
+                <span class="brand-mark"><img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan"></span>
 
                 <span>
                     <span class="brand-text">
@@ -3847,7 +3847,7 @@ a.footer-information-card {
             <div class="footer-institution-brand">
 
                 <div class="footer-logo" aria-hidden="true">
-                    M
+                    <img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan">
                 </div>
 
                 <div>

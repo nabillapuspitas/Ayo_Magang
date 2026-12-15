@@ -1161,7 +1161,7 @@
     <div class="container navbar-inner">
 
         <a href="{{ route('home') }}" class="brand" aria-label="Beranda Magang Diskominfo">
-            <span class="brand-mark">M</span>
+            <span class="brand-mark"><img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan"></span>
             <span>
                 <span class="brand-text">Magang Diskominfo</span>
                 <span class="brand-subtitle">Kabupaten Grobogan</span>

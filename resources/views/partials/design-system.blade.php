@@ -1581,4 +1581,33 @@ input[type="radio"] {
     line-height: 1.5 !important;
 }
 
+
+    /* ---------- logo Kabupaten Grobogan (menggantikan huruf "M") ---------- */
+    .brand-mark:has(.logo-grobogan),
+    .brand-logo:has(.logo-grobogan),
+    .footer-logo:has(.logo-grobogan) {
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .brand-mark:has(.logo-grobogan)::before,
+    .brand-mark:has(.logo-grobogan)::after,
+    .brand-logo:has(.logo-grobogan)::before,
+    .brand-logo:has(.logo-grobogan)::after,
+    .footer-logo:has(.logo-grobogan)::before,
+    .footer-logo:has(.logo-grobogan)::after {
+        display: none !important;
+    }
+
+    img.logo-grobogan {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 8px rgba(15, 23, 42, .18));
+    }
 </style>
