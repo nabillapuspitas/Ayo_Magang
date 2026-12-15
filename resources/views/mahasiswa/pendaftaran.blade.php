@@ -1979,8 +1979,9 @@
 
                                 <p class="registration-section-description">
 
-                                    Pastikan identitas yang digunakan
-                                    sesuai dengan data resmi Anda.
+                                    Data terisi otomatis dari profil Anda.
+                                    Jika ada yang salah, ubah melalui
+                                    <a href="{{ route('mahasiswa.profile') }}" class="registration-profile-link">halaman Profil</a>.
 
                                 </p>
 
@@ -2060,6 +2061,7 @@
                                         name="nim"
                                         value="{{ old('nim', $user->nim) }}"
                                         placeholder="Masukkan NIM"
+                                        @if(filled($user->nim)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2092,6 +2094,7 @@
                                         min="1"
                                         max="20"
                                         placeholder="Contoh: 6"
+                                        @if(filled($user->semester)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2130,6 +2133,7 @@
                                         name="nisn"
                                         value="{{ old('nisn', $user->nisn) }}"
                                         placeholder="Masukkan NISN"
+                                        @if(filled($user->nisn)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2160,6 +2164,7 @@
                                         name="kelas"
                                         value="{{ old('kelas', $user->kelas) }}"
                                         placeholder="Contoh: XI TKJ"
+                                        @if(filled($user->kelas)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2195,6 +2200,7 @@
                                     name="no_hp"
                                     value="{{ old('no_hp', $user->no_hp) }}"
                                     placeholder="08xxxxxxxxxx"
+                                        @if(filled($user->no_hp)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                     required
                                     class="registration-input"
                                 >
@@ -2345,7 +2351,7 @@
 
 
                             <div class="registration-upload-description">
-                                Dokumen wajib diunggah dalam format PDF, ZIP, atau RAR.
+                                Dokumen wajib diunggah dalam format PDF.
                             </div>
 
 
@@ -2353,7 +2359,7 @@
                                 type="file"
                                 id="surat_pengantar"
                                 name="surat_pengantar"
-                                accept=".pdf,.zip,.rar"
+                                accept=".pdf,application/pdf"
                                 required
                                 class="registration-file-input"
                             >

@@ -497,6 +497,22 @@
         .app-shell .topbar .page-title { font-size: 18px !important; }
     }
 
+    /* kolom yang terisi otomatis dari profil */
+    .page-content .registration-input:is([readonly], :disabled) {
+        background: #F6F9FE !important;
+        border-color: #E6EBF3 !important;
+        color: #475569 !important;
+        cursor: not-allowed;
+        box-shadow: none !important;
+    }
+
+    .registration-profile-link {
+        color: #2563EB !important;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }

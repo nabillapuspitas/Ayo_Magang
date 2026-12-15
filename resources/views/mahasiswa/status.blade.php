@@ -2294,12 +2294,12 @@
                                             name="surat_pengantar"
                                             id="surat_pengantar"
                                             class="status-upload-input"
-                                            accept=".pdf,.zip,.rar"
+                                            accept=".pdf,application/pdf"
                                             required
                                         >
 
                                         <div class="status-upload-hint">
-                                            Dokumen wajib diisi. Format yang diperbolehkan: PDF, ZIP, atau RAR. Maksimal 5 MB.
+                                            Dokumen wajib diisi. Format yang diperbolehkan: PDF. Maksimal 5 MB.
                                         </div>
 
                                         @error('surat_pengantar')

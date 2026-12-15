@@ -286,16 +286,13 @@ class PendaftaranController extends Controller
             /*
              * DOKUMEN WAJIB DIISI
              *
-             * Format:
-             * - PDF
-             * - ZIP
-             * - RAR
+             * Format: PDF (sesuai rancangan perbaikan)
              */
 
             'surat_pengantar' => [
                 'required',
                 'file',
-                'mimes:pdf,zip,rar',
+                'mimes:pdf',
                 'max:5120',
             ],
 
@@ -405,7 +402,7 @@ class PendaftaranController extends Controller
                 'File dokumen tidak valid.',
 
             'surat_pengantar.mimes' =>
-                'Dokumen harus dalam format PDF, ZIP, atau RAR.',
+                'Dokumen harus dalam format PDF.',
 
             'surat_pengantar.max' =>
                 'Ukuran dokumen maksimal 5 MB.',
@@ -670,7 +667,7 @@ class PendaftaranController extends Controller
                 'surat_pengantar' => [
                     'required',
                     'file',
-                    'mimes:pdf,zip,rar',
+                    'mimes:pdf',
                     'max:5120',
                 ],
             ],
@@ -682,7 +679,7 @@ class PendaftaranController extends Controller
                     'File dokumen tidak valid.',
 
                 'surat_pengantar.mimes' =>
-                    'Dokumen harus dalam format PDF, ZIP, atau RAR.',
+                    'Dokumen harus dalam format PDF.',
 
                 'surat_pengantar.max' =>
                     'Ukuran dokumen maksimal 5 MB.',
