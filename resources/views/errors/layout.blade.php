@@ -77,7 +77,7 @@
         <div class="aksi">
             <a href="javascript:history.back()" class="kedua">← Kembali</a>
             @auth
-                <a href="{{ auth()->user()->role === 'admin' ? url('/admin/dashboard') : url('/mahasiswa/dashboard') }}" class="utama">Ke Dashboard</a>
+                <a href="{{ auth()->user()->isAdmin() ? url('/admin/dashboard') : url('/mahasiswa/dashboard') }}" class="utama">Ke Dashboard</a>
             @else
                 <a href="{{ url('/') }}" class="utama">Ke Beranda</a>
             @endauth

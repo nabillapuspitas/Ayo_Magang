@@ -161,10 +161,10 @@
 
                         <span class="sidebar-user-role">
 
-                            @if(auth()->user()->role === 'admin')
+                            @if(auth()->user()->isAdmin())
 
                                 <span class="role-dot admin"></span>
-                                Administrator
+                                {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Administrator' }}
 
                             @elseif(
                                 (auth()->user()->jenis_peserta ?? '')
@@ -374,7 +374,7 @@
                          NOTIFICATION
                     ================================================== --}}
 
-                    @if(auth()->user()->role === 'admin')
+                    @if(auth()->user()->isAdmin())
 
                         <a
                             href="{{ route('admin.notifikasi') }}"
@@ -480,9 +480,9 @@
 
                             <span class="topbar-user-role">
 
-                                @if(auth()->user()->role === 'admin')
+                                @if(auth()->user()->isAdmin())
 
-                                    Administrator
+                                    {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Administrator' }}
 
                                 @elseif(
                                     (auth()->user()->jenis_peserta ?? '')

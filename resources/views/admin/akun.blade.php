@@ -205,6 +205,19 @@
 }
 
 .akun-chip.admin { background: #EFF6FF; color: #0F3D7A; }
+.akun-chip.super { background: linear-gradient(135deg, #0B3A78, #2563EB); color: #FFFFFF; }
+.akun-row-actions { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.akun-row-actions .akun-btn { white-space: nowrap; }
+.akun-level-form { margin: 0; }
+.akun-btn.level { background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; }
+.akun-btn.level:hover { background: #DBEAFE; }
+.akun-level-pilihan { display: grid; gap: 8px; }
+.akun-level-opsi { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid #E6EBF3; border-radius: 14px; cursor: pointer; }
+.akun-level-opsi:has(input:checked) { border-color: #2563EB; background: #EFF6FF; }
+.akun-field .akun-level-opsi input { width: 16px; height: 16px; flex: 0 0 16px; margin: 3px 0 0; padding: 0; accent-color: #2563EB; box-shadow: none; }
+.akun-field label.akun-level-opsi { display: flex !important; flex-direction: row; align-items: flex-start; font-weight: 400; margin: 0; }
+.akun-level-opsi b { display: block; color: #0F172A; font-size: 13.5px; }
+.akun-level-opsi small { display: block; margin-top: 2px; color: #64748B; font-size: 12px; line-height: 1.45; }
 .akun-chip.peserta { background: #f1f5f9; color: #475569; }
 .akun-chip.ok { background: #f0fdf4; color: #15803d; }
 .akun-chip.warn { background: #fff7ed; color: #c2410c; }
@@ -345,9 +358,9 @@
         @include('partials.panel-banner', [
             'kicker' => 'Kelola Akun',
             'judul' => 'Akun pengguna portal magang',
-            'deskripsi' => 'Cari dan kelola akun admin maupun peserta. Admin baru langsung aktif tanpa verifikasi email.',
+            'deskripsi' => 'Khusus Super Admin: kelola akun peserta, Admin, dan Super Admin, termasuk mengubah level akun pengelola.',
             'aksi' => [
-                ['label' => 'Tambah Admin', 'url' => '#tambah-admin', 'utama' => true, 'ikon' => 'plus'],
+                ['label' => 'Tambah Akun Pengelola', 'url' => '#tambah-admin', 'utama' => true, 'ikon' => 'plus'],
             ],
         ])
 
@@ -371,7 +384,7 @@
         <div class="akun-stats">
             <div class="akun-stat">
                 <div class="akun-stat-value">{{ $totalAdmin }}</div>
-                <div class="akun-stat-label">Akun Admin</div>
+                <div class="akun-stat-label">Akun Pengelola ({{ $totalSuperAdmin }} Super Admin)</div>
             </div>
             <div class="akun-stat">
                 <div class="akun-stat-value">{{ $totalPeserta }}</div>
@@ -405,6 +418,7 @@
 
                     <select name="role">
                         <option value="">Semua jenis akun</option>
+                        <option value="superadmin" @selected($filters['role'] === 'superadmin')>Super Admin</option>
                         <option value="admin" @selected($filters['role'] === 'admin')>Admin</option>
                         <option value="mahasiswa" @selected($filters['role'] === 'mahasiswa')>Mahasiswa</option>
                         <option value="siswa_smk" @selected($filters['role'] === 'siswa_smk')>Siswa SMK</option>
@@ -458,7 +472,7 @@
                                         </td>
 
                                         <td>
-                                            <span class="akun-chip {{ $item->isAdmin() ? 'admin' : 'peserta' }}">
+                                            <span class="akun-chip {{ $item->isSuperAdmin() ? 'super' : ($item->isAdmin() ? 'admin' : 'peserta') }}">
                                                 {{ $item->roleLabel() }}
                                             </span>
                                         </td>
@@ -479,6 +493,17 @@
 
                                         <td style="text-align:right;">
                                             @if($item->id !== auth()->id())
+                                                <div class="akun-row-actions">
+                                                @if($item->isAdmin())
+                                                    <form method="POST" action="{{ route('admin.akun.level', $item) }}" class="akun-level-form">
+                                                        @csrf
+                                                        @method('PUT')
+                                                        <input type="hidden" name="level" value="{{ $item->isSuperAdmin() ? 'admin' : 'superadmin' }}">
+                                                        <button type="submit" class="akun-btn level" title="{{ $item->isSuperAdmin() ? 'Ubah level menjadi Admin' : 'Ubah level menjadi Super Admin' }}">
+                                                            {{ $item->isSuperAdmin() ? 'Turunkan' : 'Naikkan' }}
+                                                        </button>
+                                                    </form>
+                                                @endif
                                                 <button
                                                     type="button"
                                                     class="akun-btn danger"
@@ -488,6 +513,7 @@
                                                 >
                                                     Hapus
                                                 </button>
+                                                </div>
                                             @endif
                                         </td>
 
@@ -516,9 +542,9 @@
             <section class="akun-card" id="tambah-admin">
 
                 <div class="akun-card-header">
-                    <h2 class="akun-card-title">Tambah Akun Admin</h2>
+                    <h2 class="akun-card-title">Tambah Akun Pengelola</h2>
                     <p class="akun-card-subtitle">
-                        Akun admin baru langsung aktif tanpa verifikasi email.
+                        Akun Admin atau Super Admin baru langsung aktif tanpa verifikasi email.
                     </p>
                 </div>
 
@@ -556,8 +582,25 @@
                             <input type="password" id="password_confirmation" name="password_confirmation" minlength="8" autocomplete="new-password" required>
                         </div>
 
+                        <div class="akun-field">
+                            <label>Level Akun</label>
+                            <div class="akun-level-pilihan">
+                                <label class="akun-level-opsi">
+                                    <input type="radio" name="level" value="admin" @checked(old('level', 'admin') === 'admin')>
+                                    <span><b>Admin</b><small>Verifikasi pendaftaran, kelola divisi, alumni, notifikasi, laporan</small></span>
+                                </label>
+                                <label class="akun-level-opsi">
+                                    <input type="radio" name="level" value="superadmin" @checked(old('level') === 'superadmin')>
+                                    <span><b>Super Admin</b><small>Semua hak Admin + kelola akun admin & pengaturan sistem</small></span>
+                                </label>
+                            </div>
+                            @error('level', 'tambahAdmin')
+                                <div class="akun-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                         <button type="submit" class="akun-btn primary block">
-                            Tambah Admin
+                            Tambah Akun
                         </button>
 
                         <p class="akun-note">

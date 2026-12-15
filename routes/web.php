@@ -853,26 +853,24 @@ Route::middleware([
 
         /*
         |--------------------------------------------------------------------------
-        | KELOLA AKUN (PERBAIKAN NO. 10)
+        | KELOLA AKUN (PERBAIKAN NO. 10) — khusus SUPER ADMIN
         |--------------------------------------------------------------------------
         */
 
-        Route::get(
-            '/akun',
-            [AkunController::class, 'index']
-        )->name('admin.akun');
+        Route::middleware('superadmin')->group(function () {
 
+            Route::get('/akun', [AkunController::class, 'index'])
+                ->name('admin.akun');
 
-        Route::post(
-            '/akun',
-            [AkunController::class, 'store']
-        )->name('admin.akun.store');
+            Route::post('/akun', [AkunController::class, 'store'])
+                ->name('admin.akun.store');
 
+            Route::put('/akun/{akun}/level', [AkunController::class, 'ubahLevel'])
+                ->name('admin.akun.level');
 
-        Route::delete(
-            '/akun/{akun}',
-            [AkunController::class, 'destroy']
-        )->name('admin.akun.destroy');
+            Route::delete('/akun/{akun}', [AkunController::class, 'destroy'])
+                ->name('admin.akun.destroy');
+        });
 
     });
 

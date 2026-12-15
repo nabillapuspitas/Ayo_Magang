@@ -67,7 +67,7 @@ class UjiAlurMagang extends Command
             return self::FAILURE;
         }
 
-        $admin = User::where('role', 'admin')->orderBy('id')->first();
+        $admin = User::pengelola()->orderBy('id')->first();
 
         if (! $admin) {
             $this->error('Belum ada akun admin. Buat dulu lewat seeder atau halaman Kelola Akun.');

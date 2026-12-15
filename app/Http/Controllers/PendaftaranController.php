@@ -531,10 +531,7 @@ class PendaftaranController extends Controller
                     );
 
                     $admins = User::query()
-                        ->where(
-                            'role',
-                            'admin'
-                        )
+                        ->whereIn('role', User::ROLE_PENGELOLA)
                         ->get();
 
                     $jenisPeserta =
@@ -749,10 +746,7 @@ class PendaftaranController extends Controller
                      */
 
                     $admins = User::query()
-                        ->where(
-                            'role',
-                            'admin'
-                        )
+                        ->whereIn('role', User::ROLE_PENGELOLA)
                         ->get();
 
                     foreach ($admins as $admin) {

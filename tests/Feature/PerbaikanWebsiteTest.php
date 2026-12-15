@@ -45,6 +45,14 @@ class PerbaikanWebsiteTest extends TestCase
         ]);
     }
 
+    private function superAdmin(): User
+    {
+        return User::factory()->create([
+            'role' => 'superadmin',
+            'name' => 'Super Admin Kominfo',
+        ]);
+    }
+
     private function peserta(array $atribut = []): User
     {
         return User::factory()->create(array_merge([
@@ -356,25 +364,77 @@ class PerbaikanWebsiteTest extends TestCase
 
     public function test_kelola_akun(): void
     {
-        $admin = $this->admin();
+        $super = $this->superAdmin();
         $uji = $this->peserta(['name' => 'Akun Uji Coba']);
 
-        $this->actingAs($admin)->get(route('admin.akun'))->assertOk()->assertSee('Akun Uji Coba');
+        $this->actingAs($super)->get(route('admin.akun'))->assertOk()->assertSee('Akun Uji Coba');
 
-        $this->actingAs($admin)->post(route('admin.akun.store'), [
+        $this->actingAs($super)->post(route('admin.akun.store'), [
             'name' => 'Admin Baru',
             'email' => 'adminbaru@example.com',
             'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
         ])->assertRedirect(route('admin.akun'));
 
-        $this->assertTrue(User::where('email', 'adminbaru@example.com')->first()->isAdmin());
+        $baru = User::where('email', 'adminbaru@example.com')->first();
+        $this->assertTrue($baru->isAdmin());
+        $this->assertFalse($baru->isSuperAdmin());
 
-        $this->actingAs($admin)->delete(route('admin.akun.destroy', $uji))->assertSessionHas('success');
+        $this->actingAs($super)->post(route('admin.akun.store'), [
+            'name' => 'Super Baru',
+            'email' => 'superbaru@example.com',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+            'level' => 'superadmin',
+        ])->assertRedirect(route('admin.akun'));
+        $this->assertTrue(User::where('email', 'superbaru@example.com')->first()->isSuperAdmin());
+
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $uji))->assertSessionHas('success');
         $this->assertModelMissing($uji);
 
-        $this->actingAs($admin)->delete(route('admin.akun.destroy', $admin))->assertSessionHas('error');
-        $this->assertModelExists($admin);
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $super))->assertSessionHas('error');
+        $this->assertModelExists($super);
+    }
+
+    public function test_level_superadmin(): void
+    {
+        $super = $this->superAdmin();
+        $admin = $this->admin();
+        $peserta = $this->peserta();
+
+        // Admin biasa tetap bisa kerja di panel, tapi tidak bisa kelola akun.
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()->assertDontSee(route('admin.akun'));
+        $this->actingAs($admin)->get(route('admin.akun'))->assertForbidden();
+        $this->actingAs($admin)->post(route('admin.akun.store'), [
+            'name' => 'X', 'email' => 'x@example.com',
+            'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
+        ])->assertForbidden();
+        $this->actingAs($admin)->delete(route('admin.akun.destroy', $peserta))->assertForbidden();
+        $this->assertModelExists($peserta);
+
+        // Peserta tidak bisa masuk panel admin.
+        $this->actingAs($peserta)->get(route('admin.dashboard'))->assertForbidden();
+
+        // Super admin melihat menu & bisa ubah level.
+        $this->actingAs($super)->get(route('admin.dashboard'))->assertOk()->assertSee(route('admin.akun'))->assertSee('Super Admin');
+
+        $this->actingAs($super)->put(route('admin.akun.level', $admin), ['level' => 'superadmin'])->assertSessionHas('success');
+        $this->assertTrue($admin->fresh()->isSuperAdmin());
+
+        $this->actingAs($super)->put(route('admin.akun.level', $admin), ['level' => 'admin'])->assertSessionHas('success');
+        $this->assertFalse($admin->fresh()->isSuperAdmin());
+
+        // Tidak bisa menurunkan diri sendiri / super admin terakhir, dan peserta tidak bisa dijadikan admin lewat sini.
+        $this->actingAs($super)->put(route('admin.akun.level', $super), ['level' => 'admin'])->assertSessionHas('error');
+        $this->assertTrue($super->fresh()->isSuperAdmin());
+        $this->actingAs($super)->put(route('admin.akun.level', $peserta), ['level' => 'superadmin'])->assertSessionHas('error');
+        $this->assertFalse($peserta->fresh()->isAdmin());
+
+        // Super admin terakhir tidak bisa dihapus (oleh super admin lain yang lalu diturunkan).
+        $lain = $this->superAdmin();
+        $this->actingAs($lain)->put(route('admin.akun.level', $super), ['level' => 'admin'])->assertSessionHas('success');
+        $this->actingAs($lain)->delete(route('admin.akun.destroy', $lain))->assertSessionHas('error');
+        $this->assertModelExists($lain);
     }
 
     /* ---------------------------------------------------------------
@@ -646,7 +706,6 @@ class PerbaikanWebsiteTest extends TestCase
             route('admin.pendaftaran', ['division_id' => 'belum', 'q' => 'ums']),
             route('admin.pendaftaran.detail', $pendaftaran),
             route('admin.laporan'),
-            route('admin.akun'),
             route('admin.notifikasi'),
             route('admin.alumni.index'),
         ] as $url) {

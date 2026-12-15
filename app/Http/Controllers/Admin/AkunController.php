@@ -39,10 +39,11 @@ class AkunController extends Controller
                         ->orWhere('nisn', 'like', '%' . $q . '%');
                 });
             })
-            ->when($role === 'admin', fn ($query) => $query->where('role', 'admin'))
-            ->when($role === 'mahasiswa', fn ($query) => $query->where('role', '!=', 'admin')->where('jenis_peserta', 'mahasiswa'))
-            ->when($role === 'siswa_smk', fn ($query) => $query->where('role', '!=', 'admin')->where('jenis_peserta', 'siswa_smk'))
-            ->orderByRaw("CASE WHEN role = 'admin' THEN 0 ELSE 1 END")
+            ->when($role === 'superadmin', fn ($query) => $query->where('role', User::ROLE_SUPERADMIN))
+            ->when($role === 'admin', fn ($query) => $query->where('role', User::ROLE_ADMIN))
+            ->when($role === 'mahasiswa', fn ($query) => $query->whereNotIn('role', User::ROLE_PENGELOLA)->where('jenis_peserta', 'mahasiswa'))
+            ->when($role === 'siswa_smk', fn ($query) => $query->whereNotIn('role', User::ROLE_PENGELOLA)->where('jenis_peserta', 'siswa_smk'))
+            ->orderByRaw("CASE WHEN role = 'superadmin' THEN 0 WHEN role = 'admin' THEN 1 ELSE 2 END")
             ->orderBy('name')
             ->paginate(15)
             ->withQueryString();
@@ -54,9 +55,10 @@ class AkunController extends Controller
                 'q' => $q,
                 'role' => $role,
             ],
-            'totalAdmin' => User::where('role', 'admin')->count(),
-            'totalPeserta' => User::where('role', '!=', 'admin')->count(),
-            'totalBelumVerifikasi' => User::where('role', '!=', 'admin')->whereNull('email_verified_at')->count(),
+            'totalSuperAdmin' => User::where('role', User::ROLE_SUPERADMIN)->count(),
+            'totalAdmin' => User::pengelola()->count(),
+            'totalPeserta' => User::whereNotIn('role', User::ROLE_PENGELOLA)->count(),
+            'totalBelumVerifikasi' => User::whereNotIn('role', User::ROLE_PENGELOLA)->whereNull('email_verified_at')->count(),
         ]);
     }
 
@@ -66,6 +68,7 @@ class AkunController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
+            'level' => ['nullable', 'in:admin,superadmin'],
         ], [
             'name.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
@@ -81,14 +84,14 @@ class AkunController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => $validated['password'],
-            'role' => 'admin',
+            'role' => ($validated['level'] ?? 'admin') === 'superadmin' ? User::ROLE_SUPERADMIN : User::ROLE_ADMIN,
             'jenis_peserta' => 'mahasiswa',
             'email_verified_at' => now(),
         ])->save();
 
         return redirect()
             ->route('admin.akun')
-            ->with('success', 'Akun admin ' . $admin->name . ' berhasil ditambahkan.');
+            ->with('success', 'Akun ' . $admin->roleLabel() . ' ' . $admin->name . ' berhasil ditambahkan.');
     }
 
     public function destroy(User $akun): RedirectResponse
@@ -97,7 +100,11 @@ class AkunController extends Controller
             return back()->with('error', 'Anda tidak dapat menghapus akun yang sedang dipakai.');
         }
 
-        if ($akun->isAdmin() && User::where('role', 'admin')->count() <= 1) {
+        if ($akun->isSuperAdmin() && User::where('role', User::ROLE_SUPERADMIN)->count() <= 1) {
+            return back()->with('error', 'Super Admin terakhir tidak dapat dihapus.');
+        }
+
+        if ($akun->isAdmin() && User::pengelola()->count() <= 1) {
             return back()->with('error', 'Akun admin terakhir tidak dapat dihapus.');
         }
 
@@ -129,5 +136,37 @@ class AkunController extends Controller
         return redirect()
             ->route('admin.akun')
             ->with('success', 'Akun ' . $nama . ' beserta data pendaftarannya berhasil dihapus.');
+    }
+
+    /**
+     * Ubah level akun pengelola: Admin <-> Super Admin.
+     */
+    public function ubahLevel(Request $request, User $akun): RedirectResponse
+    {
+        $validated = $request->validate([
+            'level' => ['required', 'in:admin,superadmin'],
+        ]);
+
+        if (! $akun->isAdmin()) {
+            return back()->with('error', 'Level hanya dapat diubah untuk akun admin.');
+        }
+
+        if ($akun->id === auth()->id()) {
+            return back()->with('error', 'Anda tidak dapat mengubah level akun yang sedang dipakai.');
+        }
+
+        if ($akun->isSuperAdmin()
+            && $validated['level'] === 'admin'
+            && User::where('role', User::ROLE_SUPERADMIN)->count() <= 1) {
+            return back()->with('error', 'Harus ada minimal satu Super Admin.');
+        }
+
+        $akun->forceFill([
+            'role' => $validated['level'] === 'superadmin' ? User::ROLE_SUPERADMIN : User::ROLE_ADMIN,
+        ])->save();
+
+        return redirect()
+            ->route('admin.akun')
+            ->with('success', $akun->name . ' sekarang berlevel ' . $akun->roleLabel() . '.');
     }
 }

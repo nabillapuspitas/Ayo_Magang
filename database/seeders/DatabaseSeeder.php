@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Administrator Diskominfo',
                 'password' => Hash::make('admin12345'),
-                'role' => 'admin',
+                'role' => 'superadmin',
 
                 'nim' => null,
                 'asal_instansi' => null,
