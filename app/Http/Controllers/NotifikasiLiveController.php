@@ -43,7 +43,9 @@ class NotifikasiLiveController extends Controller
                 'title' => $n->title,
                 'message' => Str::limit(preg_replace('/\s+/', ' ', (string) $n->message), 140),
                 'time' => $n->created_at?->locale('id')->diffForHumans() ?? '',
-                'url' => $this->tautan($n, $user->isAdmin()),
+                'url' => $user->isAdmin()
+                    ? route('admin.notifikasi.buka', $n)
+                    : route('mahasiswa.notifikasi.buka', $n),
             ])
             ->values();
 
@@ -56,7 +58,10 @@ class NotifikasiLiveController extends Controller
         ]);
     }
 
-    private function tautan(Notification $n, bool $admin): string
+    /**
+     * Halaman tujuan sebuah notifikasi (dipakai saat notifikasi dibuka).
+     */
+    public static function tujuan(Notification $n, bool $admin): string
     {
         if ($admin) {
             if ($n->related_type === Pendaftaran::class && $n->related_id && Pendaftaran::whereKey($n->related_id)->exists()) {

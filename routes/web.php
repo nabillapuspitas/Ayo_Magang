@@ -425,7 +425,7 @@ Route::middleware([
             '/pendaftaran/{pendaftaran}/dokumen/{jenis}',
             [PendaftaranController::class, 'unduhDokumen']
         )
-            ->whereIn('jenis', ['surat-balasan', 'sertifikat'])
+            ->whereIn('jenis', ['surat-pengantar', 'surat-balasan', 'sertifikat'])
             ->name('mahasiswa.dokumen.unduh');
 
 
@@ -494,6 +494,13 @@ Route::middleware([
             '/notifikasi/{notification}/read',
             [NotificationController::class, 'markAsRead']
         )->name('mahasiswa.notifikasi.read');
+
+
+        /* Buka notifikasi: tandai dibaca + arahkan ke halaman terkait */
+        Route::get(
+            '/notifikasi/{notification}/buka',
+            [NotificationController::class, 'buka']
+        )->name('mahasiswa.notifikasi.buka');
 
 
         /*
@@ -666,7 +673,7 @@ Route::middleware([
             '/pendaftaran/{pendaftaran}/dokumen/{jenis}',
             [AdminPendaftaranController::class, 'unduhDokumen']
         )
-            ->whereIn('jenis', ['surat-balasan', 'sertifikat'])
+            ->whereIn('jenis', ['surat-pengantar', 'surat-balasan', 'sertifikat'])
             ->name('admin.pendaftaran.dokumen');
 
 
@@ -799,6 +806,13 @@ Route::middleware([
             '/notifikasi/{notification}/read',
             [AdminNotificationController::class, 'markAsRead']
         )->name('admin.notifikasi.read');
+
+
+        /* Buka notifikasi: tandai dibaca + arahkan ke halaman terkait */
+        Route::get(
+            '/notifikasi/{notification}/buka',
+            [AdminNotificationController::class, 'buka']
+        )->name('admin.notifikasi.buka');
 
 
         /*

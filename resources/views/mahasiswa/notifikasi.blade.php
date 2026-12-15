@@ -1940,6 +1940,11 @@
                             {{ $isUnread ? 'unread' : '' }}
                         "
                     >
+                        {{-- seluruh kartu bisa diklik: buka = otomatis dibaca --}}
+                        <a href="{{ route('mahasiswa.notifikasi.buka', $notification) }}"
+                           class="notif-open-link"
+                           aria-label="Buka notifikasi: {{ $notification->title }}"></a>
+
 
                         <div class="notification-card-inner">
 

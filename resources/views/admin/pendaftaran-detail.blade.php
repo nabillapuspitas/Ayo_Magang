@@ -1575,7 +1575,7 @@
                                 </div>
 
                                 <a
-                                    href="{{ asset('storage/' . $pendaftaran->surat_pengantar) }}"
+                                    href="{{ route('admin.pendaftaran.dokumen', [$pendaftaran, 'surat-pengantar']) }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="detail-document-link"

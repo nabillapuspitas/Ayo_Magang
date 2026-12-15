@@ -444,6 +444,65 @@ class PerbaikanWebsiteTest extends TestCase
         $this->getJson(route('notifikasi.live'))->assertUnauthorized();
     }
 
+    public function test_klik_notifikasi_langsung_terbaca_dan_diarahkan(): void
+    {
+        $peserta = $this->peserta();
+        $lain = $this->peserta();
+
+        $n = Notification::create([
+            'user_id' => $peserta->id, 'type' => 'pendaftaran_status',
+            'title' => 'Status', 'message' => 'Diterima', 'channel' => 'website',
+            'related_type' => Pendaftaran::class, 'related_id' => 1,
+        ]);
+
+        $this->actingAs($lain)->get(route('mahasiswa.notifikasi.buka', $n))->assertForbidden();
+        $this->assertNull($n->fresh()->read_at);
+
+        $this->actingAs($peserta)->get(route('mahasiswa.notifikasi.buka', $n))
+            ->assertRedirect(route('mahasiswa.status'));
+        $this->assertNotNull($n->fresh()->read_at);
+
+        $admin = $this->admin();
+        $na = Notification::create([
+            'user_id' => $admin->id, 'type' => 'pendaftaran_baru',
+            'title' => 'Baru', 'message' => 'x', 'channel' => 'website',
+        ]);
+        $this->actingAs($admin)->get(route('admin.notifikasi.buka', $na))
+            ->assertRedirect(route('admin.notifikasi'));
+        $this->assertNotNull($na->fresh()->read_at);
+
+        $this->actingAs($admin)->get(route('admin.notifikasi'))
+            ->assertOk()
+            ->assertSee(route('admin.notifikasi.buka', $na), false);
+    }
+
+    public function test_surat_pengantar_bisa_dibuka_tanpa_storage_link(): void
+    {
+        $this->divisi();
+        $peserta = $this->peserta();
+        $this->kirimPendaftaran($peserta)->assertSessionHasNoErrors();
+        $p = Pendaftaran::firstOrFail();
+
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.dokumen.unduh', [$p, 'surat-pengantar']))
+            ->assertOk();
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pendaftaran.dokumen', [$p, 'surat-pengantar']))
+            ->assertOk();
+
+        $this->actingAs($this->peserta())
+            ->get(route('mahasiswa.dokumen.unduh', [$p, 'surat-pengantar']))
+            ->assertForbidden();
+
+        // berkas selain PDF ditolak sesuai rancangan
+        $baru = $this->peserta();
+        $this->actingAs($baru)->post(route('mahasiswa.pendaftaran.store'), [
+            'nim' => $baru->nim, 'semester' => 7, 'no_hp' => $baru->no_hp,
+            'surat_pengantar' => UploadedFile::fake()->create('surat.zip', 100, 'application/zip'),
+        ])->assertSessionHasErrors('surat_pengantar');
+    }
+
     public function test_template_pdf_laporan_bisa_dirender(): void
     {
         $this->kirimPendaftaran($this->peserta());

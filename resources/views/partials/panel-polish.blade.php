@@ -513,6 +513,40 @@
         text-underline-offset: 2px;
     }
 
+    /* =====================================================
+       NOTIFIKASI: klik kartu = buka & otomatis dibaca (seperti WhatsApp)
+    ====================================================== */
+    .notification-card { position: relative; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important; }
+
+    .notif-open-link {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+    }
+
+    .notification-card :is(a:not(.notif-open-link), button, form, input, select, label) {
+        position: relative;
+        z-index: 2;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px -24px rgba(15, 61, 122, .45) !important;
+    }
+
+    .notification-card:active { transform: scale(.995); }
+
+    .notification-card .notif-open-link:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, .45);
+        outline-offset: 2px;
+    }
+
+    /* yang belum dibaca: latar biru pucat + judul tebal, seperti chat baru di WA */
+    .notification-card.unread { background: linear-gradient(90deg, #F3F8FF, #FFFFFF 70%) !important; }
+    .notification-card:not(.unread) { opacity: .92; }
+    .notification-card:not(.unread) :is(.notification-title, h3) { font-weight: 600 !important; color: #334155 !important; }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }

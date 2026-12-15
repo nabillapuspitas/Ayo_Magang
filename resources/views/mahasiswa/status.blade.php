@@ -2962,13 +2962,7 @@
 
 
                                             <a
-                                                href="{{
-                                                    asset(
-                                                        'storage/' .
-                                                        $pendaftaran
-                                                            ->surat_pengantar
-                                                    )
-                                                }}"
+                                                href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-pengantar']) }}"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 class="status-document-link"

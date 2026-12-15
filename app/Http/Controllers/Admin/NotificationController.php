@@ -161,4 +161,29 @@ class NotificationController extends Controller
                 'Semua notifikasi telah ditandai sebagai sudah dibaca.'
             );
     }
+
+    /**
+     * Buka notifikasi (seperti membuka chat di WhatsApp):
+     * otomatis ditandai sudah dibaca, lalu diarahkan ke halaman terkait.
+     */
+    public function buka(
+        Request $request,
+        Notification $notification
+    ): RedirectResponse {
+        if ($notification->user_id !== $request->user()->id) {
+            abort(403, 'Anda tidak memiliki akses ke notifikasi ini.');
+        }
+
+        if (is_null($notification->read_at)) {
+            $notification->update(['read_at' => now()]);
+        }
+
+        return redirect()->to(
+            \App\Http\Controllers\NotifikasiLiveController::tujuan(
+                $notification,
+                true
+            )
+        );
+    }
+
 }

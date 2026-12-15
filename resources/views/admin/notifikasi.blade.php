@@ -1281,6 +1281,11 @@
                             {{ $isUnread ? 'unread' : '' }}
                         "
                     >
+                        {{-- seluruh kartu bisa diklik: buka = otomatis dibaca --}}
+                        <a href="{{ route('admin.notifikasi.buka', $notification) }}"
+                           class="notif-open-link"
+                           aria-label="Buka notifikasi: {{ $notification->title }}"></a>
+
 
 
                         <div class="notification-main">
@@ -1516,10 +1521,7 @@
 
                                         <a
                                             href="{{
-                                                route(
-                                                    'admin.pendaftaran.detail',
-                                                    $notification->related_id
-                                                )
+                                                route('admin.notifikasi.buka', $notification)
                                             }}"
                                             class="
                                                 notification-action-primary
