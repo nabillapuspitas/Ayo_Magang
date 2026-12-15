@@ -1832,7 +1832,7 @@
                 } else {
 
                     $statusClass = 'default';
-                    $statusLabel = ucfirst($pendaftaran->status);
+                    $statusLabel = \App\Models\Pendaftaran::labelStatus($pendaftaran->status);
                     $statusDescription = 'Status pendaftaran Anda telah diperbarui.';
                     $statusIcon = 'default';
 

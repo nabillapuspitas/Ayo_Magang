@@ -10,92 +10,97 @@
     <div class="md-container">
 
 
+        @include('partials.peserta-dashboard-style')
+
         {{-- =====================================================
-             HERO
+             HERO — panel langit + foto kantor, sama seperti landing
         ====================================================== --}}
+        @php
+            $statusNow = $pendaftaran?->status;
+            $tahap = [
+                ['judul' => 'Akun dibuat', 'selesai' => true],
+                ['judul' => 'Pendaftaran dikirim', 'selesai' => (bool) $pendaftaran],
+                ['judul' => 'Penempatan divisi', 'selesai' => (bool) ($pendaftaran?->division_id)],
+                ['judul' => 'Hasil verifikasi', 'selesai' => in_array($statusNow, ['diterima', 'ditolak', 'selesai'], true)],
+            ];
+            $jumlahSelesai = collect($tahap)->where('selesai', true)->count();
+            $persen = (int) round(($jumlahSelesai / count($tahap)) * 100);
+            $jamSekarang = now()->hour;
+            $sapaan = $jamSekarang < 11 ? 'Selamat pagi' : ($jamSekarang < 15 ? 'Selamat siang' : ($jamSekarang < 18 ? 'Selamat sore' : 'Selamat malam'));
+            $namaDepan = \Illuminate\Support\Str::of($user->name)->explode(' ')->first();
+        @endphp
 
-        <section class="md-hero md-interactive-surface">
+        <section class="pd-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="pd-hero-photo" aria-hidden="true">
+            <span class="pd-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
+            <span class="pd-cloud b"></span>
 
-            <div class="md-hero-content">
+            <div class="pd-hero-grid">
+                <div class="pd-hero-main">
+                    <span class="pd-hero-badge"><i></i>Portal Peserta Magang</span>
 
-                <div class="md-hero-main">
-
-                    <div class="md-overline">
-                        <span class="md-overline-dot"></span>
-                        Portal Peserta Magang
-                    </div>
-
-                    <h1 class="md-hero-title">
-                        Selamat datang,
-                        {{ $user->name }}
+                    <h1 class="pd-hero-title">
+                        {{ $sapaan }}, <em>{{ $namaDepan }}</em> 👋
                     </h1>
 
-                    <p class="md-hero-description">
-                        Pantau proses pendaftaran magang,
-                        informasi divisi, dan status pengajuan
-                        Anda dari satu dashboard.
+                    <p class="pd-hero-desc">
+                        Pantau proses pendaftaran magang, informasi divisi, dan status
+                        pengajuan Anda dari satu dashboard.
                     </p>
 
-                    <div class="md-hero-actions">
-
-                        <a
-                            href="{{ route('mahasiswa.status') }}"
-                            class="md-hero-button primary"
-                        >
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                            >
-                                <circle cx="12" cy="12" r="8"/>
-                                <path d="M12 8v4l2.5 2"/>
-                            </svg>
-
+                    <div class="pd-hero-actions">
+                        <a href="{{ route('mahasiswa.status') }}" class="pd-btn primary">
                             Pantau Status
-
+                            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b>
                         </a>
-
-
-                        <a
-                            href="{{ route('mahasiswa.divisi') }}"
-                            class="md-hero-button secondary"
-                        >
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path d="M3 21h18"/>
-                                <path d="M5 21V8l7-5 7 5v13"/>
-                                <path d="M9 21v-5h6v5"/>
-                            </svg>
-
+                        <a href="{{ route('mahasiswa.divisi') }}" class="pd-btn ghost">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg>
                             Jelajahi Divisi
-
                         </a>
+                    </div>
+                </div>
 
+                <div class="pd-progress">
+                    <div class="pd-progress-head">
+                        <div>
+                            <span class="pd-progress-kicker">Progres Pendaftaran</span>
+                            <strong>{{ $pendaftaran ? \App\Models\Pendaftaran::labelStatus($statusNow) : 'Belum mendaftar' }}</strong>
+                        </div>
+                        <div class="pd-ring" style="--p: {{ $persen }}">
+                            <span>{{ $persen }}%</span>
+                        </div>
                     </div>
 
+                    <ol class="pd-steps">
+                        @foreach($tahap as $t)
+                            <li class="{{ $t['selesai'] ? 'done' : ($loop->index === $jumlahSelesai ? 'now' : '') }}">
+                                <span class="pd-step-dot">
+                                    @if($t['selesai'])
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                                    @else
+                                        {{ $loop->iteration }}
+                                    @endif
+                                </span>
+                                {{ $t['judul'] }}
+                            </li>
+                        @endforeach
+                    </ol>
+
+                    @if($pendaftaran?->division)
+                        <div class="pd-progress-foot">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/></svg>
+                            {{ $pendaftaran->division->name }}
+                        </div>
+                    @elseif(! $pendaftaran)
+                        <a href="{{ route('mahasiswa.pendaftaran') }}" class="pd-progress-foot link">
+                            Mulai pendaftaran sekarang →
+                        </a>
+                    @endif
                 </div>
-
-
-                <div class="md-hero-profile-wrap ds-welcome-art">
-                    @include('partials.ilustrasi-magang')
-                </div>
-
             </div>
-
         </section>
+
 
 
         {{-- =====================================================
@@ -326,7 +331,7 @@
                         @elseif($pendaftaran->status === 'ditolak')
                             Ditolak
                         @else
-                            {{ ucfirst($pendaftaran->status) }}
+                            {{ \App\Models\Pendaftaran::labelStatus($pendaftaran->status) }}
                         @endif
 
                     @else
