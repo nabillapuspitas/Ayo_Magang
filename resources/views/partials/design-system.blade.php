@@ -1610,4 +1610,70 @@ input[type="radio"] {
         object-fit: contain;
         filter: drop-shadow(0 4px 8px rgba(15, 23, 42, .18));
     }
+
+    /* =========================================================
+       PERPINDAHAN HALAMAN SUPER HALUS (View Transitions API)
+       - sidebar & header atas diam di tempat
+       - isi halaman memudar keluar lalu masuk sambil naik sedikit
+       - browser lama tetap berjalan normal tanpa efek
+    ========================================================= */
+    @view-transition { navigation: auto; }
+
+    .app-shell .sidebar { view-transition-name: panel-sidebar; }
+    .app-shell .topbar { view-transition-name: panel-topbar; }
+    .app-shell .page-content { view-transition-name: panel-content; }
+    .navbar { view-transition-name: site-nav; }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: .22s; }
+
+    ::view-transition-old(panel-sidebar),
+    ::view-transition-new(panel-sidebar),
+    ::view-transition-old(site-nav),
+    ::view-transition-new(site-nav) { animation: none; mix-blend-mode: normal; }
+
+    ::view-transition-group(panel-sidebar),
+    ::view-transition-group(site-nav) { animation: none; }
+
+    ::view-transition-old(panel-topbar) { animation: vtPudar .12s ease both; }
+    ::view-transition-new(panel-topbar) { animation: vtMuncul .2s ease .1s both; }
+
+    @keyframes vtPudar { to { opacity: 0; } }
+    @keyframes vtMuncul { from { opacity: 0; } }
+
+    ::view-transition-old(panel-content) { animation: vtKeluar .14s cubic-bezier(.4, 0, 1, 1) both; }
+    ::view-transition-new(panel-content) { animation: vtMasuk .36s cubic-bezier(.2, .7, .2, 1) .12s both; }
+    ::view-transition-group(panel-content) { animation-duration: .4s; }
+
+    @keyframes vtKeluar { to { opacity: 0; transform: translateY(-6px); } }
+    @keyframes vtMasuk { from { opacity: 0; transform: translateY(12px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+        @view-transition { navigation: none; }
+    }
 </style>
+
+{{-- Halaman tujuan dimuat lebih dulu saat kursor diarahkan ke tautan,
+     sehingga perpindahan terasa instan. Tautan yang mengubah data
+     (buka notifikasi, unduh dokumen, ekspor, verifikasi) dikecualikan. --}}
+<script type="speculationrules">
+{
+    "prefetch": [{
+        "source": "document",
+        "where": {
+            "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/*/buka" } },
+                { "not": { "href_matches": "/*/dokumen/*" } },
+                { "not": { "href_matches": "/*/export/*" } },
+                { "not": { "href_matches": "/*/daftar" } },
+                { "not": { "href_matches": "/email/*" } },
+                { "not": { "href_matches": "/reset-password/*" } },
+                { "not": { "href_matches": "/notifikasi/live*" } },
+                { "not": { "selector_matches": "[target=_blank], [download], .no-prefetch" } }
+            ]
+        },
+        "eagerness": "moderate"
+    }]
+}
+</script>
