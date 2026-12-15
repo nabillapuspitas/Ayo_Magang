@@ -1124,6 +1124,58 @@
         .pf-meter { width: 100%; }
     }
 
+    /* =====================================================
+       IKON GARIS (pengganti emoji): Aksi Cepat & Laporan
+    ====================================================== */
+    .quick-action-icon,
+    .laporan-stat-icon,
+    .laporan-peserta-icon {
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 14px !important;
+        font-size: 0 !important;
+    }
+
+    .quick-action-icon svg,
+    .laporan-stat-icon svg,
+    .laporan-peserta-icon svg { width: 22px !important; height: 22px !important; }
+
+    .quick-action-icon {
+        width: 48px !important;
+        height: 48px !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 10px 20px -10px var(--qa-shadow, rgba(37, 99, 235, .7)) !important;
+        transition: transform .35s cubic-bezier(.2, .7, .2, 1) !important;
+    }
+
+    .quick-action-icon.qa-blue { background: linear-gradient(135deg, #1D4ED8, #60A5FA) !important; --qa-shadow: rgba(37, 99, 235, .7); }
+    .quick-action-icon.qa-green { background: linear-gradient(135deg, #047857, #34D399) !important; --qa-shadow: rgba(5, 150, 105, .6); }
+    .quick-action-icon.qa-amber { background: linear-gradient(135deg, #D97706, #FBBF24) !important; --qa-shadow: rgba(217, 119, 6, .6); }
+    .quick-action-icon.qa-violet { background: linear-gradient(135deg, #0B3A78, #2563EB) !important; --qa-shadow: rgba(11, 58, 120, .7); }
+
+    .quick-action {
+        border-radius: 20px !important;
+        transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease !important;
+    }
+
+    .quick-action:hover {
+        transform: translateY(-3px);
+        border-color: #BFDBFE !important;
+        background: #F8FBFF !important;
+        box-shadow: 0 18px 36px -26px rgba(15, 61, 122, .5) !important;
+    }
+
+    .quick-action:hover .quick-action-icon { transform: rotate(-8deg) scale(1.06); }
+
+    .laporan-peserta-icon {
+        width: 48px !important;
+        height: 48px !important;
+        background: linear-gradient(135deg, #1D4ED8, #60A5FA) !important;
+        color: #FFFFFF !important;
+    }
+
+    .laporan-peserta-icon.smk { background: linear-gradient(135deg, #0B3A78, #2563EB) !important; }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }

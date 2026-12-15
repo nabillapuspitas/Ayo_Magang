@@ -1259,15 +1259,7 @@
                     class="quick-action"
                 >
 
-                    <div
-                        class="quick-action-icon"
-                        style="
-                            background:#eff6ff;
-                            color:#2563eb;
-                        "
-                    >
-                        📋
-                    </div>
+                    <div class="quick-action-icon qa-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4"/></svg></div>
 
                     <span class="quick-action-text">
 
@@ -1289,15 +1281,7 @@
                     class="quick-action"
                 >
 
-                    <div
-                        class="quick-action-icon"
-                        style="
-                            background:#effaf2;
-                            color:#16a34a;
-                        "
-                    >
-                        🏢
-                    </div>
+                    <div class="quick-action-icon qa-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M9.5 10h.01M14.5 10h.01"/></svg></div>
 
                     <span class="quick-action-text">
 
@@ -1319,15 +1303,7 @@
                     class="quick-action"
                 >
 
-                    <div
-                        class="quick-action-icon"
-                        style="
-                            background:#fff8e8;
-                            color:#d97706;
-                        "
-                    >
-                        🔔
-                    </div>
+                    <div class="quick-action-icon qa-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
 
                     <span class="quick-action-text">
 
@@ -1349,15 +1325,7 @@
                     class="quick-action"
                 >
 
-                    <div
-                        class="quick-action-icon"
-                        style="
-                            background:#f4f5f7;
-                            color:#475569;
-                        "
-                    >
-                        📄
-                    </div>
+                    <div class="quick-action-icon qa-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
 
                     <span class="quick-action-text">
 

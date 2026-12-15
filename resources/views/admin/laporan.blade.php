@@ -802,9 +802,7 @@
 
                 <div class="laporan-stat-card total">
 
-                    <div class="laporan-stat-icon">
-                        ▣
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Total Pendaftaran
@@ -825,9 +823,7 @@
 
                 <div class="laporan-stat-card process">
 
-                    <div class="laporan-stat-icon">
-                        ◷
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Sedang Diproses
@@ -848,9 +844,7 @@
 
                 <div class="laporan-stat-card active">
 
-                    <div class="laporan-stat-icon">
-                        ✓
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Sedang Magang
@@ -871,9 +865,7 @@
 
                 <div class="laporan-stat-card completed">
 
-                    <div class="laporan-stat-icon">
-                        ✓
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Magang Selesai
@@ -921,9 +913,7 @@
 
                 <div class="laporan-peserta-card">
 
-                    <div class="laporan-peserta-icon">
-                        🎓
-                    </div>
+                    <div class="laporan-peserta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/><path d="M22 8v6"/></svg></div>
 
                     <div class="laporan-peserta-content">
 
@@ -948,9 +938,7 @@
 
                 <div class="laporan-peserta-card">
 
-                    <div class="laporan-peserta-icon smk">
-                        ♙
-                    </div>
+                    <div class="laporan-peserta-icon smk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19.5A2 2 0 0 1 6 21h12"/><path d="M9 7h6"/></svg></div>
 
                     <div class="laporan-peserta-content">
 
