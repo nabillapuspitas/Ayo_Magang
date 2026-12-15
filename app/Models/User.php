@@ -10,6 +10,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
+    /*
+    | Level pengguna:
+    | - end user  : peserta (role = mahasiswa; jenis_peserta mahasiswa / siswa_smk)
+    | - admin     : staf pengelola magang
+    | - superadmin: admin + kelola akun admin & pengaturan sistem
+    */
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_SUPERADMIN = 'superadmin';
+    public const ROLE_PENGELOLA = ['admin', 'superadmin'];
+
     use HasFactory, Notifiable;
 
 
@@ -205,7 +215,30 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return in_array($this->role, self::ROLE_PENGELOLA, true);
+    }
+
+
+    /**
+     * =====================================================
+     * CEK SUPERADMIN
+     * =====================================================
+     *
+     * Superadmin = admin + boleh mengelola akun admin
+     * (tambah, hapus, ubah level) dan pengaturan sistem.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPERADMIN;
+    }
+
+
+    /**
+     * Query: semua pengelola (admin & superadmin).
+     */
+    public function scopePengelola($query)
+    {
+        return $query->whereIn('role', self::ROLE_PENGELOLA);
     }
 
 
@@ -485,6 +518,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function roleLabel(): string
     {
+        if ($this->isSuperAdmin()) {
+            return 'Super Admin';
+        }
+
         if ($this->isAdmin()) {
             return 'Admin';
         }

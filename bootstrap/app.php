@@ -23,6 +23,7 @@ return Application::configure(
             // Hanya user dengan role admin
             // yang boleh mengakses area admin.
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'superadmin' => \App\Http\Middleware\SuperAdminMiddleware::class,
 
             // Hanya user dengan role mahasiswa
             // yang boleh mengakses area mahasiswa.
