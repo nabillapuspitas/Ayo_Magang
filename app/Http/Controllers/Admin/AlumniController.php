@@ -468,6 +468,14 @@ class AlumniController extends Controller
             
             // Ambil pendaftaran (opsional jika masih ada sisa view yang memanggilnya)
             $pendaftarans      = Pendaftaran::with('user', 'division')->get();
+
+            // Pendaftaran berstatus Selesai yang belum menjadi alumni
+            // (rancangan Gambar 7 & 36: alumni diambil dari pendaftaran selesai)
+            $pendaftaranSelesai = Pendaftaran::with('user', 'division')
+                ->where('status', 'selesai')
+                ->whereDoesntHave('alumni')
+                ->latest('updated_at')
+                ->get();
         
             // 2. Return view dengan seluruh data yang dibutuhkan Blade
             return view(
@@ -475,6 +483,7 @@ class AlumniController extends Controller
                 [
                     'nextPendaftaranId' => $nextPendaftaranId,
                     'pendaftarans'      => $pendaftarans,
+                    'pendaftaranSelesai' => $pendaftaranSelesai,
                     'divisions'         => $divisions,
                     'title'             => 'Tambah Alumni',
                     'pageTitle'         => 'Tambah Data Alumni',
@@ -499,7 +508,8 @@ class AlumniController extends Controller
         $validated = $request->validate(
             [
                 'nama' => [
-                    'required',
+                    'required_without:pendaftaran_id',
+                    'nullable',
                     'string',
                     'max:200',
                 ],
@@ -507,7 +517,8 @@ class AlumniController extends Controller
                 'pendaftaran_id' => [
                     'nullable',
                     'integer',
-                    //'unique:alumnis,pendaftaran_id',
+                    \Illuminate\Validation\Rule::exists('pendaftarans', 'id')->where('status', 'selesai'),
+                    \Illuminate\Validation\Rule::unique('alumnis', 'pendaftaran_id'),
                 ],
                 
                 
@@ -549,7 +560,8 @@ class AlumniController extends Controller
                 ],
             ],
             [
-                'nama.required' => 'Nama alumni wajib diisi.',
+                'nama.required_without' => 'Pilih peserta dari pendaftaran selesai, atau isi nama alumni lama.',
+                'pendaftaran_id.exists' => 'Pendaftaran yang dipilih belum berstatus Selesai.',
                 'nama.max' => 'Nama alumni maksimal 200 karakter.',
                 'pendaftaran_id.unique' => 'ID Pendaftaran ini sudah terdaftar sebagai alumni.',
                 'division_id.exists' => 'Divisi yang dipilih tidak valid.',
@@ -569,6 +581,11 @@ class AlumniController extends Controller
         | dipakai untuk alumni lama tanpa data pendaftaran.
         |
         */
+
+        /* Nama otomatis dari akun peserta bila dipilih dari pendaftaran */
+        if (! empty($validated['pendaftaran_id']) && blank($validated['nama'] ?? null)) {
+            $validated['nama'] = Pendaftaran::with('user')->find($validated['pendaftaran_id'])?->user?->name;
+        }
 
         $validated['division_id'] = $this->divisiManualAlumni(
             $validated['pendaftaran_id'] ?? null,

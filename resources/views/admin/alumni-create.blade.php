@@ -62,34 +62,109 @@
         <section class="form-card">
             <div class="section-heading">
                 <h2>Data Peserta</h2>
-                <p>Masukkan nama peserta yang akan ditambahkan sebagai alumni.</p>
+                <p>Ambil dari pendaftaran yang sudah selesai, atau isi manual untuk alumni lama.</p>
             </div>
         
-            <!-- Hidden Input: pendaftaran_id mengambil count/next ID alumni -->
-            <input 
-                type="hidden" 
-                name="pendaftaran_id" 
-                value=""
-                            
-            >
-        
-            <!-- Input Text Manual: Nama Peserta -->
-            <div class="form-group">
-                <label for="nama">Nama Peserta Alumni <span>*</span></label>
-                <input 
-                    type="text" 
-                    id="nama" 
-                    name="nama" 
-                    class="@error('nama') is-invalid @enderror" 
-                    value="{{ old('nama') }}" 
-                    placeholder="Masukkan nama lengkap peserta"
-                    required
+            @php
+                $sumberLama = old('sumber', ($pendaftaranSelesai ?? collect())->isNotEmpty() ? 'pendaftaran' : 'manual');
+            @endphp
+
+            <div class="status-options af-source">
+                <label class="status-option">
+                    <input type="radio" name="sumber" value="pendaftaran" @checked($sumberLama === 'pendaftaran') @disabled(($pendaftaranSelesai ?? collect())->isEmpty())>
+                    <span>
+                        <strong>Dari pendaftaran selesai</strong>
+                        <small>
+                            @if(($pendaftaranSelesai ?? collect())->isEmpty())
+                                Belum ada pendaftaran berstatus Selesai yang belum menjadi alumni.
+                            @else
+                                {{ $pendaftaranSelesai->count() }} peserta siap dijadikan alumni. Nama & divisi terisi otomatis.
+                            @endif
+                        </small>
+                    </span>
+                </label>
+                <label class="status-option">
+                    <input type="radio" name="sumber" value="manual" @checked($sumberLama === 'manual')>
+                    <span>
+                        <strong>Alumni lama (isi manual)</strong>
+                        <small>Untuk alumni yang tidak memiliki data pendaftaran di website.</small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="form-group af-field-pendaftaran" style="margin-top:18px">
+                <label for="pendaftaran_id">Peserta <span>*</span></label>
+                <select id="pendaftaran_id" name="pendaftaran_id" class="@error('pendaftaran_id') is-invalid @enderror">
+                    <option value="">-- Pilih peserta yang sudah selesai magang --</option>
+                    @foreach(($pendaftaranSelesai ?? collect()) as $p)
+                        <option value="{{ $p->id }}"
+                                data-nama="{{ $p->user?->name }}"
+                                data-divisi="{{ $p->division?->name }}"
+                                @selected((string) old('pendaftaran_id') === (string) $p->id)>
+                            {{ $p->user?->name ?? 'Tanpa nama' }}
+                            — {{ $p->user?->asal_instansi ?? '-' }}
+                            @if($p->division) — {{ $p->division->name }} @endif
+                        </option>
+                    @endforeach
+                </select>
+                @error('pendaftaran_id') <small class="error-text">{{ $message }}</small> @enderror
+                <small class="help-text" id="afDivisiInfo">Divisi alumni diambil otomatis dari data pendaftarannya.</small>
+            </div>
+
+            <div class="form-group af-field-manual" style="margin-top:18px">
+                <label for="nama">Nama Alumni <span>*</span></label>
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    class="@error('nama') is-invalid @enderror"
+                    value="{{ old('nama') }}"
+                    placeholder="Masukkan nama lengkap alumni"
                 >
-                @error('nama') 
-                    <small class="error-text">{{ $message }}</small> 
+                @error('nama')
+                    <small class="error-text">{{ $message }}</small>
                 @enderror
-                <small class="help-text">Ketikkan nama lengkap peserta magang.</small>
+                <small class="help-text">Untuk alumni lama, pilih juga divisinya di bagian berikutnya.</small>
             </div>
+
+            <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var radios = document.querySelectorAll('input[name="sumber"]');
+                var pilih = document.getElementById('pendaftaran_id');
+                var nama = document.getElementById('nama');
+                var divisi = document.getElementById('division_id');
+                var info = document.getElementById('afDivisiInfo');
+                var blokP = document.querySelector('.af-field-pendaftaran');
+                var blokM = document.querySelector('.af-field-manual');
+
+                function terapkan() {
+                    var dariDaftar = (document.querySelector('input[name="sumber"]:checked') || {}).value === 'pendaftaran';
+                    blokP.style.display = dariDaftar ? '' : 'none';
+                    blokM.style.display = dariDaftar ? 'none' : '';
+                    pilih.required = dariDaftar;
+                    nama.required = !dariDaftar;
+                    if (dariDaftar) {
+                        nama.value = '';
+                        if (divisi) { divisi.value = ''; divisi.disabled = true; }
+                        var opt = pilih.options[pilih.selectedIndex];
+                        info.textContent = opt && opt.dataset.divisi
+                            ? 'Divisi otomatis: ' + opt.dataset.divisi + '.'
+                            : 'Divisi alumni diambil otomatis dari data pendaftarannya.';
+                    } else {
+                        pilih.value = '';
+                        if (divisi) { divisi.disabled = false; }
+                    }
+                    pilih.dispatchEvent(new Event('change', { bubbles: true, cancelable: false }));
+                }
+
+                radios.forEach(function (r) { r.addEventListener('change', terapkan); });
+                pilih.addEventListener('change', function () {
+                    var opt = pilih.options[pilih.selectedIndex];
+                    if (opt && opt.dataset.divisi) { info.textContent = 'Divisi otomatis: ' + opt.dataset.divisi + '.'; }
+                });
+                terapkan();
+            });
+            </script>
         </section>
         
         <section class="form-card">

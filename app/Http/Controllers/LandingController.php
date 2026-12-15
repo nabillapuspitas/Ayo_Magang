@@ -241,7 +241,8 @@ class LandingController extends Controller
             ->count('id'); // Menghitung langsung SELECT COUNT(id) FROM alumnis
           
          */  
-        $totalAlumni = Alumni::count('id');
+        // hanya alumni berstatus tampil (sesuai rancangan 6.2)
+        $totalAlumni = Alumni::query()->where('is_active', true)->count('id');
             
         /*
         |--------------------------------------------------------------------------

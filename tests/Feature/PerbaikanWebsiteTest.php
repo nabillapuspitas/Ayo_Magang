@@ -523,6 +523,44 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertSame(['Hukum'], $manual->fresh()->daftarJurusan());
     }
 
+    public function test_alumni_dari_pendaftaran_selesai_atau_manual(): void
+    {
+        $admin = $this->admin();
+        $divisi = $this->divisi();
+        $peserta = $this->peserta(['name' => 'Alumni Baru']);
+        $this->kirimPendaftaran($peserta);
+        $p = Pendaftaran::firstOrFail();
+
+        // belum selesai -> ditolak
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id, 'is_active' => 1])
+            ->assertSessionHasErrors('pendaftaran_id');
+
+        $p->update(['status' => 'selesai']);
+
+        $this->actingAs($admin)->get(route('admin.alumni.create'))->assertOk()->assertSee('Alumni Baru');
+
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id, 'is_active' => 1])
+            ->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('alumnis', ['pendaftaran_id' => $p->id, 'nama' => 'Alumni Baru']);
+
+        // tidak boleh dobel
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id])
+            ->assertSessionHasErrors('pendaftaran_id');
+
+        // alumni lama manual
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['nama' => 'Alumni 2019', 'division_id' => $divisi->id, 'is_active' => 1])
+            ->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('alumnis', ['nama' => 'Alumni 2019', 'division_id' => $divisi->id, 'pendaftaran_id' => null]);
+
+        // tanpa keduanya -> error
+        $this->actingAs($admin)->post(route('admin.alumni.store'), [])->assertSessionHasErrors('nama');
+    }
+
+    public function test_halaman_error_ramah(): void
+    {
+        $this->get('/halaman-yang-tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
+    }
+
     public function test_template_pdf_laporan_bisa_dirender(): void
     {
         $this->kirimPendaftaran($this->peserta());

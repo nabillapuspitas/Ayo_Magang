@@ -1323,3 +1323,88 @@
     });
 })();
 </script>
+
+<style>
+    /* pesan ukuran/format file langsung di bawah kolom unggah */
+    .upload-hint-error {
+        display: flex; align-items: center; gap: 8px;
+        margin-top: 8px; padding: 9px 12px;
+        border-radius: 12px; background: #FEF2F2; color: #B91C1C;
+        font-size: 12.5px; font-weight: 600;
+    }
+
+    /* tombol saat formulir sedang diproses */
+    .is-loading { position: relative; pointer-events: none; opacity: .85; }
+    .is-loading .btn-spinner {
+        width: 15px; height: 15px; flex: none;
+        border: 2px solid currentColor; border-right-color: transparent;
+        border-radius: 50%; animation: btnSpin .7s linear infinite;
+    }
+    @keyframes btnSpin { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+/* ---------------------------------------------------------------
+   Rancangan 6.6: pesan bila file melebihi batas & tampilan memuat
+---------------------------------------------------------------- */
+(function () {
+    function batasMb(input) {
+        if (input.dataset.maxMb) { return parseFloat(input.dataset.maxMb); }
+        return /foto_profil|^image$/.test(input.name) ? 2 : 5;
+    }
+
+    function hanyaPdf(input) {
+        return /pdf/i.test(input.accept || '') && !/image|zip|rar/i.test(input.accept || '');
+    }
+
+    document.addEventListener('change', function (e) {
+        var input = e.target;
+        if (!input.matches || !input.matches('input[type="file"]')) { return; }
+
+        var lama = input.parentNode.querySelector('.upload-hint-error');
+        if (lama) { lama.remove(); }
+
+        var f = input.files && input.files[0];
+        if (!f) { return; }
+
+        var pesan = '';
+        var mb = batasMb(input);
+        if (f.size > mb * 1024 * 1024) {
+            pesan = 'Ukuran file ' + (f.size / 1024 / 1024).toFixed(1) + ' MB melebihi batas ' + mb + ' MB. Pilih file yang lebih kecil.';
+        } else if (hanyaPdf(input) && !/\.pdf$/i.test(f.name)) {
+            pesan = 'File harus berformat PDF.';
+        }
+
+        if (pesan) {
+            input.value = '';
+            var el = document.createElement('div');
+            el.className = 'upload-hint-error';
+            el.setAttribute('role', 'alert');
+            el.textContent = '⚠ ' + pesan;
+            (input.closest('.fp-drop') || input).insertAdjacentElement('afterend', el);
+        }
+    }, true);
+
+    /* tombol simpan menampilkan "Memproses…" agar tidak diklik dua kali */
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (form.dataset.noLoading !== undefined) { return; }
+        setTimeout(function () {
+            if (e.defaultPrevented) { return; }
+            var tombol = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
+            if (!tombol || tombol.classList.contains('is-loading')) { return; }
+            tombol.dataset.teksAsli = tombol.innerHTML;
+            tombol.classList.add('is-loading');
+            tombol.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Memproses…';
+        }, 0);
+    });
+
+    /* pulihkan bila kembali ke halaman lewat tombol Back */
+    window.addEventListener('pageshow', function () {
+        document.querySelectorAll('.is-loading').forEach(function (b) {
+            b.classList.remove('is-loading');
+            if (b.dataset.teksAsli) { b.innerHTML = b.dataset.teksAsli; }
+        });
+    });
+})();
+</script>
