@@ -875,3 +875,32 @@ Route::middleware([
         )->name('admin.akun.destroy');
 
     });
+
+
+/*
+|--------------------------------------------------------------------------
+| CADANGAN FILE PUBLIK (/storage/...)
+|--------------------------------------------------------------------------
+|
+| Normalnya foto divisi, alumni, dan profil dibuka langsung lewat link
+| public/storage (php artisan storage:link). Bila link itu belum ada atau
+| rusak (sering terjadi di Windows/XAMPP), permintaan diteruskan ke sini
+| dan file tetap ditampilkan dari storage/app/public.
+| Hanya folder gambar publik yang dilayani; surat pengantar tidak.
+|
+*/
+
+Route::get('/storage/{path}', function (string $path) {
+    $folderPublik = ['divisions/', 'alumni/', 'foto-profil/'];
+
+    abort_unless(
+        \Illuminate\Support\Str::startsWith($path, $folderPublik)
+        && ! str_contains($path, '..')
+        && \Illuminate\Support\Facades\Storage::disk('public')->exists($path),
+        404
+    );
+
+    return \Illuminate\Support\Facades\Storage::disk('public')->response($path, null, [
+        'Cache-Control' => 'public, max-age=604800',
+    ]);
+})->where('path', '.*')->name('storage.publik');
