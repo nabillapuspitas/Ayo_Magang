@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# catatan error PHP dari server (jangan masuk repo, bisa bocorkan info)
+error_log
+/public/error_log

@@ -19,7 +19,7 @@
     padding: 32px 34px 55px;
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.065), transparent 27%),
-        radial-gradient(circle at 100% 0%, rgba(99,102,241,.055), transparent 25%),
+        radial-gradient(circle at 100% 0%, rgba(37, 99, 235,.055), transparent 25%),
         linear-gradient(180deg,#f8faff 0%,#f5f7fb 100%);
 }
 
@@ -38,9 +38,9 @@
     align-items:center;
     gap:8px;
     margin-bottom:20px;
-    color:#94a3b8;
+    color:#64748B;
     font-size:13px;
-    font-weight:600;
+    font-weight: 600;
 }
 
 .registration-breadcrumb a {
@@ -55,7 +55,7 @@
 
 .registration-breadcrumb-current {
     color:#2563eb;
-    font-weight:700;
+    font-weight: 700;
 }
 
 .registration-breadcrumb-separator {
@@ -82,9 +82,9 @@
     border-radius:26px;
     background:
         radial-gradient(circle at 86% 12%,rgba(96,165,250,.24),transparent 25%),
-        radial-gradient(circle at 72% 120%,rgba(99,102,241,.10),transparent 28%),
+        radial-gradient(circle at 72% 120%,rgba(37, 99, 235,.10),transparent 28%),
         linear-gradient(125deg,#edf5ff 0%,#ffffff 58%,#f7f9ff 100%);
-    box-shadow:0 18px 45px rgba(15,23,42,.055);
+    box-shadow:0 18px 24px rgba(15,23,42,.055);
     isolation:isolate;
 }
 
@@ -98,6 +98,7 @@
     bottom:-190px;
     border-radius:50%;
     background:rgba(37,99,235,.065);
+    display: none;
 }
 
 .registration-header::after {
@@ -109,7 +110,8 @@
     right:18%;
     top:-90px;
     border-radius:50%;
-    background:rgba(99,102,241,.05);
+    background:rgba(37, 99, 235,.05);
+    display: none;
 }
 
 .registration-eyebrow {
@@ -119,7 +121,7 @@
     margin-bottom:13px;
     color:#2563eb;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
     letter-spacing:.13em;
     text-transform:uppercase;
 }
@@ -137,8 +139,8 @@
     color:#172033;
     font-size:clamp(30px,3vw,42px);
     line-height:1.12;
-    font-weight:900;
-    letter-spacing:-.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .registration-description {
@@ -185,16 +187,16 @@
     border:1px solid #dbe7fb;
     border-radius:12px;
     background:#fff;
-    color:#94a3b8;
-    font-size:10px;
-    font-weight:900;
+    color:#64748B;
+    font-size: 12px;
+    font-weight: 700;
     box-shadow:0 5px 15px rgba(15,23,42,.035);
     transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
 }
 
 .registration-step.active .registration-step-number {
     border-color:#bfdbfe;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    background:var(--ds-gradient);
     color:#fff;
     box-shadow:
         0 8px 20px rgba(37,99,235,.16),
@@ -208,13 +210,13 @@
 .registration-step-title {
     color:#172033;
     font-size:11px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-step-description {
     margin-top:3px;
-    color:#94a3b8;
-    font-size:10px;
+    color:#64748B;
+    font-size: 12px;
 }
 
 /* =========================================================
@@ -315,10 +317,10 @@
     flex-shrink:0;
     border:1px solid #dbeafe;
     border-radius:12px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     font-size:11px;
-    font-weight:900;
+    font-weight: 700;
     box-shadow:0 7px 18px rgba(37,99,235,.08);
 }
 
@@ -327,13 +329,13 @@
     color:#172033;
     font-size:18px;
     line-height:1.35;
-    font-weight:900;
+    font-weight: 700;
     letter-spacing:-.02em;
 }
 
 .registration-section-description {
     margin:5px 0 0;
-    color:#94a3b8;
+    color:#64748B;
     font-size:12px;
     line-height:1.65;
 }
@@ -361,7 +363,7 @@
     margin-bottom:7px;
     color:#475569;
     font-size:12px;
-    font-weight:800;
+    font-weight: 700;
 }
 
 .registration-required {
@@ -378,7 +380,7 @@
     border-radius:11px;
     background:#fff;
     color:#172033;
-    font-family:inherit;
+    font-family: var(--ds-font);
     font-size:12px;
     outline:none;
     transition:
@@ -427,8 +429,8 @@
 
 .registration-selected-label {
     color:#64748b;
-    font-size:10px;
-    font-weight:900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing:.06em;
     text-transform:uppercase;
 }
@@ -437,7 +439,7 @@
     margin-top:5px;
     color:#172033;
     font-size:17px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-selected-category,
@@ -448,8 +450,8 @@
     border-radius:7px;
     background:#eff6ff;
     color:#2563eb;
-    font-size:10px;
-    font-weight:800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .registration-selected-info,
@@ -465,7 +467,7 @@
 .registration-division-info-title {
     color:#1e3a8a;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-selected-info-description,
@@ -479,8 +481,8 @@
 .registration-division-info-category {
     margin-top:5px;
     color:#2563eb;
-    font-size:10px;
-    font-weight:800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .registration-detail-grid {
@@ -498,9 +500,9 @@
 }
 
 .registration-detail-label {
-    color:#94a3b8;
-    font-size:9px;
-    font-weight:900;
+    color:#64748B;
+    font-size: 12px;
+    font-weight: 700;
     text-transform:uppercase;
     letter-spacing:.05em;
 }
@@ -509,7 +511,7 @@
     margin:6px 0 0;
     padding-left:15px;
     color:#64748b;
-    font-size:10px;
+    font-size: 12px;
     line-height:1.7;
 }
 
@@ -535,7 +537,7 @@
 }
 
 .registration-upload:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     border-color:#60a5fa;
     background:#f5f9ff;
     box-shadow:0 12px 27px rgba(37,99,235,.07);
@@ -550,7 +552,7 @@
     flex-shrink:0;
     border:1px solid #dbeafe;
     border-radius:13px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     box-shadow:0 7px 18px rgba(37,99,235,.08);
 }
@@ -563,14 +565,14 @@
 .registration-upload-title {
     color:#172033;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-upload-description,
 .registration-file-help {
     margin-top:4px;
-    color:#94a3b8;
-    font-size:10px;
+    color:#64748B;
+    font-size: 12px;
     line-height:1.6;
 }
 
@@ -586,8 +588,8 @@
     border-radius:8px;
     background:#eff6ff;
     color:#2563eb;
-    font-size:10px;
-    font-weight:800;
+    font-size: 12px;
+    font-weight: 700;
     cursor:pointer;
 }
 
@@ -627,7 +629,7 @@
 .registration-warning-title {
     color:#92400e;
     font-size:12px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-warning-text {
@@ -661,7 +663,7 @@
     padding:0 16px;
     border-radius:11px;
     font-size:11px;
-    font-weight:900;
+    font-weight: 700;
     text-decoration:none;
     cursor:pointer;
     transition:
@@ -689,14 +691,14 @@
     position:relative;
     overflow:hidden;
     border:0;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    background:var(--ds-gradient);
     color:#fff;
     box-shadow:0 10px 23px rgba(37,99,235,.17);
 }
 
 .registration-submit-button:hover,
 .registration-empty-button:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     box-shadow:
         0 15px 29px rgba(37,99,235,.23),
         0 0 24px rgba(96,165,250,.10);
@@ -747,7 +749,7 @@
     justify-content:center;
     flex-shrink:0;
     border-radius:13px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     box-shadow:0 8px 20px rgba(37,99,235,.08);
 }
@@ -762,7 +764,7 @@
 .registration-previous-title {
     color:#172033;
     font-size:15px;
-    font-weight:900;
+    font-weight: 700;
 }
 
 .registration-active-description,
@@ -783,8 +785,8 @@
 
 .registration-admin-note-label {
     color:#2563eb;
-    font-size:9px;
-    font-weight:900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing:.06em;
     text-transform:uppercase;
 }
@@ -792,7 +794,7 @@
 .registration-admin-note-text {
     margin-top:5px;
     color:#64748b;
-    font-size:10px;
+    font-size: 12px;
     line-height:1.7;
 }
 
@@ -845,7 +847,7 @@
     margin-top:18px;
     color:#2563eb;
     font-size:11px;
-    font-weight:800;
+    font-weight: 700;
     line-height:1.4;
     text-decoration:none;
     transition:
@@ -880,7 +882,7 @@
     margin:0 auto 18px;
     border:1px solid #dbeafe;
     border-radius:20px;
-    background:linear-gradient(135deg,#edf5ff,#eef2ff);
+    background:linear-gradient(135deg,#edf5ff,#EFF6FF);
     color:#2563eb;
     box-shadow:0 10px 25px rgba(37,99,235,.10);
 }
@@ -894,14 +896,14 @@
     margin:0;
     color:#172033;
     font-size:21px;
-    font-weight:900;
-    letter-spacing:-.025em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .registration-empty-description {
     max-width:500px;
     margin:9px auto 0;
-    color:#94a3b8;
+    color:#64748B;
     font-size:13px;
     line-height:1.75;
 }
@@ -936,10 +938,10 @@
 }
 
 .registration-header:hover {
-    transform:translateY(-4px) rotateX(.6deg);
+    transform:translateY(-2px) rotateX(.6deg);
     border-color:rgba(96,165,250,.62);
     box-shadow:
-        0 28px 65px rgba(37,99,235,.12),
+        0 28px 24px rgba(37,99,235,.12),
         0 0 42px rgba(96,165,250,.14),
         0 0 0 1px rgba(255,255,255,.72) inset;
 }
@@ -966,10 +968,10 @@
 .registration-active-card:hover,
 .registration-previous:hover,
 .registration-empty:hover {
-    transform:translateY(-7px) rotateX(1deg);
+    transform:translateY(-2px) rotateX(1deg);
     border-color:rgba(147,197,253,.72);
     box-shadow:
-        0 25px 55px rgba(15,23,42,.105),
+        0 25px 24px rgba(15,23,42,.105),
         0 0 38px rgba(96,165,250,.12),
         0 0 0 1px rgba(255,255,255,.82) inset;
 }
@@ -1004,7 +1006,7 @@
 }
 
 .registration-upload:hover {
-    transform:translateY(-4px) translateZ(5px);
+    transform:translateY(-2px) translateZ(5px);
     box-shadow:
         0 18px 38px rgba(37,99,235,.10),
         0 0 25px rgba(96,165,250,.08);
@@ -1020,15 +1022,15 @@
 }
 
 .registration-selected:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     border-color:rgba(96,165,250,.58);
     box-shadow:
-        0 18px 40px rgba(37,99,235,.08),
+        0 18px 24px rgba(37,99,235,.08),
         0 0 28px rgba(96,165,250,.08);
 }
 
 .registration-warning:hover {
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     box-shadow:
         0 16px 34px rgba(217,119,6,.07),
         0 0 24px rgba(251,191,36,.06);
@@ -1116,7 +1118,7 @@
     .registration-previous:hover,
     .registration-empty:hover,
     .registration-header:hover {
-        transform:translateY(-4px);
+        transform:translateY(-2px);
     }
 }
 
@@ -1422,7 +1424,7 @@
             perspective(1100px)
             rotateX(var(--rx))
             rotateY(var(--ry))
-            translateY(-5px);
+            translateY(-2px);
         transition:
             transform .16s ease-out,
             box-shadow .3s ease,
@@ -1545,11 +1547,11 @@
 
                     <div class="registration-step-text">
                         <div class="registration-step-title">
-                            Pilih Divisi
+                            Penempatan
                         </div>
 
                         <div class="registration-step-description">
-                            Posisi magang
+                            Sesuai jurusan
                         </div>
                     </div>
                 </div>
@@ -1622,7 +1624,7 @@
 
                 <div>
 
-                    <div style="font-weight:900; margin-bottom:2px;">
+                    <div style="font-weight: 700; margin-bottom:2px;">
                         Pendaftaran Berhasil
                     </div>
 
@@ -1663,7 +1665,7 @@
 
                 <div>
 
-                    <div style="font-weight:900; margin-bottom:3px;">
+                    <div style="font-weight: 700; margin-bottom:3px;">
                         Terdapat Kesalahan
                     </div>
 
@@ -1700,127 +1702,144 @@
 
         @if($pendaftaranAktif)
 
+            @php
+                $pa = $pendaftaranAktif;
+                $st = $pa->status;
+                $judulAktif = match ($st) {
+                    'diterima' => 'Selamat, kamu sedang magang! 🎉',
+                    'perlu_perbaikan' => 'Dokumenmu perlu diperbaiki',
+                    default => 'Pendaftaranmu sedang diperiksa',
+                };
+                $teksAktif = match ($st) {
+                    'diterima' => 'Pendaftaranmu telah diterima. Kamu belum bisa membuat pendaftaran baru sampai magang dinyatakan selesai oleh admin.',
+                    'perlu_perbaikan' => 'Admin meminta perbaikan dokumen. Baca catatan admin dan unggah ulang surat pengantar di halaman Status.',
+                    default => 'Admin sedang memeriksa data dan surat pengantarmu. Hasilnya akan dikirim lewat notifikasi, email, dan WhatsApp.',
+                };
+                $tonAktif = match ($st) { 'diterima' => 'ok', 'perlu_perbaikan' => 'warn', default => 'wait' };
+                $tahapAktif = [
+                    ['judul' => 'Dikirim', 'ket' => optional($pa->created_at)?->locale('id')->translatedFormat('d M Y'), 'selesai' => true],
+                    ['judul' => 'Penempatan', 'ket' => $pa->division?->name ? \Illuminate\Support\Str::limit($pa->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pa->division_id],
+                    ['judul' => 'Verifikasi', 'ket' => $st === 'diterima' ? 'Selesai diperiksa' : ($st === 'perlu_perbaikan' ? 'Perlu perbaikan' : 'Sedang diperiksa'), 'selesai' => $st === 'diterima'],
+                    ['judul' => 'Diterima', 'ket' => $st === 'diterima' ? 'Sedang magang' : 'Belum diputuskan', 'selesai' => $st === 'diterima'],
+                    ['judul' => 'Selesai', 'ket' => 'Sertifikat terbit', 'selesai' => false],
+                ];
+                $idxAktif = collect($tahapAktif)->search(fn ($t) => ! $t['selesai']);
+            @endphp
 
-            <section class="registration-active-card">
+            <section class="dt-hero ra-hero">
+                <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+                <span class="dt-hero-tint" aria-hidden="true"></span>
+                <span class="pd-cloud a"></span>
 
-                <div class="registration-active-layout">
-
-
-                    <div class="registration-active-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <circle cx="12" cy="12" r="8"/>
-
-                            <path d="M12 8v4l2.5 2"/>
-
-                        </svg>
-
-                    </div>
-
-
-                    <div style="flex:1;min-width:0;">
-
-                        <h2 class="registration-active-title">
-
-                            @if($pendaftaranAktif->status === 'diterima')
-
-                                Sedang Menjalani Kegiatan Magang
-
-                            @else
-
-                                Pendaftaran Sedang Diverifikasi
-
-                            @endif
-
-                        </h2>
-
-
-                        <p class="registration-active-description">
-
-                            @if($pendaftaranAktif->status === 'diterima')
-
-                                Pendaftaran Anda telah diterima dan saat ini
-                                Anda sedang menjalani kegiatan magang. Anda belum
-                                dapat membuat pendaftaran magang baru sampai
-                                kegiatan magang dinyatakan selesai oleh admin.
-
-                            @else
-
-                                Anda masih memiliki pendaftaran aktif.
-                                Admin sedang melakukan proses verifikasi.
-                                Anda belum dapat membuat pendaftaran baru
-                                sampai keputusan diberikan.
-
-                            @endif
-
-                        </p>
-
-
-
-                        @if($pendaftaranAktif->division)
-
-                            <div class="registration-selected">
-
-                                <div class="registration-selected-label">
-                                    Divisi yang Dipilih
-                                </div>
-
-
-                                <div class="registration-selected-name">
-
-                                    {{ $pendaftaranAktif->division->name }}
-
-                                </div>
-
-
-                                @if($pendaftaranAktif->division->category)
-
-                                    <div class="registration-selected-category">
-
-                                        {{ $pendaftaranAktif->division->category }}
-
-                                    </div>
-
-                                @endif
-
-                            </div>
-
-                        @endif
-
-
-                        <a
-                            href="{{ route('mahasiswa.status') }}"
-                            class="registration-status-link"
-                        >
-
-                            Lihat Status Pendaftaran
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            >
-                                <path d="M5 12h14"/>
-                                <path d="m13 6 6 6-6 6"/>
-                            </svg>
-
-                        </a>
-
-
-                    </div>
-
+                <div class="dt-hero-top">
+                    <span class="dt-status-pill {{ $tonAktif }}"><i></i>{{ \App\Models\Pendaftaran::labelStatus($st) }}</span>
+                    <span class="dt-id">Pendaftaran #{{ $pa->id }}</span>
                 </div>
 
+                <div class="dt-hero-main">
+                    <div>
+                        <span class="dt-kicker">Pendaftaran Aktif</span>
+                        <h2 class="dt-name">{{ $judulAktif }}</h2>
+                        <p class="ra-desc">{{ $teksAktif }}</p>
+                    </div>
+
+                    <div class="ra-actions">
+                        <a href="{{ route('mahasiswa.status') }}" class="pd-btn primary">
+                            {{ $st === 'perlu_perbaikan' ? 'Perbaiki Dokumen' : 'Lihat Status Pendaftaran' }}
+                            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b>
+                        </a>
+                    </div>
+                </div>
+
+                <ol class="dt-steps">
+                    @foreach($tahapAktif as $t)
+                        <li class="{{ $t['selesai'] ? 'done' : ($loop->index === $idxAktif ? 'now' : '') }}">
+                            <span class="dt-step-dot">
+                                @if($t['selesai'])
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                                @else
+                                    {{ $loop->iteration }}
+                                @endif
+                            </span>
+                            <span class="dt-step-text">
+                                <strong>{{ $t['judul'] }}</strong>
+                                <small>{{ $t['ket'] }}</small>
+                            </span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            <section class="ra-grid">
+                {{-- DIVISI PENEMPATAN --}}
+                <article class="ra-card navy">
+                    <div class="ra-card-top">
+                        <span class="ra-label">Divisi Penempatan</span>
+                        <span class="ra-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/></svg></span>
+                    </div>
+                    @if($pa->division)
+                        <h3 class="ra-title">{{ $pa->division->name }}</h3>
+                        @if($pa->division->category)
+                            <span class="ra-tag">{{ $pa->division->category }}</span>
+                        @endif
+                        <p class="ra-text">Ditempatkan oleh {{ $pa->ditempatkanOlehLabel() }}{{ $pa->ditempatkan_oleh === 'sistem' ? ' — sesuai jurusanmu' : '' }}</p>
+                        <a href="{{ route('mahasiswa.divisi.detail', $pa->division) }}" class="ra-link">
+                            Lihat detail divisi
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                        </a>
+                    @else
+                        <h3 class="ra-title">Menunggu penetapan Sekretariat</h3>
+                        <p class="ra-text">Belum ada divisi yang sesuai jurusanmu atau kuotanya sedang penuh. Sekretariat akan menetapkan divisimu.</p>
+                    @endif
+                </article>
+
+                {{-- RINGKASAN --}}
+                <article class="ra-card accent">
+                    <div class="ra-card-top">
+                        <span class="ra-label">Ringkasan Pendaftaran</span>
+                        <span class="ra-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
+                    </div>
+                    <dl class="ra-list">
+                        <div><dt>Tanggal daftar</dt><dd>{{ optional($pa->created_at)?->locale('id')->translatedFormat('d F Y') }}</dd></div>
+                        <div><dt>{{ $user->isSiswaSMK() ? 'NISN' : 'NIM' }}</dt><dd>{{ $user->isSiswaSMK() ? ($pa->nisn ?: '-') : ($pa->nim ?: '-') }}</dd></div>
+                        <div><dt>Jurusan</dt><dd>{{ $user->jurusan ?: '-' }}</dd></div>
+                        <div><dt>Terakhir diperbarui</dt><dd>{{ optional($pa->updated_at)?->locale('id')->diffForHumans() }}</dd></div>
+                    </dl>
+                </article>
+
+                {{-- DOKUMEN --}}
+                <article class="ra-card white">
+                    <div class="ra-card-top">
+                        <span class="ra-label">Dokumen</span>
+                        <span class="ra-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                    </div>
+                    <ul class="ra-docs">
+                        <li>
+                            <span>Surat Pengantar</span>
+                            @if($pa->surat_pengantar)
+                                <a href="{{ route('mahasiswa.dokumen.unduh', [$pa, 'surat-pengantar']) }}" target="_blank" rel="noopener">Buka</a>
+                            @else
+                                <em>Belum ada</em>
+                            @endif
+                        </li>
+                        <li>
+                            <span>Surat Balasan</span>
+                            @if($pa->punyaSuratBalasan())
+                                <a href="{{ route('mahasiswa.dokumen.unduh', [$pa, 'surat-balasan']) }}">Unduh</a>
+                            @else
+                                <em>Disiapkan admin</em>
+                            @endif
+                        </li>
+                        <li>
+                            <span>Sertifikat Magang</span>
+                            @if($pa->punyaSertifikat())
+                                <a href="{{ route('mahasiswa.dokumen.unduh', [$pa, 'sertifikat']) }}">Unduh</a>
+                            @else
+                                <em>Setelah magang selesai</em>
+                            @endif
+                        </li>
+                    </ul>
+                </article>
             </section>
 
 
@@ -1937,64 +1956,6 @@
 
 
 
-            {{-- =================================================
-                 BELUM ADA DIVISI
-            ================================================== --}}
-
-            @if(!$kesekDivision)
-
-
-                <section class="registration-empty">
-
-                    <div class="registration-empty-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.7"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <circle cx="12" cy="12" r="9"/>
-
-                            <path d="M12 11v5"/>
-
-                            <path d="M12 8h.01"/>
-
-                        </svg>
-
-                    </div>
-
-
-                    <h2 class="registration-empty-title">
-                        Bagian Kesekretariatan Belum Tersedia
-                    </h2>
-
-
-                    <p class="registration-empty-description">
-
-                        Saat ini belum ada divisi magang yang tersedia.
-                        Silakan kembali lagi nanti untuk melihat
-                        informasi divisi yang tersedia.
-
-                    </p>
-
-
-                    <a
-                        href="{{ route('mahasiswa.divisi') }}"
-                        class="registration-empty-button"
-                    >
-
-                        Lihat Informasi Divisi
-
-                    </a>
-
-                </section>
-
-
-            @else
 
 
                 {{-- =================================================
@@ -2035,8 +1996,9 @@
 
                                 <p class="registration-section-description">
 
-                                    Pastikan identitas yang digunakan
-                                    sesuai dengan data resmi Anda.
+                                    Data terisi otomatis dari profil Anda.
+                                    Jika ada yang salah, ubah melalui
+                                    <a href="{{ route('mahasiswa.profile') }}" class="registration-profile-link">halaman Profil</a>.
 
                                 </p>
 
@@ -2116,6 +2078,7 @@
                                         name="nim"
                                         value="{{ old('nim', $user->nim) }}"
                                         placeholder="Masukkan NIM"
+                                        @if(filled($user->nim)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2148,6 +2111,7 @@
                                         min="1"
                                         max="20"
                                         placeholder="Contoh: 6"
+                                        @if(filled($user->semester)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2186,6 +2150,7 @@
                                         name="nisn"
                                         value="{{ old('nisn', $user->nisn) }}"
                                         placeholder="Masukkan NISN"
+                                        @if(filled($user->nisn)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2216,6 +2181,7 @@
                                         name="kelas"
                                         value="{{ old('kelas', $user->kelas) }}"
                                         placeholder="Contoh: XI TKJ"
+                                        @if(filled($user->kelas)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                         required
                                         class="registration-input"
                                     >
@@ -2251,6 +2217,7 @@
                                     name="no_hp"
                                     value="{{ old('no_hp', $user->no_hp) }}"
                                     placeholder="08xxxxxxxxxx"
+                                        @if(filled($user->no_hp)) readonly title="Terisi otomatis dari profil. Ubah melalui halaman Profil." @endif
                                     required
                                     class="registration-input"
                                 >
@@ -2263,7 +2230,7 @@
                     </section>
 
                     {{-- =================================================
-                         PENDAFTARAN MELALUI BAGIAN KESEKRETARIATAN
+                         PENEMPATAN DIVISI (PERBAIKAN NO. 6)
                     ================================================== --}}
 
                     <section class="registration-section">
@@ -2271,60 +2238,60 @@
                             <div class="registration-section-number">02</div>
                             <div>
                                 <h2 class="registration-section-title">
-                                    Pendaftaran melalui Bagian Kesekretariatan
+                                    Penempatan Divisi
                                 </h2>
                                 <p class="registration-section-description">
-                                    Seluruh peserta magang melakukan pendaftaran melalui Bagian Kesekretariatan.
+                                    Anda tidak perlu memilih divisi. Penempatan ditentukan sesuai jurusan.
                                 </p>
                             </div>
                         </div>
-
-                        {{-- division_id tetap dikirim agar backend dan database tetap berjalan --}}
-                        <input type="hidden" id="division_id" name="division_id"
-                               value="{{ $kesekDivision->id }}">
 
                         <div class="registration-selected">
                             <div class="registration-selected-label">
-                                Bagian Pendaftaran
+                                Jurusan Anda
                             </div>
 
                             <div class="registration-selected-name">
-                                {{ $kesekDivision->name }}
+                                {{ $user->jurusan ?: 'Belum diisi di profil' }}
                             </div>
-
-                            @if($kesekDivision->category)
-                                <div class="registration-selected-category">
-                                    {{ $kesekDivision->category }}
-                                </div>
-                            @endif
 
                             <div class="registration-selected-info">
                                 <div class="registration-selected-info-title">
-                                    Penempatan Peserta Magang
+                                    @if($perkiraanDivisi)
+                                        Perkiraan penempatan: {{ $perkiraanDivisi->name }}
+                                    @else
+                                        Penempatan ditentukan Sekretariat
+                                    @endif
                                 </div>
                                 <div class="registration-selected-info-description">
-                                    Peserta tidak perlu memilih divisi atau bidang magang saat melakukan pendaftaran. Penempatan akan dilakukan setelah proses administrasi dan verifikasi selesai.
+                                    @if($perkiraanDivisi)
+                                        Sistem akan menempatkan Anda di divisi yang sesuai dengan jurusan dan masih memiliki kuota.
+                                        Penempatan akhir tetap dikonfirmasi admin saat verifikasi.
+                                    @else
+                                        Saat ini belum ada divisi yang sesuai jurusan Anda atau kuotanya sedang penuh.
+                                        Pendaftaran tetap dapat dikirim, lalu Sekretariat akan menetapkan divisi penempatan Anda.
+                                    @endif
                                 </div>
                             </div>
                         </div>
 
-                        <div class="registration-division-info" style="margin-top:18px;">
-                            <div>
-                                <h3 class="registration-division-info-title">
-                                    Informasi Penempatan Peserta Magang
-                                </h3>
-                                <p class="registration-division-info-category">
-                                    Ketentuan Penempatan
-                                </p>
-                                <p class="registration-division-info-description">
-                                    Divisi atau bidang tempat pelaksanaan magang akan ditentukan oleh Bagian Kesekretariatan berdasarkan kebutuhan, ketersediaan, serta pertimbangan yang berlaku di Diskominfo Kabupaten Grobogan.
-                                </p>
+                        @if(!$user->jurusan)
+                            <div class="registration-division-info" style="margin-top:18px;">
+                                <div>
+                                    <h3 class="registration-division-info-title">
+                                        Lengkapi jurusan di profil
+                                    </h3>
+                                    <p class="registration-division-info-description">
+                                        Jurusan dipakai untuk menempatkan Anda secara otomatis.
+                                        <a href="{{ route('mahasiswa.profile') }}">Buka halaman profil</a>.
+                                    </p>
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <a href="{{ route('mahasiswa.divisi') }}"
                            class="registration-division-link">
-                            Lihat informasi seluruh divisi
+                            Lihat detail divisi dan status kuota
                             <svg viewBox="0 0 24 24" fill="none"
                                  stroke="currentColor" stroke-width="2"
                                  stroke-linecap="round" stroke-linejoin="round">
@@ -2401,7 +2368,7 @@
 
 
                             <div class="registration-upload-description">
-                                Dokumen wajib diunggah dalam format PDF, ZIP, atau RAR.
+                                Dokumen wajib diunggah dalam format PDF.
                             </div>
 
 
@@ -2409,7 +2376,7 @@
                                 type="file"
                                 id="surat_pengantar"
                                 name="surat_pengantar"
-                                accept=".pdf,.zip,.rar"
+                                accept=".pdf,application/pdf"
                                 required
                                 class="registration-file-input"
                             >
@@ -2535,9 +2502,6 @@
                 </form>
 
 
-            @endif
-
-
         @endif
 
 
@@ -2548,10 +2512,10 @@
      CATATAN PENDAFTARAN
 ========================================================= --}}
 
-{{-- 
-    Peserta tidak memilih divisi secara manual.
-    division_id Bagian Kesekretariatan dikirim melalui hidden input.
-    Penempatan divisi peserta ditentukan oleh pihak Kesekretariatan.
+{{--
+    Peserta tidak memilih divisi (perbaikan no. 6).
+    Sistem menempatkan sesuai jurusan; bila tidak ada / kuota penuh,
+    Sekretariat yang menetapkan.
 --}}
 
 <script>

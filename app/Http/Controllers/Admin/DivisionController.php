@@ -93,6 +93,18 @@ class DivisionController extends Controller
                 'boolean',
             ],
 
+            // Perbaikan no. 5 & 6
+            'jurusan_terkait' => [
+                'nullable',
+                'string',
+                'max:3000',
+            ],
+
+            'kuota_penuh' => [
+                'nullable',
+                'boolean',
+            ],
+
             /*
              * =================================================
              * FOTO DIVISI
@@ -233,6 +245,14 @@ class DivisionController extends Controller
             'is_active' =>
                 $request->boolean('is_active'),
 
+            'jurusan_terkait' =>
+                $this->parseJurusan(
+                    $validated['jurusan_terkait'] ?? null
+                ),
+
+            'kuota_penuh' =>
+                $request->boolean('kuota_penuh'),
+
             /*
              * FOTO
              */
@@ -317,6 +337,18 @@ class DivisionController extends Controller
             ],
 
             'is_active' => [
+                'nullable',
+                'boolean',
+            ],
+
+            // Perbaikan no. 5 & 6
+            'jurusan_terkait' => [
+                'nullable',
+                'string',
+                'max:3000',
+            ],
+
+            'kuota_penuh' => [
                 'nullable',
                 'boolean',
             ],
@@ -457,6 +489,14 @@ class DivisionController extends Controller
 
             'is_active' =>
                 $request->boolean('is_active'),
+
+            'jurusan_terkait' =>
+                $this->parseJurusan(
+                    $validated['jurusan_terkait'] ?? null
+                ),
+
+            'kuota_penuh' =>
+                $request->boolean('kuota_penuh'),
 
             /*
              * FOTO
@@ -718,5 +758,50 @@ class DivisionController extends Controller
 
 
         return $slug;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | TANDAI KUOTA PENUH / TERSEDIA (PERBAIKAN NO. 5)
+    |--------------------------------------------------------------------------
+    |
+    | Divisi yang ditandai penuh tidak menerima penempatan otomatis
+    | dari sistem.
+    |
+    */
+
+    public function toggleKuota(
+        Division $division
+    ): RedirectResponse {
+        $division->update([
+            'kuota_penuh' => !$division->kuota_penuh,
+        ]);
+
+        return redirect()
+            ->route('admin.divisi')
+            ->with(
+                'success',
+                'Divisi ' . $division->name . ' sekarang ditandai ' .
+                ($division->kuota_penuh ? '"Kuota Penuh".' : '"Kuota Tersedia".')
+            );
+    }
+
+
+    /**
+     * Jurusan boleh ditulis per baris atau dipisah koma.
+     */
+    private function parseJurusan(?string $value): array
+    {
+        if (!$value) {
+            return [];
+        }
+
+        return collect(preg_split('/[\r\n,;]+/', $value))
+            ->map(fn ($item) => trim(preg_replace('/^[•\-\*]+\s*/u', '', $item)))
+            ->filter()
+            ->unique(fn ($item) => mb_strtolower($item))
+            ->values()
+            ->all();
     }
 }

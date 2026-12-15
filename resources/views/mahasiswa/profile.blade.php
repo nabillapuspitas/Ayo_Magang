@@ -16,7 +16,7 @@
 
 .profile-page {
     --blue: #2563eb;
-    --indigo: #4f46e5;
+    --indigo: #0F3D7A;
     --cyan: #38bdf8;
     --text: #172033;
     --muted: #64748b;
@@ -31,7 +31,7 @@
 
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.10), transparent 27%),
-        radial-gradient(circle at 100% 0%, rgba(79,70,229,.085), transparent 25%),
+        radial-gradient(circle at 100% 0%, rgba(15, 61, 122,.085), transparent 25%),
         radial-gradient(circle at 50% 100%, rgba(56,189,248,.055), transparent 30%),
         linear-gradient(180deg, #f8faff 0%, #f3f6fb 100%);
 }
@@ -51,7 +51,7 @@
     top: -170px;
     right: -210px;
     background: radial-gradient(circle, rgba(37,99,235,.11), transparent 68%);
-    animation: profileAmbientFloat 11s ease-in-out infinite;
+    animation: none;
 }
 
 .profile-page::after {
@@ -59,8 +59,8 @@
     height: 380px;
     left: -220px;
     bottom: 40px;
-    background: radial-gradient(circle, rgba(79,70,229,.075), transparent 68%);
-    animation: profileAmbientFloat 13s ease-in-out infinite reverse;
+    background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
+    animation: none;
 }
 
 .profile-container {
@@ -106,7 +106,7 @@
 
 .profile-breadcrumb-current {
     color: var(--blue);
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .profile-hero {
@@ -134,7 +134,7 @@
             rgba(239,246,255,.78) 100%
         );
     box-shadow:
-        0 22px 55px rgba(37,99,235,.075),
+        0 22px 24px rgba(37,99,235,.075),
         0 7px 18px rgba(15,23,42,.035),
         inset 0 1px 0 rgba(255,255,255,1);
     backdrop-filter: blur(20px);
@@ -181,13 +181,14 @@
             transparent 68%
         );
     pointer-events: none;
-    animation: profileHeroOrb 9s ease-in-out infinite;
+    animation: none;
+    display: none;
 }
 
 .profile-hero:hover {
     border-color: rgba(96,165,250,.78);
     box-shadow:
-        0 30px 68px rgba(37,99,235,.105),
+        0 30px 24px rgba(37,99,235,.105),
         0 10px 26px rgba(15,23,42,.045),
         0 0 34px rgba(37,99,235,.055),
         inset 0 1px 0 rgba(255,255,255,1);
@@ -211,7 +212,7 @@
     margin-bottom: 11px;
     color: var(--blue);
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: .11em;
     text-transform: uppercase;
 }
@@ -224,7 +225,7 @@
     box-shadow:
         0 0 0 5px rgba(37,99,235,.08),
         0 0 18px rgba(37,99,235,.38);
-    animation: profilePulse 2.2s ease-in-out infinite;
+    animation: none;
 }
 
 .profile-title {
@@ -232,8 +233,8 @@
     color: #172033;
     font-size: clamp(34px, 4vw, 52px);
     line-height: 1.06;
-    font-weight: 950;
-    letter-spacing: -.052em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .profile-description {
@@ -257,7 +258,7 @@
         0 0 0 25px rgba(96,165,250,.035),
         0 0 0 50px rgba(96,165,250,.022);
     pointer-events: none;
-    animation: profileHeroRing 8s ease-in-out infinite;
+    animation: none;
 }
 
 .profile-hero-decoration::before,
@@ -313,7 +314,7 @@
     margin-bottom: 9px;
     color: var(--blue);
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -326,7 +327,7 @@
     box-shadow:
         0 0 0 5px rgba(37,99,235,.08),
         0 0 18px rgba(37,99,235,.35);
-    animation: profilePulse 2.2s ease-in-out infinite;
+    animation: none;
 }
 
 .profile-title {
@@ -334,8 +335,8 @@
     color: var(--text);
     font-size: 36px;
     line-height: 1.12;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .profile-description {
@@ -380,6 +381,7 @@
     right: -85px;
     border-radius: 50%;
     pointer-events: none;
+    display: none;
 }
 
 .profile-alert-success {
@@ -435,7 +437,7 @@
 
 .profile-alert-title {
     margin-bottom: 3px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .profile-alert ul {
@@ -491,14 +493,14 @@
 .profile-summary:hover {
     transform:
         perspective(1100px)
-        translateY(-6px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-.8deg);
 
     border-color: rgba(147,197,253,.52);
 
     box-shadow:
-        0 25px 50px rgba(15,23,42,.095),
+        0 25px 24px rgba(15,23,42,.095),
         0 0 27px rgba(37,99,235,.045),
         inset 0 1px 0 rgba(255,255,255,1);
 }
@@ -529,7 +531,8 @@
         rgba(96,165,250,.17),
         transparent 68%
     );
-    animation: profileOrbFloat 8s ease-in-out infinite;
+    animation: none;
+    display: none;
 }
 
 .profile-summary-top::after {
@@ -545,6 +548,7 @@
         rgba(129,140,248,.13),
         transparent 68%
     );
+    display: none;
 }
 
 .profile-summary-content {
@@ -575,7 +579,7 @@
         linear-gradient(
             135deg,
             #dbeafe,
-            #e0e7ff
+            #DBEAFE
         );
 
     box-shadow:
@@ -601,7 +605,7 @@
 }
 
 .profile-summary:hover .profile-avatar {
-    transform: translateZ(38px) translateY(-3px) scale(1.035);
+    transform: translateZ(38px) translateY(-2px) scale(1.035);
     box-shadow:
         0 22px 39px rgba(15,23,42,.29),
         0 0 32px rgba(96,165,250,.18),
@@ -617,7 +621,7 @@
 .profile-avatar-initial {
     color: #2563eb;
     font-size: 31px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 /* =========================================================
@@ -629,7 +633,7 @@
     color: #fff;
     font-size: 17px;
     line-height: 1.35;
-    font-weight: 900;
+    font-weight: 700;
     word-break: break-word;
     text-shadow: 0 2px 12px rgba(15,23,42,.18);
     transform: translateZ(15px);
@@ -653,8 +657,8 @@
         );
 
     color: #dbeafe;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.16),
@@ -693,9 +697,9 @@
 }
 
 .profile-summary-label {
-    color: #94a3b8;
-    font-size: 9px;
-    font-weight: 900;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .09em;
     text-transform: uppercase;
 }
@@ -737,16 +741,16 @@
 .profile-detail:hover {
     border-color: rgba(147,197,253,.70);
     background: #f8fbff;
-    transform: translateY(-3px) translateZ(7px);
+    transform: translateY(-2px) translateZ(7px);
     box-shadow:
         0 11px 20px rgba(37,99,235,.055),
         inset 0 1px 0 rgba(255,255,255,1);
 }
 
 .profile-detail-label {
-    color: #94a3b8;
-    font-size: 9px;
-    font-weight: 850;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -756,7 +760,7 @@
     color: #344054;
     font-size: 12px;
     line-height: 1.5;
-    font-weight: 850;
+    font-weight: 700;
     word-break: break-word;
 }
 
@@ -779,7 +783,7 @@
         );
 
     box-shadow:
-        0 17px 40px rgba(15,23,42,.065),
+        0 17px 24px rgba(15,23,42,.065),
         0 4px 10px rgba(15,23,42,.025),
         inset 0 1px 0 rgba(255,255,255,.96);
 
@@ -804,7 +808,7 @@
         linear-gradient(
             90deg,
             #2563eb,
-            #4f46e5,
+            #0F3D7A,
             #38bdf8
         );
 
@@ -827,6 +831,7 @@
         transparent 68%
     );
     pointer-events: none;
+    display: none;
 }
 
 /* =========================================================
@@ -901,12 +906,12 @@
     margin: 0;
     color: var(--text);
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .profile-form-description {
     margin-top: 4px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     line-height: 1.65;
 }
@@ -958,8 +963,8 @@
         );
 
     color: var(--blue);
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 
     box-shadow:
         0 7px 14px rgba(37,99,235,.065),
@@ -971,14 +976,14 @@
 .profile-section-title {
     margin-top: 3px;
     color: var(--text);
-    font-size: 13px;
-    font-weight: 900;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .profile-section-description {
     margin: 5px 0 0 43px;
-    color: #94a3b8;
-    font-size: 10px;
+    color: #64748B;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -1002,7 +1007,7 @@
     margin-bottom: 7px;
     color: #344054;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .profile-control {
@@ -1064,7 +1069,7 @@ select.profile-control {
 .profile-error {
     margin-top: 5px;
     color: #dc2626;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -1118,7 +1123,7 @@ select.profile-control {
 }
 
 .profile-photo-upload:hover {
-    transform: translateY(-4px) translateZ(8px);
+    transform: translateY(-2px) translateZ(8px);
     border-color: #60a5fa;
 
     background:
@@ -1165,12 +1170,12 @@ select.profile-control {
         linear-gradient(
             135deg,
             #dbeafe,
-            #e0e7ff
+            #DBEAFE
         );
 
     color: var(--blue);
     font-size: 17px;
-    font-weight: 900;
+    font-weight: 700;
 
     box-shadow:
         0 10px 20px rgba(37,99,235,.09),
@@ -1198,13 +1203,13 @@ select.profile-control {
 .profile-photo-current-title {
     color: #334155;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .profile-photo-current-description {
     margin-top: 4px;
-    color: #94a3b8;
-    font-size: 10px;
+    color: #64748B;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -1255,7 +1260,7 @@ select.profile-control {
 
     background: rgba(255,255,255,.90);
     color: #64748b;
-    font-size: 10px;
+    font-size: 12px;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.9);
@@ -1275,8 +1280,8 @@ select.profile-control {
         );
 
     color: var(--blue);
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
 
     box-shadow:
@@ -1310,7 +1315,7 @@ select.profile-control {
     border-radius: 11px;
 
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
 
@@ -1350,11 +1355,7 @@ select.profile-control {
     border: 0;
 
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
 
     color: #fff;
 
@@ -1385,7 +1386,7 @@ select.profile-control {
 }
 
 .profile-button-primary:hover {
-    transform: translateY(-3px) translateZ(10px);
+    transform: translateY(-2px) translateZ(10px);
     filter: brightness(1.05);
 
     box-shadow:
@@ -1399,8 +1400,8 @@ select.profile-control {
 
 .profile-footer {
     margin-top: 27px;
-    color: #94a3b8;
-    font-size: 10px;
+    color: #64748B;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -1521,7 +1522,7 @@ select.profile-control {
     }
 
     .profile-summary:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1539,13 +1540,13 @@ select.profile-control {
     }
 
     .profile-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
         letter-spacing: .09em;
     }
 
     .profile-title {
         font-size: 29px;
-        letter-spacing: -.045em;
+        letter-spacing: -0.02em;
     }
 
     .profile-description {
@@ -1694,59 +1695,76 @@ select.profile-control {
 
 
         {{-- =====================================================
-             BREADCRUMB + HERO
-             Komposisi disesuaikan dengan halaman Pendaftaran Magang
+             BANNER PROFIL — selaras dashboard
         ====================================================== --}}
+        @php
+            $smk = $user->isSiswaSMK();
+            $kolomProfil = $smk
+                ? ['name', 'email', 'no_hp', 'nisn', 'asal_instansi', 'jurusan', 'kelas', 'foto_profil']
+                : ['name', 'email', 'no_hp', 'nim', 'asal_instansi', 'jenjang', 'jurusan', 'semester', 'foto_profil'];
+            $labelKolom = [
+                'no_hp' => 'Nomor HP/WhatsApp', 'nisn' => 'NISN', 'nim' => 'NIM', 'asal_instansi' => $smk ? 'Asal sekolah' : 'Asal perguruan tinggi',
+                'jurusan' => 'Jurusan', 'kelas' => 'Kelas', 'jenjang' => 'Jenjang', 'semester' => 'Semester', 'foto_profil' => 'Foto profil',
+                'name' => 'Nama', 'email' => 'Email',
+            ];
+            $kosong = collect($kolomProfil)->filter(fn ($k) => blank($user->{$k}));
+            $persenProfil = (int) round(((count($kolomProfil) - $kosong->count()) / count($kolomProfil)) * 100);
+        @endphp
 
-        <nav class="profile-breadcrumb" aria-label="Breadcrumb">
+        <section class="dt-hero pf-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-            <a
-                href="{{ route('mahasiswa.dashboard') }}"
-                class="profile-breadcrumb-link"
-            >
-                Dashboard
-            </a>
-
-            <span
-                class="profile-breadcrumb-separator"
-                aria-hidden="true"
-            ></span>
-
-            <span class="profile-breadcrumb-current">
-                Profil
-            </span>
-
-        </nav>
-
-
-        <header class="profile-hero" id="profileHero">
-
-            <div class="profile-hero-content">
-
-                <div class="profile-eyebrow">
-                    <span class="profile-eyebrow-dot"></span>
-                    PORTAL MAGANG DISKOMINFO
+            <div class="dt-hero-main pf-main">
+                <div class="dt-person">
+                    <div class="dt-avatar">
+                        @if($user->foto_profil)
+                            <img src="{{ asset('storage/' . $user->foto_profil) }}" alt="">
+                        @else
+                            {{ mb_strtoupper(mb_substr($user->name ?? 'P', 0, 1)) }}
+                        @endif
+                    </div>
+                    <div>
+                        <span class="dt-kicker">Profil {{ $smk ? 'Siswa SMK' : 'Mahasiswa' }}</span>
+                        <h2 class="dt-name">{{ $user->name }}</h2>
+                        <div class="dt-chips">
+                            <span>{{ $user->email }}</span>
+                            @if($smk ? $user->nisn : $user->nim)
+                                <span>{{ $smk ? 'NISN ' . $user->nisn : 'NIM ' . $user->nim }}</span>
+                            @endif
+                            @if($user->asal_instansi)
+                                <span>{{ \Illuminate\Support\Str::limit($user->asal_instansi, 36) }}</span>
+                            @endif
+                            @if($user->jurusan)
+                                <span>{{ $user->jurusan }}</span>
+                            @endif
+                        </div>
+                    </div>
                 </div>
 
-                <h1 class="profile-title">
-                    Profil
-                    {{ $user->isSiswaSMK() ? 'Siswa' : 'Mahasiswa' }}
-                </h1>
-
-                <p class="profile-description">
-                    Kelola informasi pribadi dan data pendidikan Anda
-                    agar informasi pendaftaran magang tetap lengkap,
-                    akurat, dan mudah diperbarui.
-                </p>
-
+                <div class="pd-progress pf-meter">
+                    <div class="pd-progress-head">
+                        <div>
+                            <span class="pd-progress-kicker">Kelengkapan Profil</span>
+                            <strong>{{ $persenProfil === 100 ? 'Profil sudah lengkap' : $kosong->count() . ' data belum diisi' }}</strong>
+                        </div>
+                        <div class="pd-ring" style="--p: {{ $persenProfil }}"><span>{{ $persenProfil }}%</span></div>
+                    </div>
+                    @if($kosong->count())
+                        <div class="pf-missing">
+                            @foreach($kosong->take(4) as $k)
+                                <span>{{ $labelKolom[$k] ?? $k }}</span>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="pf-ok">Data ini dipakai otomatis saat kamu mendaftar magang.</p>
+                    @endif
+                </div>
             </div>
+        </section>
 
-            <div
-                class="profile-hero-decoration"
-                aria-hidden="true"
-            ></div>
 
-        </header>
 
 
 

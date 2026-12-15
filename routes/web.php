@@ -21,6 +21,7 @@ use App\Http\Controllers\LandingController;
 */
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 
 
 /*
@@ -47,6 +48,7 @@ use App\Http\Controllers\Admin\PendaftaranController as AdminPendaftaranControll
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\AlumniController;
+use App\Http\Controllers\Admin\AkunController;
 
 
 /*
@@ -62,6 +64,22 @@ Route::get(
     '/',
     [LandingController::class, 'index']
 )->name('home');
+
+
+/*
+|--------------------------------------------------------------------------
+| DETAIL DIVISI (PUBLIK)
+|--------------------------------------------------------------------------
+|
+| Bisa dibuka pengunjung tanpa login, dari tombol
+| "Lihat Detail Divisi" di landing page.
+|
+*/
+
+Route::get(
+    '/divisi/{division:slug}',
+    [LandingController::class, 'divisi']
+)->name('divisi.publik');
 
 
 /*
@@ -109,6 +127,39 @@ Route::post(
     '/register',
     [AuthController::class, 'register']
 )->name('register.post');
+
+
+/*
+|--------------------------------------------------------------------------
+| LUPA PASSWORD (PERBAIKAN NO. 8)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('guest')->group(function () {
+
+    Route::get(
+        '/lupa-password',
+        [PasswordResetController::class, 'create']
+    )->name('password.request');
+
+    Route::post(
+        '/lupa-password',
+        [PasswordResetController::class, 'store']
+    )
+        ->middleware('throttle:6,1')
+        ->name('password.email');
+
+    Route::get(
+        '/reset-password/{token}',
+        [PasswordResetController::class, 'edit']
+    )->name('password.reset');
+
+    Route::post(
+        '/reset-password',
+        [PasswordResetController::class, 'update']
+    )->name('password.update');
+
+});
 
 
 /*
@@ -212,6 +263,20 @@ Route::post(
 )
     ->middleware('auth')
     ->name('logout');
+
+
+/*
+|--------------------------------------------------------------------------
+| NOTIFIKASI LANGSUNG (POP-UP)
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/notifikasi/live',
+    \App\Http\Controllers\NotifikasiLiveController::class
+)
+    ->middleware(['auth', 'throttle:120,1'])
+    ->name('notifikasi.live');
 
 
 /*
@@ -341,10 +406,27 @@ Route::middleware([
         |--------------------------------------------------------------------------
         */
 
-        Route::put(
+                Route::put(
             '/pendaftaran/{pendaftaran}/perbaikan',
             [PendaftaranController::class, 'kirimUlangPerbaikan']
         )->name('mahasiswa.pendaftaran.perbaikan');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | UNDUH SURAT BALASAN / SERTIFIKAT
+        |--------------------------------------------------------------------------
+        |
+        | {jenis}: surat-balasan | sertifikat
+        |
+        */
+
+        Route::get(
+            '/pendaftaran/{pendaftaran}/dokumen/{jenis}',
+            [PendaftaranController::class, 'unduhDokumen']
+        )
+            ->whereIn('jenis', ['surat-pengantar', 'surat-balasan', 'sertifikat'])
+            ->name('mahasiswa.dokumen.unduh');
 
 
         /*
@@ -412,6 +494,13 @@ Route::middleware([
             '/notifikasi/{notification}/read',
             [NotificationController::class, 'markAsRead']
         )->name('mahasiswa.notifikasi.read');
+
+
+        /* Buka notifikasi: tandai dibaca + arahkan ke halaman terkait */
+        Route::get(
+            '/notifikasi/{notification}/buka',
+            [NotificationController::class, 'buka']
+        )->name('mahasiswa.notifikasi.buka');
 
 
         /*
@@ -484,10 +573,16 @@ Route::middleware([
         )->name('admin.divisi.update');
 
 
-        Route::put(
+                Route::put(
             '/divisi/{division}/toggle',
             [DivisionController::class, 'toggleStatus']
         )->name('admin.divisi.toggle');
+
+
+        Route::put(
+            '/divisi/{division}/kuota',
+            [DivisionController::class, 'toggleKuota']
+        )->name('admin.divisi.kuota');
 
 
         Route::delete(
@@ -538,10 +633,48 @@ Route::middleware([
         |--------------------------------------------------------------------------
         */
 
-        Route::put(
+                Route::put(
             '/pendaftaran/{pendaftaran}/kembalikan',
             [AdminPendaftaranController::class, 'kembalikanUntukPerbaikan']
         )->name('admin.pendaftaran.kembalikan');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PENEMPATAN, KONFIRMASI, SURAT BALASAN, SERTIFIKAT
+        |--------------------------------------------------------------------------
+        */
+
+        Route::put(
+            '/pendaftaran/{pendaftaran}/divisi',
+            [AdminPendaftaranController::class, 'tetapkanDivisi']
+        )->name('admin.pendaftaran.divisi');
+
+
+        Route::post(
+            '/pendaftaran/{pendaftaran}/konfirmasi',
+            [AdminPendaftaranController::class, 'kirimKonfirmasi']
+        )->name('admin.pendaftaran.konfirmasi');
+
+
+        Route::post(
+            '/pendaftaran/{pendaftaran}/surat-balasan',
+            [AdminPendaftaranController::class, 'kirimSuratBalasan']
+        )->name('admin.pendaftaran.surat-balasan');
+
+
+        Route::post(
+            '/pendaftaran/{pendaftaran}/sertifikat',
+            [AdminPendaftaranController::class, 'kirimSertifikat']
+        )->name('admin.pendaftaran.sertifikat');
+
+
+        Route::get(
+            '/pendaftaran/{pendaftaran}/dokumen/{jenis}',
+            [AdminPendaftaranController::class, 'unduhDokumen']
+        )
+            ->whereIn('jenis', ['surat-pengantar', 'surat-balasan', 'sertifikat'])
+            ->name('admin.pendaftaran.dokumen');
 
 
         /*
@@ -675,6 +808,13 @@ Route::middleware([
         )->name('admin.notifikasi.read');
 
 
+        /* Buka notifikasi: tandai dibaca + arahkan ke halaman terkait */
+        Route::get(
+            '/notifikasi/{notification}/buka',
+            [AdminNotificationController::class, 'buka']
+        )->name('admin.notifikasi.buka');
+
+
         /*
         |--------------------------------------------------------------------------
         | TANDAI SEMUA NOTIFIKASI
@@ -693,9 +833,45 @@ Route::middleware([
         |--------------------------------------------------------------------------
         */
 
-        Route::get(
+                Route::get(
             '/laporan',
             [LaporanController::class, 'index']
         )->name('admin.laporan');
+
+
+        Route::get(
+            '/laporan/export/pdf',
+            [LaporanController::class, 'exportPdf']
+        )->name('admin.laporan.pdf');
+
+
+        Route::get(
+            '/laporan/export/excel',
+            [LaporanController::class, 'exportExcel']
+        )->name('admin.laporan.excel');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | KELOLA AKUN (PERBAIKAN NO. 10)
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/akun',
+            [AkunController::class, 'index']
+        )->name('admin.akun');
+
+
+        Route::post(
+            '/akun',
+            [AkunController::class, 'store']
+        )->name('admin.akun.store');
+
+
+        Route::delete(
+            '/akun/{akun}',
+            [AkunController::class, 'destroy']
+        )->name('admin.akun.destroy');
 
     });

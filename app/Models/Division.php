@@ -39,9 +39,9 @@ class Division extends Model
         'requirements',
 
         'benefits',
-
+        'jurusan_terkait',
         'is_active',
-
+        'kuota_penuh',
     ];
 
 
@@ -71,6 +71,10 @@ class Division extends Model
                 'array',
 
             'is_active' =>
+                'boolean',
+            'jurusan_terkait' =>
+                'array',
+            'kuota_penuh' =>
                 'boolean',
 
         ];
@@ -196,6 +200,101 @@ class Division extends Model
     {
         return $this->pendaftarans()
             ->where('status', 'ditolak')
+            ->count();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | KUOTA & JURUSAN (PERBAIKAN NO. 5 & 6)
+    |--------------------------------------------------------------------------
+    */
+
+    public function isKuotaPenuh(): bool
+    {
+        return (bool) $this->kuota_penuh;
+    }
+
+    public function isKuotaTersedia(): bool
+    {
+        return !$this->isKuotaPenuh();
+    }
+
+    public function kuotaLabel(): string
+    {
+        return $this->isKuotaPenuh()
+            ? 'Kuota Penuh'
+            : 'Kuota Tersedia';
+    }
+
+    /**
+     * Daftar jurusan terkait yang sudah dibersihkan.
+     */
+    public function daftarJurusan(): array
+    {
+        return collect($this->jurusan_terkait ?? [])
+            ->map(fn ($item) => trim((string) $item))
+            ->filter()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Apakah jurusan peserta cocok dengan divisi ini.
+     *
+     * Cocok jika salah satu jurusan terkait terkandung di jurusan
+     * peserta, atau sebaliknya. Contoh: "Informatika" cocok dengan
+     * "S1 Teknik Informatika".
+     */
+    public function cocokDenganJurusan(?string $jurusan): bool
+    {
+        $jurusanPeserta = self::normalisasiJurusan($jurusan);
+
+        if ($jurusanPeserta === '') {
+            return false;
+        }
+
+        foreach ($this->daftarJurusan() as $item) {
+
+            $kata = self::normalisasiJurusan($item);
+
+            if ($kata === '') {
+                continue;
+            }
+
+            if (
+                str_contains($jurusanPeserta, $kata)
+                ||
+                str_contains($kata, $jurusanPeserta)
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static function normalisasiJurusan(?string $value): string
+    {
+        $value = mb_strtolower((string) $value);
+        $value = preg_replace('/[^a-z0-9 ]+/u', ' ', $value);
+        $value = preg_replace('/\s+/', ' ', $value);
+
+        return trim($value);
+    }
+
+    /**
+     * Jumlah peserta yang sedang menempati divisi
+     * (menunggu verifikasi, perlu perbaikan, atau sedang magang).
+     */
+    public function jumlahPesertaAktif(): int
+    {
+        return $this->pendaftarans()
+            ->whereIn('status', [
+                'verifikasi',
+                'perlu_perbaikan',
+                'diterima',
+            ])
             ->count();
     }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Pendaftaran extends Model
@@ -48,6 +49,9 @@ class Pendaftaran extends Model
          */
 
         'division_id',
+
+        // 'sistem' atau 'sekretariat'
+        'ditempatkan_oleh',
 
 
         /*
@@ -153,6 +157,13 @@ class Pendaftaran extends Model
          */
 
         'catatan_admin',
+
+        // Konfirmasi penerimaan, surat balasan, sertifikat
+        'konfirmasi_terkirim_at',
+        'surat_balasan',
+        'surat_balasan_dikirim_at',
+        'sertifikat',
+        'sertifikat_dikirim_at',
     ];
 
 
@@ -166,6 +177,9 @@ class Pendaftaran extends Model
         return [
 
             'semester' => 'integer',
+            'konfirmasi_terkirim_at' => 'datetime',
+            'surat_balasan_dikirim_at' => 'datetime',
+            'sertifikat_dikirim_at' => 'datetime',
 
         ];
     }
@@ -671,6 +685,112 @@ class Pendaftaran extends Model
         }
 
         return $this->division?->name
-            ?? 'Belum ditentukan';
+            ?? 'Menunggu penempatan dari Sekretariat';
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | RIWAYAT STATUS
+    |--------------------------------------------------------------------------
+    */
+
+    public function statusHistories(): HasMany
+    {
+        return $this->hasMany(
+            PendaftaranStatusHistory::class,
+            'pendaftaran_id'
+        )->latest('id');
+    }
+
+    /**
+     * Catat perubahan status ke tabel riwayat.
+     */
+    public function catatRiwayat(
+        ?string $statusLama,
+        string $statusBaru,
+        ?string $keterangan = null,
+        ?int $changedBy = null
+    ): PendaftaranStatusHistory {
+        return PendaftaranStatusHistory::create([
+            'pendaftaran_id' => $this->id,
+            'status_lama' => $statusLama,
+            'status_baru' => $statusBaru,
+            'keterangan' => $keterangan,
+            'changed_by' => $changedBy,
+        ]);
+    }
+
+    public static function labelStatus(?string $status): string
+    {
+        return match ($status) {
+            'verifikasi' => 'Menunggu Verifikasi',
+            'perlu_perbaikan' => 'Perlu Perbaikan',
+            'diterima' => 'Diterima',
+            'selesai' => 'Selesai',
+            'ditolak' => 'Ditolak',
+            null, '' => '-',
+            default => ucfirst(str_replace('_', ' ', $status)),
+        };
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PENEMPATAN DIVISI (PERBAIKAN NO. 6)
+    |--------------------------------------------------------------------------
+    */
+
+    public function sudahDitempatkan(): bool
+    {
+        return $this->division_id !== null;
+    }
+
+    public function menungguPenempatanSekretariat(): bool
+    {
+        return $this->division_id === null;
+    }
+
+    public function ditempatkanOlehLabel(): string
+    {
+        if ($this->division_id === null) {
+            return 'Menunggu Sekretariat';
+        }
+
+        return match ($this->ditempatkan_oleh) {
+            'sistem' => 'Sistem',
+            'sekretariat' => 'Sekretariat',
+            default => '-',
+        };
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DOKUMEN DARI ADMIN (SURAT BALASAN & SERTIFIKAT)
+    |--------------------------------------------------------------------------
+    */
+
+    public function punyaSuratBalasan(): bool
+    {
+        return filled($this->surat_balasan);
+    }
+
+    public function punyaSertifikat(): bool
+    {
+        return filled($this->sertifikat);
+    }
+
+    public function bisaUnggahSuratBalasan(): bool
+    {
+        return in_array($this->status, ['diterima', 'selesai'], true);
+    }
+
+    public function bisaUnggahSertifikat(): bool
+    {
+        return $this->status === 'selesai';
+    }
+
+    public function konfirmasiSudahTerkirim(): bool
+    {
+        return $this->konfirmasi_terkirim_at !== null;
     }
 }

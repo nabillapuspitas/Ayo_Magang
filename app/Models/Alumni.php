@@ -269,14 +269,20 @@ class Alumni extends Model
 
     public function getDisplayDivisionAttribute(): string
     {
+        /*
+        | Perbaikan: divisi alumni diambil otomatis dari data
+        | pendaftarannya. Divisi manual hanya dipakai untuk alumni
+        | lama yang tidak memiliki data pendaftaran di website.
+        */
+        if ($this->pendaftaran?->division) {
+            return $this->pendaftaran->division->name;
+        }
+
         if ($this->division) {
             return $this->division->name;
         }
 
-        return $this->pendaftaran
-            ?->division
-            ?->name
-            ?? '-';
+        return '-';
     }
 
 

@@ -24,7 +24,7 @@
         ),
         radial-gradient(
             circle at 100% 10%,
-            rgba(99, 102, 241, .045),
+            rgba(37, 99, 235, .045),
             transparent 26%
         ),
         #f7f9fc;
@@ -55,8 +55,8 @@
     gap: 7px;
     margin-bottom: 9px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .11em;
     text-transform: uppercase;
 }
@@ -74,8 +74,8 @@
     color: #172033;
     font-size: 28px;
     line-height: 1.15;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .division-description {
@@ -96,14 +96,10 @@
     border: 0;
     border-radius: 10px;
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #1d4ed8
-        );
+        var(--ds-gradient);
     color: white;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
     box-shadow:
         0 8px 20px rgba(37,99,235,.18);
@@ -135,7 +131,7 @@
     margin-bottom: 18px;
     padding: 13px 15px;
     border-radius: 11px;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -208,6 +204,7 @@
     border-radius: 50%;
     background: var(--stat-soft);
     opacity: .7;
+    display: none;
 }
 
 .division-stat-top {
@@ -239,8 +236,8 @@
     border-radius: 999px;
     background: var(--stat-soft);
     color: var(--stat-color);
-    font-size: 7px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-stat-label {
@@ -248,8 +245,8 @@
     z-index: 2;
     margin-top: 15px;
     color: #8d97a6;
-    font-size: 9px;
-    font-weight: 750;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-stat-number {
@@ -259,8 +256,8 @@
     color: #172033;
     font-size: 26px;
     line-height: 1;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .division-stat-note {
@@ -268,7 +265,7 @@
     z-index: 2;
     margin-top: 7px;
     color: #a2aab7;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 
@@ -287,15 +284,15 @@
 .division-section-title {
     margin: 0;
     color: #202b3d;
-    font-size: 14px;
-    font-weight: 900;
+    font-size: 16px;
+    font-weight: 700;
     letter-spacing: -.02em;
 }
 
 .division-section-description {
     margin: 4px 0 0;
     color: #98a2b3;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -325,7 +322,7 @@
         linear-gradient(
             135deg,
             #edf4ff,
-            #eef2ff
+            #EFF6FF
         );
     color: #2563eb;
 }
@@ -334,14 +331,14 @@
     margin: 0;
     color: #172033;
     font-size: 17px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .division-empty-description {
     max-width: 440px;
     margin: 7px auto 0;
     color: #8a94a5;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -391,7 +388,7 @@
     position: relative;
     height: 165px;
     overflow: hidden;
-    background: linear-gradient(135deg, #eef4ff 0%, #f5f3ff 100%);
+    background: linear-gradient(135deg, #eef4ff 0%, #EFF6FF 100%);
 }
 
 .division-image {
@@ -439,8 +436,8 @@
     border-radius: 999px;
     background: rgba(255,255,255,.9);
     color: #344054;
-    font-size: 7px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     backdrop-filter: blur(8px);
 }
 
@@ -503,14 +500,14 @@
 
 .division-upload-title {
     color: #344054;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-upload-description {
     margin-top: 4px;
     color: #98a2b3;
-    font-size: 7px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -548,8 +545,8 @@
     min-width: 0;
     overflow: hidden;
     color: white;
-    font-size: 7px;
-    font-weight: 750;
+    font-size: 11px;
+    font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -561,8 +558,8 @@
     padding: 6px 8px;
     background: rgba(255,255,255,.92);
     color: #344054;
-    font-size: 7px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -595,24 +592,20 @@
 
 .division-current-image-title {
     color: #344054;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-current-image-description {
     margin-top: 2px;
     color: #98a2b3;
-    font-size: 7px;
+    font-size: 11px;
 }
 
 .division-accent {
     height: 4px;
     background:
-        linear-gradient(
-            90deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
 }
 
 .division-accent.inactive {
@@ -659,7 +652,7 @@
 
 .division-card-icon.inactive {
     background: #f1f5f9;
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .division-card-icon svg {
@@ -681,9 +674,9 @@
 .division-card-title {
     margin: 0;
     color: #172033;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.4;
-    font-weight: 900;
+    font-weight: 700;
     word-break: break-word;
 }
 
@@ -693,8 +686,8 @@
     gap: 5px;
     padding: 4px 7px;
     border-radius: 999px;
-    font-size: 7px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-status.active {
@@ -717,22 +710,22 @@
 .division-category {
     margin-top: 4px;
     color: #2563eb;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-id {
     flex-shrink: 0;
     color: #c0c7d2;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-description {
     min-height: 56px;
     margin-top: 17px;
     color: #657084;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -763,15 +756,15 @@
 
 .division-meta-label {
     color: #9aa3b2;
-    font-size: 7px;
-    font-weight: 750;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .division-meta-value {
     margin-top: 4px;
     color: #344054;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-meta-value.slug {
@@ -828,8 +821,8 @@
     padding: 0 9px;
     border: 0;
     border-radius: 9px;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -939,7 +932,7 @@
     border-radius: 18px;
     background: white;
     box-shadow:
-        0 30px 80px rgba(15,23,42,.22);
+        0 30px 24px rgba(15,23,42,.22);
     animation:
         divisionModalIn .2s ease-out;
 }
@@ -997,13 +990,13 @@
     margin: 0;
     color: #172033;
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .division-modal-subtitle {
     margin-top: 3px;
     color: #98a2b3;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 .division-modal-close {
@@ -1015,7 +1008,7 @@
     border: 0;
     border-radius: 8px;
     background: #f8fafc;
-    color: #94a3b8;
+    color: #64748B;
     cursor: pointer;
     transition:
         background .18s ease,
@@ -1057,8 +1050,8 @@
     display: block;
     margin-bottom: 6px;
     color: #344054;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-form-required {
@@ -1073,7 +1066,7 @@
     color: #172033;
     outline: none;
     padding: 10px 12px;
-    font-size: 10px;
+    font-size: 12px;
     transition:
         border-color .18s ease,
         background .18s ease,
@@ -1103,7 +1096,7 @@ textarea.division-input {
 .division-helper {
     margin-top: 5px;
     color: #a1a9b6;
-    font-size: 7px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -1125,14 +1118,14 @@ textarea.division-input {
 
 .division-active-title {
     color: #344054;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .division-active-description {
     margin-top: 2px;
     color: #98a2b3;
-    font-size: 7px;
+    font-size: 11px;
 }
 
 .division-modal-footer {
@@ -1152,8 +1145,8 @@ textarea.division-input {
     gap: 6px;
     padding: 0 13px;
     border-radius: 9px;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -1170,11 +1163,7 @@ textarea.division-input {
 .modal-button.submit {
     border: 0;
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #1d4ed8
-        );
+        var(--ds-gradient);
     color: white;
     box-shadow:
         0 5px 14px rgba(37,99,235,.15);
@@ -1265,12 +1254,71 @@ textarea.division-input {
 
 }
 
+
+/* =========================================================
+   PERBAIKAN: KUOTA & JURUSAN TERKAIT
+========================================================= */
+
+.division-status.kuota-penuh {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.division-status.kuota-tersedia {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.division-kuota-form {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.division-action.kuota {
+    width: 100%;
+    background: #f8fafc;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.division-action.kuota:hover {
+    background: #f1f5f9;
+}
+
+.division-jurusan {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.division-jurusan strong {
+    color: #334155;
+}
+
 </style>
 
 
 <div class="division-page">
 
     <div class="division-container">
+
+        @php
+            $kuotaPenuhBanner = $divisions->filter(fn ($d) => $d->isKuotaPenuh())->count();
+            $tanpaJurusan = $divisions->filter(fn ($d) => empty($d->daftarJurusan()))->count();
+        @endphp
+        @include('partials.panel-banner', [
+            'kicker' => 'Manajemen Divisi',
+            'judul' => 'Kelola divisi & kuota magang',
+            'deskripsi' => 'Atur informasi divisi, jurusan yang sesuai untuk penempatan otomatis, serta status kuota setiap divisi.',
+            'stats' => [
+                ['nilai' => $kuotaPenuhBanner, 'label' => 'Kuota penuh'],
+                ['nilai' => $tanpaJurusan, 'label' => 'Tanpa jurusan terkait', 'sorot' => $tanpaJurusan > 0],
+            ],
+            'aksi' => [
+                ['label' => 'Tambah Divisi', 'onclick' => 'openCreateModal()', 'utama' => true, 'ikon' => 'plus'],
+            ],
+        ])
 
 
         {{-- =====================================================
@@ -1681,8 +1729,8 @@ textarea.division-input {
             <div
                 style="
                     color:#98a2b3;
-                    font-size:9px;
-                    font-weight:800;
+                    font-size: 12px;
+                    font-weight: 700;
                 "
             >
 
@@ -1941,6 +1989,13 @@ textarea.division-input {
 
                                             @endif
 
+
+                                            {{-- KUOTA (PERBAIKAN NO. 5) --}}
+                                            <span class="division-status {{ $division->isKuotaPenuh() ? 'kuota-penuh' : 'kuota-tersedia' }}">
+                                                <span class="division-status-dot"></span>
+                                                {{ $division->kuotaLabel() }}
+                                            </span>
+
                                         </div>
 
 
@@ -1953,6 +2008,12 @@ textarea.division-input {
                                             </div>
 
                                         @endif
+
+
+                                        <div class="division-jurusan">
+                                            <strong>Jurusan terkait:</strong>
+                                            {{ $division->daftarJurusan() ? implode(', ', $division->daftarJurusan()) : 'belum diisi (peserta tidak akan ditempatkan otomatis ke divisi ini)' }}
+                                        </div>
 
                                     </div>
 
@@ -2212,6 +2273,26 @@ textarea.division-input {
 
                                     </button>
 
+                                </form>
+
+
+
+                                {{-- TANDAI KUOTA (PERBAIKAN NO. 5) --}}
+
+                                <form
+                                    action="{{ route('admin.divisi.kuota', $division) }}"
+                                    method="POST"
+                                    class="division-kuota-form"
+                                >
+                                    @csrf
+                                    @method('PUT')
+
+                                    <button
+                                        type="submit"
+                                        class="division-action kuota {{ $division->isKuotaPenuh() ? 'is-penuh' : '' }}"
+                                    >
+                                        {{ $division->isKuotaPenuh() ? 'Tandai Kuota Tersedia' : 'Tandai Kuota Penuh' }}
+                                    </button>
                                 </form>
 
 
@@ -2651,6 +2732,34 @@ textarea.division-input {
 
 
 
+                    {{-- JURUSAN TERKAIT (PERBAIKAN NO. 6) --}}
+
+                    <div class="division-form-field full">
+
+                        <label
+                            for="create_jurusan_terkait"
+                            class="division-form-label"
+                        >
+                            Jurusan Terkait
+                        </label>
+
+                        <textarea
+                            id="create_jurusan_terkait"
+                            name="jurusan_terkait"
+                            rows="3"
+                            placeholder="Contoh: Informatika, Sistem Informasi, Rekayasa Perangkat Lunak"
+                            class="division-input"
+                        >{{ old('jurusan_terkait') }}</textarea>
+
+                        <p class="division-helper">
+                            Pisahkan dengan koma atau baris baru. Peserta dengan jurusan yang sesuai
+                            akan ditempatkan otomatis ke divisi ini selama kuota belum penuh.
+                        </p>
+
+                    </div>
+
+
+
                     {{-- FOTO DIVISI --}}
 
                     <div class="division-form-field full">
@@ -2728,6 +2837,38 @@ textarea.division-input {
 
                                 <div class="division-active-description">
                                     Divisi dapat langsung dipilih peserta.
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+
+                    {{-- KUOTA PENUH (PERBAIKAN NO. 5) --}}
+
+                    <div class="division-form-field full">
+
+                        <label class="division-active-box">
+
+                            <input
+                                type="checkbox"
+                                
+                                name="kuota_penuh"
+                                value="1"
+                                @checked(old('kuota_penuh'))
+                            >
+
+                            <div>
+
+                                <div class="division-active-title">
+                                    Kuota penuh
+                                </div>
+
+                                <div class="division-active-description">
+                                    Divisi tidak menerima penempatan baru dari sistem.
                                 </div>
 
                             </div>
@@ -3081,6 +3222,34 @@ textarea.division-input {
 
 
 
+                    {{-- JURUSAN TERKAIT (PERBAIKAN NO. 6) --}}
+
+                    <div class="division-form-field full">
+
+                        <label
+                            for="edit_jurusan_terkait"
+                            class="division-form-label"
+                        >
+                            Jurusan Terkait
+                        </label>
+
+                        <textarea
+                            id="edit_jurusan_terkait"
+                            name="jurusan_terkait"
+                            rows="3"
+                            placeholder="Contoh: Informatika, Sistem Informasi, Rekayasa Perangkat Lunak"
+                            class="division-input"
+                        ></textarea>
+
+                        <p class="division-helper">
+                            Pisahkan dengan koma atau baris baru. Peserta dengan jurusan yang sesuai
+                            akan ditempatkan otomatis ke divisi ini selama kuota belum penuh.
+                        </p>
+
+                    </div>
+
+
+
                     {{-- FOTO DIVISI --}}
 
                     <div class="division-form-field full">
@@ -3166,6 +3335,38 @@ textarea.division-input {
 
                                 <div class="division-active-description">
                                     Peserta dapat melihat divisi ini.
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+
+                    {{-- KUOTA PENUH (PERBAIKAN NO. 5) --}}
+
+                    <div class="division-form-field full">
+
+                        <label class="division-active-box">
+
+                            <input
+                                type="checkbox"
+                                id="edit_kuota_penuh"
+                                name="kuota_penuh"
+                                value="1"
+                                
+                            >
+
+                            <div>
+
+                                <div class="division-active-title">
+                                    Kuota penuh
+                                </div>
+
+                                <div class="division-active-description">
+                                    Divisi tidak menerima penempatan baru dari sistem.
                                 </div>
 
                             </div>
@@ -3541,6 +3742,38 @@ textarea.division-input {
                     ? division.benefits.join('\n')
                     : '';
 
+        }
+
+
+        /* JURUSAN TERKAIT */
+
+        const jurusanTerkait =
+            document.getElementById(
+                'edit_jurusan_terkait'
+            );
+
+        if (jurusanTerkait) {
+            jurusanTerkait.value =
+                Array.isArray(
+                    division.jurusan_terkait
+                )
+                    ? division.jurusan_terkait.join(', ')
+                    : '';
+        }
+
+
+        /* KUOTA PENUH */
+
+        const kuotaPenuh =
+            document.getElementById(
+                'edit_kuota_penuh'
+            );
+
+        if (kuotaPenuh) {
+            kuotaPenuh.checked =
+                Boolean(
+                    division.kuota_penuh
+                );
         }
 
 

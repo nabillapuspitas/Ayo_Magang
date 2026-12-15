@@ -24,7 +24,7 @@
         ),
         radial-gradient(
             circle at 100% 0%,
-            rgba(79, 70, 229, .05),
+            rgba(15, 61, 122, .05),
             transparent 25%
         ),
         linear-gradient(
@@ -52,7 +52,7 @@
 
     margin-bottom: 20px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
     font-weight: 600;
@@ -163,7 +163,7 @@
     color: #047857;
 
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .detail-available-dot {
@@ -200,7 +200,7 @@
         );
 
     box-shadow:
-        0 22px 50px rgba(15, 23, 42, .15);
+        0 22px 24px rgba(15, 23, 42, .15);
 }
 
 .detail-hero::before {
@@ -218,6 +218,7 @@
 
     background:
         rgba(96, 165, 250, .13);
+    display: none;
 }
 
 .detail-hero::after {
@@ -235,6 +236,7 @@
 
     background:
         rgba(129, 140, 248, .08);
+    display: none;
 }
 
 
@@ -313,7 +315,7 @@
     color: #dbeafe;
 
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 
     letter-spacing: .07em;
     text-transform: uppercase;
@@ -334,9 +336,9 @@
     font-size: clamp(34px, 4vw, 50px);
     line-height: 1.08;
 
-    font-weight: 900;
+    font-weight: 700;
 
-    letter-spacing: -.045em;
+    letter-spacing: -0.02em;
 }
 
 .detail-hero-description {
@@ -378,7 +380,7 @@
     color: #1d4ed8;
 
     font-size: 13px;
-    font-weight: 850;
+    font-weight: 700;
 
     text-decoration: none;
 
@@ -392,7 +394,7 @@
 }
 
 .detail-primary-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 
     background: #eff6ff;
 
@@ -425,7 +427,7 @@
     color: rgba(255, 255, 255, .92);
 
     font-size: 13px;
-    font-weight: 750;
+    font-weight: 700;
 
     text-decoration: none;
 
@@ -512,10 +514,10 @@
 }
 
 .detail-quick-label {
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
 
     letter-spacing: .05em;
     text-transform: uppercase;
@@ -529,7 +531,7 @@
     font-size: 14px;
     line-height: 1.4;
 
-    font-weight: 850;
+    font-weight: 700;
 }
 
 
@@ -616,8 +618,8 @@
 }
 
 .detail-card-icon.indigo {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .detail-card-icon.amber {
@@ -641,7 +643,7 @@
     color: #172033;
 
     font-size: 17px;
-    font-weight: 900;
+    font-weight: 700;
 
     letter-spacing: -.02em;
 }
@@ -649,9 +651,9 @@
 .detail-card-subtitle {
     margin-top: 4px;
 
-    color: #94a3b8;
+    color: #64748B;
 
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .detail-program-description {
@@ -733,8 +735,8 @@
 }
 
 .detail-list-check.indigo {
-    background: #e0e7ff;
-    color: #4f46e5;
+    background: #DBEAFE;
+    color: #0F3D7A;
 }
 
 .detail-list-check.amber {
@@ -761,7 +763,7 @@
 
     background: #f8fafc;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
 
@@ -789,13 +791,13 @@
     color: #172033;
 
     font-size: 17px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .detail-side-description {
     margin: 8px 0 18px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 13px;
     line-height: 1.75;
@@ -815,16 +817,12 @@
     border-radius: 12px;
 
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
 
     color: #ffffff;
 
     font-size: 13px;
-    font-weight: 850;
+    font-weight: 700;
 
     text-decoration: none;
 
@@ -837,7 +835,7 @@
 }
 
 .detail-side-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 
     box-shadow:
         0 15px 30px rgba(37, 99, 235, .25);
@@ -896,7 +894,7 @@
             135deg,
             #172554,
             #1e40af 48%,
-            #4f46e5
+            #0F3D7A
         );
 
     color: white;
@@ -920,6 +918,7 @@
 
     background:
         rgba(255, 255, 255, .06);
+    display: none;
 }
 
 .detail-final-cta::after {
@@ -937,6 +936,7 @@
 
     background:
         rgba(255, 255, 255, .045);
+    display: none;
 }
 
 .detail-final-content {
@@ -955,9 +955,9 @@
     margin: 0;
 
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 700;
 
-    letter-spacing: -.025em;
+    letter-spacing: -0.02em;
 }
 
 .detail-final-description {
@@ -991,7 +991,7 @@
     color: #2563eb;
 
     font-size: 13px;
-    font-weight: 850;
+    font-weight: 700;
 
     text-decoration: none;
 
@@ -1001,7 +1001,7 @@
 }
 
 .detail-final-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 
     background: #eff6ff;
 }
@@ -1277,24 +1277,24 @@
 
 .detail-quick-card:hover {
     transform:
-        translateY(-7px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-1deg);
     border-color: rgba(147,197,253,.72);
     box-shadow:
-        0 22px 45px rgba(15,23,42,.10),
+        0 22px 24px rgba(15,23,42,.10),
         0 0 34px rgba(96,165,250,.12),
         0 0 0 1px rgba(255,255,255,.82) inset;
 }
 
 .detail-card:hover {
     transform:
-        translateY(-8px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-.8deg);
     border-color: rgba(147,197,253,.72);
     box-shadow:
-        0 24px 50px rgba(15,23,42,.105),
+        0 24px 24px rgba(15,23,42,.105),
         0 0 38px rgba(96,165,250,.13),
         0 0 0 1px rgba(255,255,255,.82) inset;
 }
@@ -1373,7 +1373,7 @@
 .detail-hero {
     border: 1px solid rgba(147,197,253,.22);
     box-shadow:
-        0 25px 60px rgba(15,23,42,.17),
+        0 25px 24px rgba(15,23,42,.17),
         0 0 45px rgba(37,99,235,.10),
         0 0 0 1px rgba(255,255,255,.08) inset;
     transition:
@@ -1384,16 +1384,16 @@
 
 .detail-hero::before {
     filter: blur(1px);
-    animation: detailGlowFloat 7s ease-in-out infinite;
+    animation: none;
 }
 
 .detail-hero:hover {
     transform:
-        translateY(-5px)
+        translateY(-2px)
         rotateX(.6deg);
     border-color: rgba(147,197,253,.42);
     box-shadow:
-        0 30px 70px rgba(15,23,42,.20),
+        0 30px 24px rgba(15,23,42,.20),
         0 0 55px rgba(37,99,235,.15),
         0 0 0 1px rgba(255,255,255,.12) inset;
 }
@@ -1442,7 +1442,7 @@
 .detail-side-button:hover,
 .detail-final-button:hover {
     transform:
-        translateY(-4px)
+        translateY(-2px)
         translateZ(10px);
 }
 
@@ -1530,7 +1530,7 @@
 .detail-final-cta {
     border: 1px solid rgba(147,197,253,.18);
     box-shadow:
-        0 20px 45px rgba(37,99,235,.16),
+        0 20px 24px rgba(37,99,235,.16),
         0 0 42px rgba(37,99,235,.11),
         0 0 0 1px rgba(255,255,255,.06) inset;
     transition:
@@ -1539,9 +1539,9 @@
 }
 
 .detail-final-cta:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
     box-shadow:
-        0 27px 58px rgba(37,99,235,.20),
+        0 27px 24px rgba(37,99,235,.20),
         0 0 55px rgba(96,165,250,.15),
         0 0 0 1px rgba(255,255,255,.09) inset;
 }
@@ -1599,23 +1599,58 @@
 @media (max-width: 700px) {
     .detail-card:hover,
     .detail-quick-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-2px);
     }
 
     .detail-hero:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 }
 
 @media (max-width: 500px) {
     .detail-card:hover,
     .detail-quick-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 
     .detail-hero:hover {
         transform: none;
     }
+}
+
+
+/* PERBAIKAN NO. 5 & 6 */
+.detail-available.kuota-penuh {
+    border-color: #fecaca !important;
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+}
+
+.detail-jurusan-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detail-jurusan-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.detail-jurusan-list span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 </style>
@@ -1668,144 +1703,56 @@
 
 
         {{-- =====================================================
-             TOP BAR
+             BANNER DIVISI — selaras landing & dashboard
         ====================================================== --}}
+        @php
+            $sesuaiJurusan = $user?->jurusan && $division->cocokDenganJurusan($user->jurusan);
+        @endphp
 
-        <div class="detail-topbar">
+        <section class="dt-hero dd-hero">
+            <img src="{{ $division->image ? asset('storage/' . $division->image) : asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-            <a
-                href="{{ route('mahasiswa.divisi') }}"
-                class="detail-back"
-            >
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M19 12H5"/>
-                    <path d="m12 19-7-7 7-7"/>
-                </svg>
-
-                Kembali ke Informasi Divisi
-
-            </a>
-
-
-            <div class="detail-available">
-
-                <span class="detail-available-dot"></span>
-
-                Divisi Tersedia
-
+            <div class="dt-hero-top">
+                <a href="{{ route('mahasiswa.divisi') }}" class="fp-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Kembali ke Informasi Divisi
+                </a>
+                <span class="dt-status-pill {{ $division->isKuotaPenuh() ? 'bad' : 'ok' }}"><i></i>{{ $division->kuotaLabel() }}</span>
             </div>
 
-        </div>
-
-
-        {{-- =====================================================
-             HERO
-        ====================================================== --}}
-
-        <section class="detail-hero">
-
-            @if($division->image)
-
-                <div class="detail-hero-image">
-
-                    <img
-                        src="{{ asset('storage/' . $division->image) }}"
-                        alt="{{ $division->name }}"
-                    >
-
-                </div>
-
-            @endif
-
-
-            <div class="detail-hero-overlay"></div>
-
-
-            <div class="detail-hero-content">
-
+            <div class="dd-body">
                 @if($division->category)
-
-                    <div class="detail-category">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <path d="M3 21h18"/>
-
-                            <path
-                                d="M5 21V8l7-5 7 5v13"
-                            />
-                        </svg>
-
-                        {{ $division->category }}
-
-                    </div>
-
+                    <span class="dt-kicker">{{ $division->category }}</span>
                 @endif
-
-
-                <h1 class="detail-hero-title">
-                    {{ $division->name }}
-                </h1>
-
-
+                <h2 class="dt-name dd-title">{{ $division->name }}</h2>
                 @if($division->hero_description)
-
-                    <p class="detail-hero-description">
-                        {{ $division->hero_description }}
-                    </p>
-
+                    <p class="ra-desc">{{ $division->hero_description }}</p>
                 @endif
 
-
-                <div class="detail-hero-actions">
-
-                    <a
-                        href="{{ route('mahasiswa.divisi.apply', $division) }}"
-                        class="detail-primary-button"
-                    >
-
-                        Daftar Magang di Divisi Ini
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        >
-                            <path d="M5 12h14"/>
-                            <path d="m13 6 6 6-6 6"/>
-                        </svg>
-
-                    </a>
-
-
-                    <a
-                        href="#informasi"
-                        class="detail-secondary-button"
-                    >
-                        Lihat Informasi
-                    </a>
-
+                <div class="dt-chips">
+                    @if($user?->jurusan)
+                        <span class="dd-chip {{ $sesuaiJurusan ? 'ok' : '' }}">
+                            {{ $sesuaiJurusan ? '★ Sesuai jurusanmu (' . $user->jurusan . ')' : 'Jurusanmu: ' . $user->jurusan }}
+                        </span>
+                    @endif
+                    @foreach(array_slice($division->daftarJurusan(), 0, 4) as $j)
+                        <span>{{ $j }}</span>
+                    @endforeach
                 </div>
 
+                <div class="pd-hero-actions">
+                    <a href="{{ route('mahasiswa.divisi.apply', $division) }}" class="pd-btn primary">
+                        Ajukan Pendaftaran
+                        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b>
+                    </a>
+                    <a href="#informasi" class="pd-btn ghost">Lihat Informasi</a>
+                </div>
             </div>
-
         </section>
+
+
 
 
         {{-- =====================================================
@@ -1841,7 +1788,7 @@
                     </div>
 
                     <div class="detail-quick-value">
-                        Pendaftaran Tersedia
+                        {{ $division->kuotaLabel() }}
                     </div>
 
                 </div>
@@ -1856,8 +1803,8 @@
                 <div
                     class="detail-quick-icon"
                     style="
-                        background:#f3e8ff;
-                        color:#7c3aed;
+                        background:#EFF6FF;
+                        color:#0F3D7A;
                     "
                 >
 
@@ -1906,8 +1853,8 @@
                 <div
                     class="detail-quick-icon"
                     style="
-                        background:#eef2ff;
-                        color:#4f46e5;
+                        background:#EFF6FF;
+                        color:#0F3D7A;
                     "
                 >
 
@@ -2462,21 +2409,43 @@
                 <section class="detail-card detail-side-card">
 
                     <h2 class="detail-side-title">
-                        Siap untuk mendaftar?
+                        Penempatan sesuai jurusan
                     </h2>
 
                     <p class="detail-side-description">
-                        Jika divisi ini sesuai dengan minat dan
-                        kemampuanmu, kamu dapat langsung melanjutkan
-                        ke formulir pendaftaran.
+                        Peserta tidak memilih divisi saat mendaftar.
+                        Sistem menempatkan peserta ke divisi yang sesuai
+                        dengan jurusannya. Jika kuota divisi penuh atau belum
+                        ada yang sesuai, Sekretariat yang menetapkan penempatan.
                     </p>
+
+                    <div class="detail-jurusan-box">
+                        <strong>Jurusan yang sesuai untuk divisi ini:</strong>
+
+                        @if($division->daftarJurusan())
+                            <div class="detail-jurusan-list">
+                                @foreach($division->daftarJurusan() as $jurusan)
+                                    <span>{{ $jurusan }}</span>
+                                @endforeach
+                            </div>
+                        @else
+                            <div>Belum ditentukan.</div>
+                        @endif
+
+                        @if($user?->jurusan)
+                            <div style="margin-top:8px;">
+                                Jurusan kamu ({{ $user->jurusan }})
+                                {{ $division->cocokDenganJurusan($user->jurusan) ? 'sesuai dengan divisi ini.' : 'tidak termasuk daftar di atas.' }}
+                            </div>
+                        @endif
+                    </div>
 
                     <a
                         href="{{ route('mahasiswa.divisi.apply', $division) }}"
                         class="detail-side-button"
                     >
 
-                        Mulai Pendaftaran
+                        Mulai Pendaftaran Magang
 
                         <svg
                             viewBox="0 0 24 24"
@@ -2541,14 +2510,13 @@
                 <div>
 
                     <h2 class="detail-final-title">
-                        Tertarik dengan {{ $division->name }}?
+                        Tertarik magang di Diskominfo?
                     </h2>
 
                     <p class="detail-final-description">
-                        Pelajari seluruh informasi di atas,
-                        lalu lanjutkan ke proses pendaftaran
-                        apabila divisi ini sesuai dengan tujuan
-                        magangmu.
+                        Kirim pendaftaran magang. Divisi penempatan
+                        ditentukan sesuai jurusanmu, atau oleh Sekretariat
+                        bila kuota divisi yang sesuai sedang penuh.
                     </p>
 
                 </div>

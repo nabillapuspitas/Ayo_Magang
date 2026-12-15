@@ -16,7 +16,7 @@
 
 .status-page {
     --blue: #2563eb;
-    --indigo: #4f46e5;
+    --indigo: #0F3D7A;
     --cyan: #38bdf8;
     --green: #059669;
     --red: #dc2626;
@@ -33,7 +33,7 @@
 
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.10), transparent 28%),
-        radial-gradient(circle at 100% 0%, rgba(79,70,229,.08), transparent 26%),
+        radial-gradient(circle at 100% 0%, rgba(15, 61, 122,.08), transparent 26%),
         radial-gradient(circle at 52% 100%, rgba(56,189,248,.055), transparent 31%),
         linear-gradient(180deg, #f8faff 0%, #f3f6fb 100%);
 }
@@ -53,7 +53,7 @@
     top: -190px;
     right: -210px;
     background: radial-gradient(circle, rgba(37,99,235,.11), transparent 68%);
-    animation: statusAmbientFloat 11s ease-in-out infinite;
+    animation: none;
 }
 
 .status-page::after {
@@ -61,8 +61,8 @@
     height: 390px;
     left: -230px;
     bottom: 20px;
-    background: radial-gradient(circle, rgba(79,70,229,.075), transparent 68%);
-    animation: statusAmbientFloat 13s ease-in-out infinite reverse;
+    background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
+    animation: none;
 }
 
 .status-container {
@@ -88,7 +88,7 @@
     margin-bottom: 9px;
     color: var(--blue);
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -101,7 +101,7 @@
     box-shadow:
         0 0 0 5px rgba(37,99,235,.08),
         0 0 17px rgba(37,99,235,.34);
-    animation: statusPulseDot 2.2s ease-in-out infinite;
+    animation: none;
 }
 
 .status-title {
@@ -109,8 +109,8 @@
     color: var(--text);
     font-size: 36px;
     line-height: 1.12;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .status-subtitle {
@@ -168,6 +168,7 @@
     border-radius: 50%;
     background: rgba(16,185,129,.08);
     pointer-events: none;
+    display: none;
 }
 
 .status-alert-icon {
@@ -211,7 +212,7 @@
         );
 
     box-shadow:
-        0 17px 40px rgba(15,23,42,.06),
+        0 17px 24px rgba(15,23,42,.06),
         inset 0 1px 0 rgba(255,255,255,.96);
 
     backdrop-filter: blur(18px);
@@ -229,6 +230,7 @@
     right: -90px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(37,99,235,.09), transparent 68%);
+    display: none;
 }
 
 .status-empty-inner {
@@ -251,7 +253,7 @@
     border-radius: 21px;
 
     background:
-        linear-gradient(145deg,#edf4ff,#e0e7ff);
+        linear-gradient(145deg,#edf4ff,#DBEAFE);
 
     color: var(--blue);
 
@@ -265,7 +267,7 @@
 }
 
 .status-empty:hover .status-empty-icon {
-    transform: translateY(-5px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
+    transform: translateY(-2px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
     box-shadow:
         0 22px 37px rgba(37,99,235,.13),
         0 0 31px rgba(37,99,235,.07),
@@ -281,7 +283,7 @@
     margin: 0;
     color: var(--text);
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-empty-description {
@@ -307,11 +309,11 @@
     border-radius: 11px;
 
     background:
-        linear-gradient(135deg,#2563eb,#4f46e5);
+        var(--ds-gradient);
 
     color: #fff;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
 
@@ -355,7 +357,7 @@
 
 .status-empty-button:hover,
 .status-primary-button:hover {
-    transform: translateY(-3px) translateZ(9px);
+    transform: translateY(-2px) translateZ(9px);
     filter: brightness(1.05);
     box-shadow:
         0 14px 28px rgba(37,99,235,.25),
@@ -413,7 +415,7 @@
 .status-summary-card:hover {
     transform:
         perspective(950px)
-        translateY(-5px)
+        translateY(-2px)
         rotateX(1.5deg)
         rotateY(-1deg);
 
@@ -442,6 +444,7 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(37,99,235,.065), transparent 68%);
     pointer-events: none;
+    display: none;
 }
 
 .status-summary-icon {
@@ -484,8 +487,8 @@
 
 .status-summary-icon.purple {
     border-color: rgba(196,181,253,.30);
-    background: linear-gradient(145deg,#f5f3ff,#ede9fe);
-    color: #7c3aed;
+    background: linear-gradient(145deg,#EFF6FF,#DBEAFE);
+    color: #0F3D7A;
 }
 
 .status-summary-icon.finished {
@@ -510,8 +513,8 @@
     z-index: 2;
     margin-top: 16px;
     color: var(--soft);
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -523,7 +526,7 @@
     color: var(--text);
     font-size: 17px;
     line-height: 1.45;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: -.02em;
 }
 
@@ -541,8 +544,8 @@
     background: rgba(255,247,214,.90);
     color: #a16207;
 
-    font-size: 8px;
-    font-weight: 900;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: .05em;
     text-transform: uppercase;
 
@@ -632,7 +635,7 @@
     margin: 0;
     color: var(--text);
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-card-description {
@@ -678,7 +681,7 @@
 }
 
 .status-hero:hover {
-    transform: translateY(-3px) translateZ(7px);
+    transform: translateY(-2px) translateZ(7px);
     border-color: rgba(147,197,253,.85);
     box-shadow:
         0 15px 28px rgba(37,99,235,.065),
@@ -695,6 +698,7 @@
     right: -84px;
     border-radius: 50%;
     background: radial-gradient(circle,rgba(37,99,235,.075),transparent 68%);
+    display: none;
 }
 
 .status-hero-row {
@@ -753,8 +757,8 @@
 
 .status-hero-label {
     color: #8b95a5;
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .07em;
     text-transform: uppercase;
 }
@@ -764,7 +768,7 @@
     color: var(--text);
     font-size: 21px;
     line-height: 1.3;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-hero-description {
@@ -857,14 +861,14 @@
 
 .status-step.current .status-step-dot {
     border-color: rgba(147,197,253,.35);
-    background: linear-gradient(135deg,#2563eb,#4f46e5);
+    background: var(--ds-gradient);
     color: #fff;
     box-shadow:
         0 0 0 5px #fff,
         0 9px 22px rgba(37,99,235,.22),
         0 0 20px rgba(37,99,235,.10);
 
-    animation: statusPulse 2.3s infinite;
+    animation: none;
 }
 
 .status-step.rejected .status-step-dot {
@@ -904,7 +908,7 @@
     color: #202938;
     font-size: 12px;
     line-height: 1.45;
-    font-weight: 900;
+    font-weight: 700;
     transition: color .2s ease;
 }
 
@@ -919,7 +923,7 @@
 .status-step-description {
     margin-top: 5px;
     color: #7c8596;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.75;
 }
 
@@ -938,8 +942,8 @@
     background: rgba(236,253,245,.88);
     color: #047857;
 
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.85);
@@ -951,8 +955,8 @@
     gap: 6px;
     margin-top: 8px;
     color: var(--blue);
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .status-step-current::before {
@@ -962,7 +966,7 @@
     border-radius: 50%;
     background: var(--blue);
     box-shadow: 0 0 10px rgba(37,99,235,.48);
-    animation: statusPulseDot 1.8s ease-in-out infinite;
+    animation: none;
 }
 
 /* =========================================================
@@ -997,8 +1001,8 @@
 
 .status-detail-label {
     color: var(--soft);
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -1008,14 +1012,14 @@
     color: #344054;
     font-size: 11px;
     line-height: 1.65;
-    font-weight: 850;
+    font-weight: 700;
     word-break: break-word;
 }
 
 .status-detail-secondary {
     margin-top: 4px;
     color: var(--soft);
-    font-size: 9px;
+    font-size: 12px;
 }
 
 /* =========================================================
@@ -1030,8 +1034,8 @@
 
 .status-section-label {
     color: var(--soft);
-    font-size: 9px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -1068,7 +1072,7 @@
 }
 
 .status-document:hover {
-    transform: translateY(-3px) translateZ(6px);
+    transform: translateY(-2px) translateZ(6px);
     border-color: rgba(147,197,253,.68);
     background:
         linear-gradient(
@@ -1112,8 +1116,8 @@
 
 .status-document-name {
     color: #344054;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .status-document-link {
@@ -1122,8 +1126,8 @@
     gap: 5px;
     margin-top: 4px;
     color: var(--blue);
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -1156,7 +1160,7 @@
         );
 
     color: #475569;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.85;
 
     box-shadow:
@@ -1184,7 +1188,7 @@
     left: 0;
     width: 3px;
     border-radius: 3px;
-    background: linear-gradient(180deg,#2563eb,#4f46e5);
+    background: var(--ds-gradient);
     box-shadow: 0 0 11px rgba(37,99,235,.13);
 }
 
@@ -1499,7 +1503,7 @@
     margin: 0;
     color: #92400e;
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .status-repair-description {
@@ -1517,8 +1521,8 @@
     display: block;
     margin-bottom: 8px;
     color: #6b4b12;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .status-upload-input {
@@ -1534,15 +1538,15 @@
 .status-upload-hint {
     margin-top: 8px;
     color: #9a6a1c;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.65;
 }
 
 .status-field-error {
     margin-top: 8px;
     color: #b91c1c;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 </style>
@@ -1828,7 +1832,7 @@
                 } else {
 
                     $statusClass = 'default';
-                    $statusLabel = ucfirst($pendaftaran->status);
+                    $statusLabel = \App\Models\Pendaftaran::labelStatus($pendaftaran->status);
                     $statusDescription = 'Status pendaftaran Anda telah diperbarui.';
                     $statusIcon = 'default';
 
@@ -1837,6 +1841,94 @@
             @endphp
 
 
+
+            {{-- =====================================================
+                 BANNER STATUS — selaras dashboard
+            ====================================================== --}}
+            @php
+                $stS = $pendaftaran->status;
+                $tonS = match ($stS) { 'diterima', 'selesai' => 'ok', 'perlu_perbaikan' => 'warn', 'ditolak' => 'bad', default => 'wait' };
+                $judulS = match ($stS) {
+                    'diterima' => 'Kamu sedang menjalani magang 🎉',
+                    'selesai' => 'Magangmu telah selesai. Terima kasih! 🎓',
+                    'perlu_perbaikan' => 'Surat pengantarmu perlu diperbaiki',
+                    'ditolak' => 'Pendaftaranmu belum dapat diterima',
+                    default => 'Pendaftaranmu sedang diperiksa admin',
+                };
+                $tahapS = [
+                    ['judul' => 'Dikirim', 'ket' => optional($pendaftaran->created_at)?->locale('id')->translatedFormat('d M Y'), 'selesai' => true],
+                    ['judul' => 'Penempatan', 'ket' => $pendaftaran->division?->name ? \Illuminate\Support\Str::limit($pendaftaran->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pendaftaran->division_id],
+                    ['judul' => 'Verifikasi', 'ket' => in_array($stS, ['verifikasi', 'perlu_perbaikan'], true) ? ($stS === 'perlu_perbaikan' ? 'Perlu perbaikan' : 'Sedang diperiksa') : 'Selesai diperiksa', 'selesai' => ! in_array($stS, ['verifikasi', 'perlu_perbaikan'], true)],
+                    ['judul' => $stS === 'ditolak' ? 'Ditolak' : 'Diterima', 'ket' => $stS === 'ditolak' ? 'Lihat catatan admin' : (in_array($stS, ['diterima', 'selesai'], true) ? 'Surat balasan dikirim' : 'Belum diputuskan'), 'selesai' => in_array($stS, ['diterima', 'selesai', 'ditolak'], true), 'gagal' => $stS === 'ditolak'],
+                    ['judul' => 'Selesai', 'ket' => $stS === 'selesai' ? 'Sertifikat terbit' : 'Setelah magang', 'selesai' => $stS === 'selesai'],
+                ];
+                $idxS = collect($tahapS)->search(fn ($t) => ! $t['selesai']);
+            @endphp
+
+            <section class="dt-hero st-hero">
+                <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+                <span class="dt-hero-tint" aria-hidden="true"></span>
+                <span class="pd-cloud a"></span>
+
+                <div class="dt-hero-top">
+                    <span class="dt-status-pill {{ $tonS }}"><i></i>{{ $statusLabel }}</span>
+                    <span class="dt-id">Pendaftaran #{{ $pendaftaran->id }}</span>
+                </div>
+
+                <div class="dt-hero-main">
+                    <div>
+                        <span class="dt-kicker">Status Pendaftaran</span>
+                        <h2 class="dt-name">{{ $judulS }}</h2>
+                        <p class="ra-desc">{{ $statusDescription }}</p>
+                    </div>
+
+                    <div class="st-actions">
+                        @if($stS === 'perlu_perbaikan')
+                            <a href="#perbaikan-dokumen" class="pd-btn primary">
+                                Unggah Ulang Dokumen
+                                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></b>
+                            </a>
+                        @endif
+                        @if($pendaftaran->punyaSertifikat())
+                            <a href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'sertifikat']) }}" class="pd-btn primary">
+                                Unduh Sertifikat
+                                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></b>
+                            </a>
+                        @endif
+                        @if($pendaftaran->punyaSuratBalasan())
+                            <a href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-balasan']) }}" class="pd-btn {{ $pendaftaran->punyaSertifikat() ? 'ghost' : 'primary' }}">
+                                Unduh Surat Balasan
+                                @unless($pendaftaran->punyaSertifikat())
+                                    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></b>
+                                @endunless
+                            </a>
+                        @endif
+                        @if(in_array($stS, ['selesai', 'ditolak'], true))
+                            <a href="{{ route('mahasiswa.pendaftaran') }}" class="pd-btn ghost">Daftar Magang Lagi</a>
+                        @endif
+                    </div>
+                </div>
+
+                <ol class="dt-steps">
+                    @foreach($tahapS as $t)
+                        <li class="{{ ($t['gagal'] ?? false) ? 'gagal' : ($t['selesai'] ? 'done' : ($loop->index === $idxS ? 'now' : '')) }}">
+                            <span class="dt-step-dot">
+                                @if($t['gagal'] ?? false)
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                                @elseif($t['selesai'])
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                                @else
+                                    {{ $loop->iteration }}
+                                @endif
+                            </span>
+                            <span class="dt-step-text">
+                                <strong>{{ $t['judul'] }}</strong>
+                                <small>{{ $t['ket'] }}</small>
+                            </span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
 
             {{-- =====================================================
                  SUMMARY
@@ -2025,13 +2117,13 @@
 
 
                     <div class="status-summary-label">
-                        Divisi Terpilih
+                        Divisi Penempatan
                     </div>
 
 
                     <div class="status-summary-value">
 
-                        {{ $pendaftaran->division?->name ?? '-' }}
+                        {{ $pendaftaran->division?->name ?? 'Menunggu Sekretariat' }}
 
                     </div>
 
@@ -2265,7 +2357,7 @@
 
                             {{-- PERBAIKAN DOKUMEN --}}
                             @if($pendaftaran->status === 'perlu_perbaikan')
-                                <div class="status-repair-box">
+                                <div class="status-repair-box" id="perbaikan-dokumen">
                                     <h3 class="status-repair-title">Surat Pengantar Perlu Diperbaiki</h3>
 
                                     <p class="status-repair-description">
@@ -2290,12 +2382,12 @@
                                             name="surat_pengantar"
                                             id="surat_pengantar"
                                             class="status-upload-input"
-                                            accept=".pdf,.zip,.rar"
+                                            accept=".pdf,application/pdf"
                                             required
                                         >
 
                                         <div class="status-upload-hint">
-                                            Dokumen wajib diisi. Format yang diperbolehkan: PDF, ZIP, atau RAR. Maksimal 5 MB.
+                                            Dokumen wajib diisi. Format yang diperbolehkan: PDF. Maksimal 5 MB.
                                         </div>
 
                                         @error('surat_pengantar')
@@ -2372,7 +2464,7 @@
                                                 {{
                                                     $pendaftaran
                                                         ->created_at
-                                                        ->format('d M Y')
+                                                        ->locale('id')->translatedFormat('d M Y')
                                                 }}
 
                                             </span>
@@ -2421,11 +2513,10 @@
 
                                         <div class="status-step-description">
 
-                                            Pendaftaran untuk divisi
-                                            <strong>
-                                                {{ $pendaftaran->division?->name ?? '-' }}
-                                            </strong>
-                                            telah berhasil dikirim.
+                                            Pendaftaran magang telah berhasil dikirim.
+                                            @if($pendaftaran->division)
+                                                Penempatan: <strong>{{ $pendaftaran->division->name }}</strong>.
+                                            @endif
 
                                         </div>
 
@@ -2438,7 +2529,7 @@
                                                 {{
                                                     $pendaftaran
                                                         ->created_at
-                                                        ->format('d M Y')
+                                                        ->locale('id')->translatedFormat('d M Y')
                                                 }}
 
                                             </span>
@@ -2599,7 +2690,7 @@
                                                 {{
                                                     $pendaftaran
                                                         ->updated_at
-                                                        ->format('d M Y')
+                                                        ->locale('id')->translatedFormat('d M Y')
                                                 }}
 
                                             </span>
@@ -2648,7 +2739,7 @@
                                             @endif
                                         </div>
                                         @if(in_array($pendaftaran->status, ['diterima', 'selesai', 'ditolak'], true) && $pendaftaran->updated_at)
-                                            <span class="status-step-date">Selesai {{ $pendaftaran->updated_at->format('d M Y') }}</span>
+                                            <span class="status-step-date">Selesai {{ $pendaftaran->updated_at->locale('id')->translatedFormat('d M Y') }}</span>
                                         @endif
                                     </div>
                                 </div>
@@ -2660,7 +2751,7 @@
                                         <div class="status-step-content">
                                             <div class="status-step-title">Kegiatan Magang Selesai</div>
                                             <div class="status-step-description">Admin telah menandai kegiatan magang Anda sebagai selesai. Anda dapat mengajukan pendaftaran magang kembali.</div>
-                                            @if($pendaftaran->updated_at)<span class="status-step-date">Selesai {{ $pendaftaran->updated_at->format('d M Y') }}</span>@endif
+                                            @if($pendaftaran->updated_at)<span class="status-step-date">Selesai {{ $pendaftaran->updated_at->locale('id')->translatedFormat('d M Y') }}</span>@endif
                                         </div>
                                     </div>
                                 @elseif($pendaftaran->status === 'diterima')
@@ -2841,9 +2932,19 @@
 
                                         {{
                                             $pendaftaran->division?->name
-                                            ?? '-'
+                                            ?? 'Belum ditempatkan'
                                         }}
 
+                                    </div>
+
+                                    <div class="status-detail-secondary">
+                                        @if($pendaftaran->division_id === null)
+                                            Penempatan menunggu keputusan Sekretariat karena belum ada divisi yang sesuai jurusan atau kuotanya sedang penuh.
+                                        @elseif($pendaftaran->ditempatkan_oleh === 'sistem')
+                                            Ditempatkan otomatis sesuai jurusan.
+                                        @elseif($pendaftaran->ditempatkan_oleh === 'sekretariat')
+                                            Ditetapkan oleh Sekretariat.
+                                        @endif
                                     </div>
 
 
@@ -2949,13 +3050,7 @@
 
 
                                             <a
-                                                href="{{
-                                                    asset(
-                                                        'storage/' .
-                                                        $pendaftaran
-                                                            ->surat_pengantar
-                                                    )
-                                                }}"
+                                                href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-pengantar']) }}"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 class="status-document-link"
@@ -2991,6 +3086,93 @@
 
                     </section>
 
+
+
+                    {{-- =================================================
+                         SURAT BALASAN & SERTIFIKAT (PERBAIKAN NO. 3 & 4)
+                    ================================================== --}}
+
+                    @if(in_array($pendaftaran->status, ['diterima', 'selesai'], true))
+
+                        <section class="status-card">
+
+                            <div class="status-card-header">
+
+                                <h2 class="status-card-title">
+                                    Dokumen dari Diskominfo
+                                </h2>
+
+                                <p class="status-card-description">
+                                    Surat balasan dan sertifikat juga dikirim ke email dan WhatsApp Anda.
+                                </p>
+
+                            </div>
+
+                            <div class="status-card-body">
+
+                                @foreach([
+                                    'surat-balasan' => [
+                                        'label' => 'Surat Balasan',
+                                        'ada' => $pendaftaran->punyaSuratBalasan(),
+                                        'waktu' => $pendaftaran->surat_balasan_dikirim_at,
+                                        'kosong' => 'Surat balasan sedang disiapkan admin.',
+                                    ],
+                                    'sertifikat' => [
+                                        'label' => 'Sertifikat Magang',
+                                        'ada' => $pendaftaran->punyaSertifikat(),
+                                        'waktu' => $pendaftaran->sertifikat_dikirim_at,
+                                        'kosong' => $pendaftaran->status === 'selesai'
+                                            ? 'Sertifikat sedang disiapkan admin.'
+                                            : 'Sertifikat tersedia setelah magang selesai.',
+                                    ],
+                                ] as $jenis => $dok)
+
+                                    <div class="status-document" style="margin-bottom:10px;">
+
+                                        <div class="status-document-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                <path d="M14 2v6h6"/>
+                                                <path d="M12 12v6"/>
+                                                <path d="m9 15 3 3 3-3"/>
+                                            </svg>
+                                        </div>
+
+                                        <div>
+
+                                            <div class="status-document-name">
+                                                {{ $dok['label'] }}
+                                            </div>
+
+                                            @if($dok['ada'])
+                                                <a
+                                                    href="{{ route('mahasiswa.dokumen.unduh', [$pendaftaran, $jenis]) }}"
+                                                    class="status-document-link"
+                                                >
+                                                    Unduh PDF
+                                                </a>
+                                                @if($dok['waktu'])
+                                                    <div class="status-detail-secondary">
+                                                        Dikirim {{ $dok['waktu']->locale('id')->translatedFormat('d M Y, H:i') }}
+                                                    </div>
+                                                @endif
+                                            @else
+                                                <div class="status-detail-secondary">
+                                                    {{ $dok['kosong'] }}
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                    </div>
+
+                                @endforeach
+
+                            </div>
+
+                        </section>
+
+                    @endif
 
 
                     {{-- =================================================

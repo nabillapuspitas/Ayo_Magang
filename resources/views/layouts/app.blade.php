@@ -28,6 +28,11 @@
 <script src="{{ asset('build/assets/app-DUr89oQr.js') }}" defer></script>
     
     {{-- Styling utama seluruh halaman dipusatkan di resources/css/app.css. --}}
+    {{-- Design system Ayo Magang (Gambar 15) --}}
+    @include('partials.design-system')
+    {{-- gaya panel dimuat di <head> agar tidak ada kedipan tampilan saat pindah halaman --}}
+    @include('partials.panel-polish', ['bagian' => 'gaya'])
+
     @stack('styles')
 </head>
 
@@ -74,7 +79,7 @@
                 <div class="brand-visual">
 
                     <div class="brand-mark">
-                        <span>M</span>
+                        <img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan">
                     </div>
 
                     <span class="brand-status"></span>
@@ -89,7 +94,7 @@
                     </span>
 
                     <span class="brand-subtitle">
-                        Diskominfo Kabupaten Grobogan
+                        Diskominfo Grobogan
                     </span>
 
                 </div>
@@ -124,6 +129,7 @@
         <div class="sidebar-footer">
 
             @auth
+
 
                 {{-- =================================================
                      USER CARD
@@ -336,16 +342,15 @@
                 <div class="page-heading">
 
                     <span class="page-kicker">
-                        PORTAL MAGANG
+                        {{ auth()->user()?->isAdmin() ? 'Panel Admin' : 'Portal Peserta' }}
+                        <span aria-hidden="true">&rsaquo;</span>
+                        @yield('page-title', 'Dashboard')
                     </span>
 
                     <h1 class="page-title">
                         @yield('page-title', 'Dashboard')
                     </h1>
 
-                    <span class="page-subtitle">
-                        Diskominfo Kabupaten Grobogan
-                    </span>
 
                 </div>
 
@@ -357,6 +362,11 @@
             ====================================================== --}}
 
             <div class="topbar-right">
+
+                <span class="topbar-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                    {{ now()->locale('id')->translatedFormat('l, d F Y') }}
+                </span>
 
                 @auth
 
@@ -1150,6 +1160,9 @@
 
 
 @stack('scripts')
+
+@include('partials.panel-polish', ['bagian' => 'skrip'])
+@include('partials.notifikasi-live')
 
 </body>
 </html>

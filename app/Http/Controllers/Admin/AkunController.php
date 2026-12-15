@@ -1,0 +1,133 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\View\View;
+
+/*
+|--------------------------------------------------------------------------
+| KELOLA AKUN PENGGUNA (PERBAIKAN NO. 10)
+|--------------------------------------------------------------------------
+|
+| Admin dapat melihat daftar akun, menambah akun admin baru, dan
+| menghapus akun yang tidak dipakai (misalnya akun uji coba) tanpa
+| mengubah database secara langsung.
+|
+*/
+
+class AkunController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $q = trim((string) $request->query('q'));
+        $role = $request->query('role');
+
+        $akun = User::query()
+            ->withCount('pendaftarans')
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('name', 'like', '%' . $q . '%')
+                        ->orWhere('email', 'like', '%' . $q . '%')
+                        ->orWhere('nim', 'like', '%' . $q . '%')
+                        ->orWhere('nisn', 'like', '%' . $q . '%');
+                });
+            })
+            ->when($role === 'admin', fn ($query) => $query->where('role', 'admin'))
+            ->when($role === 'mahasiswa', fn ($query) => $query->where('role', '!=', 'admin')->where('jenis_peserta', 'mahasiswa'))
+            ->when($role === 'siswa_smk', fn ($query) => $query->where('role', '!=', 'admin')->where('jenis_peserta', 'siswa_smk'))
+            ->orderByRaw("CASE WHEN role = 'admin' THEN 0 ELSE 1 END")
+            ->orderBy('name')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.akun', [
+            'user' => auth()->user(),
+            'akun' => $akun,
+            'filters' => [
+                'q' => $q,
+                'role' => $role,
+            ],
+            'totalAdmin' => User::where('role', 'admin')->count(),
+            'totalPeserta' => User::where('role', '!=', 'admin')->count(),
+            'totalBelumVerifikasi' => User::where('role', '!=', 'admin')->whereNull('email_verified_at')->count(),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validateWithBag('tambahAdmin', [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah dipakai akun lain.',
+            'password.required' => 'Password wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak sesuai.',
+            'password.min' => 'Password minimal 8 karakter.',
+        ]);
+
+        $admin = new User();
+        $admin->forceFill([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'role' => 'admin',
+            'jenis_peserta' => 'mahasiswa',
+            'email_verified_at' => now(),
+        ])->save();
+
+        return redirect()
+            ->route('admin.akun')
+            ->with('success', 'Akun admin ' . $admin->name . ' berhasil ditambahkan.');
+    }
+
+    public function destroy(User $akun): RedirectResponse
+    {
+        if ($akun->id === auth()->id()) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun yang sedang dipakai.');
+        }
+
+        if ($akun->isAdmin() && User::where('role', 'admin')->count() <= 1) {
+            return back()->with('error', 'Akun admin terakhir tidak dapat dihapus.');
+        }
+
+        $nama = $akun->name;
+
+        /*
+        | Kumpulkan file milik akun sebelum data dihapus.
+        | Data pendaftaran ikut terhapus (cascade).
+        */
+        $akun->load('pendaftarans.alumni');
+
+        $filePublik = collect([$akun->foto_profil])
+            ->merge($akun->pendaftarans->pluck('surat_pengantar'))
+            ->merge($akun->pendaftarans->pluck('alumni.photo'))
+            ->filter();
+
+        $filePrivat = $akun->pendaftarans
+            ->pluck('surat_balasan')
+            ->merge($akun->pendaftarans->pluck('sertifikat'))
+            ->filter();
+
+        DB::transaction(function () use ($akun) {
+            $akun->delete();
+        });
+
+        $filePublik->each(fn ($path) => Storage::disk('public')->delete($path));
+        $filePrivat->each(fn ($path) => Storage::disk('local')->delete($path));
+
+        return redirect()
+            ->route('admin.akun')
+            ->with('success', 'Akun ' . $nama . ' beserta data pendaftarannya berhasil dihapus.');
+    }
+}

@@ -20,6 +20,15 @@
 
 <div class="alumni-page">
 
+    @include('partials.panel-banner', [
+        'kicker' => 'Informasi Alumni',
+        'judul' => 'Jejak alumni program magang',
+        'deskripsi' => 'Kelola profil alumni yang tampil di halaman utama, lengkap dengan kegiatan selama magang dan testimoninya.',
+        'aksi' => [
+            ['label' => 'Tambah Alumni', 'url' => route('admin.alumni.create'), 'utama' => true, 'ikon' => 'plus'],
+        ],
+    ])
+
     @if(session('success'))
         <div class="alumni-alert alumni-alert-success">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1657,7 +1666,7 @@
     margin-bottom: 24px;
 
     box-shadow:
-        0 20px 50px rgba(15, 23, 42, .15);
+        0 20px 24px rgba(15, 23, 42, .15);
 }
 
 
@@ -1705,7 +1714,7 @@
     color: #93c5fd;
 
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
 
     letter-spacing: .12em;
 }
@@ -1717,9 +1726,9 @@
     color: #ffffff;
 
     font-size: 32px;
-    font-weight: 750;
+    font-weight: 700;
 
-    letter-spacing: -.03em;
+    letter-spacing: -0.02em;
 }
 
 
@@ -1798,7 +1807,7 @@
     color: #ffffff;
 
     font-size: 24px;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 
@@ -1926,8 +1935,8 @@
 
 
 .summary-icon-purple {
-    background: #f5f3ff;
-    color: #7c3aed;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 
@@ -1960,7 +1969,7 @@
     color: #172033;
 
     font-size: 20px;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 
@@ -1969,9 +1978,9 @@
 
     margin-top: 2px;
 
-    color: #94a3b8;
+    color: #64748B;
 
-    font-size: 10px;
+    font-size: 12px;
 
     white-space: nowrap;
     overflow: hidden;
@@ -2008,14 +2017,14 @@
     color: #172033;
 
     font-size: 15px;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 
 .filter-description {
     margin-top: 3px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 }
@@ -2068,7 +2077,7 @@
 
     flex-shrink: 0;
 
-    color: #94a3b8;
+    color: #64748B;
 }
 
 
@@ -2098,7 +2107,7 @@
 
 
 .alumni-search input::placeholder {
-    color: #94a3b8;
+    color: #64748B;
 }
 
 
@@ -2212,7 +2221,7 @@
     color: #172033;
 
     font-size: 20px;
-    font-weight: 750;
+    font-weight: 700;
 
     letter-spacing: -.02em;
 }
@@ -2221,7 +2230,7 @@
 .alumni-list-header p {
     margin: 5px 0 0;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 }
@@ -2233,7 +2242,7 @@
 
     gap: 4px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 11px;
 }
@@ -2242,7 +2251,7 @@
 .alumni-result-count strong {
     color: #334155;
 
-    font-weight: 750;
+    font-weight: 700;
 }
 
 
@@ -2284,12 +2293,12 @@
 
 
 .alumni-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
 
     border-color: #dbe5f3;
 
     box-shadow:
-        0 18px 40px rgba(15,23,42,.10);
+        0 18px 24px rgba(15,23,42,.10);
 }
 
 
@@ -2365,7 +2374,7 @@
     color: #2563eb;
 
     font-size: 40px;
-    font-weight: 800;
+    font-weight: 700;
 
     box-shadow:
         0 12px 30px rgba(37,99,235,.10);
@@ -2407,8 +2416,8 @@
 
     color: #047857;
 
-    font-size: 10px;
-    font-weight: 750;
+    font-size: 12px;
+    font-weight: 700;
 
     box-shadow:
         0 5px 15px rgba(15,23,42,.08);
@@ -2470,8 +2479,8 @@
 
     color: #64748b;
 
-    font-size: 10px;
-    font-weight: 650;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 
@@ -2491,7 +2500,7 @@
     color: #172033;
 
     font-size: 18px;
-    font-weight: 750;
+    font-weight: 700;
 
     line-height: 1.3;
 
@@ -2523,7 +2532,7 @@
 
     flex-shrink: 0;
 
-    color: #94a3b8;
+    color: #64748B;
 }
 
 
@@ -2598,10 +2607,10 @@
 
     margin-bottom: 2px;
 
-    color: #94a3b8;
+    color: #64748B;
 
-    font-size: 9px;
-    font-weight: 650;
+    font-size: 12px;
+    font-weight: 600;
 
     text-transform: uppercase;
 
@@ -2702,7 +2711,7 @@
 
 
 .pagination-info {
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 11px;
 }
@@ -2843,7 +2852,7 @@
 
     margin: 8px auto 20px;
 
-    color: #94a3b8;
+    color: #64748B;
 
     font-size: 12px;
 
@@ -2913,7 +2922,7 @@
     border-radius: 22px;
 
     box-shadow:
-        0 30px 90px rgba(15,23,42,.25);
+        0 30px 24px rgba(15,23,42,.25);
 
     animation:
         alumniModalIn .22s ease;
@@ -2951,8 +2960,8 @@
 
     color: #3b82f6;
 
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 
     letter-spacing: .1em;
 }
@@ -3059,7 +3068,7 @@
     color: #2563eb;
 
     font-size: 32px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 
@@ -3078,7 +3087,7 @@
 
     color: #059669;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -3099,7 +3108,7 @@
     color: #172033;
 
     font-size: 22px;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 
@@ -3180,9 +3189,9 @@
 
     margin-bottom: 2px;
 
-    color: #94a3b8;
+    color: #64748B;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -3193,7 +3202,7 @@
 
     font-size: 11px;
 
-    font-weight: 650;
+    font-weight: 600;
 
     word-break: break-word;
 }
@@ -3248,7 +3257,7 @@
 
     color: #64748b;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 

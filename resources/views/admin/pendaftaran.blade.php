@@ -71,8 +71,8 @@
     gap: 7px;
     margin-bottom: 8px;
     color: #2563eb;
-    font-size: 9px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -89,8 +89,8 @@
     margin: 0;
     color: #172033;
     font-size: 25px;
-    font-weight: 900;
-    letter-spacing: -.045em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .pendaftaran-description {
@@ -138,6 +138,7 @@
     height: 115px;
     border-radius: 50%;
     background: var(--stat-soft);
+    display: none;
 }
 
 .stat-top {
@@ -170,8 +171,8 @@
     border-radius: 999px;
     background: var(--stat-soft);
     color: var(--stat-color);
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .stat-number {
@@ -180,8 +181,8 @@
     margin-top: 16px;
     color: #172033;
     font-size: 26px;
-    font-weight: 900;
-    letter-spacing: -.04em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .stat-label {
@@ -189,7 +190,7 @@
     z-index: 1;
     margin-top: 6px;
     color: #8791a2;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -218,14 +219,14 @@
 .card-title {
     margin: 0;
     color: #202b3d;
-    font-size: 13px;
-    font-weight: 850;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .card-description {
     margin: 4px 0 0;
     color: #9aa3b2;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -250,8 +251,8 @@
     padding: 12px 17px;
     border-bottom: 1px solid #e8ecf1;
     color: #929baa;
-    font-size: 8px;
-    font-weight: 850;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: .055em;
     text-align: left;
     text-transform: uppercase;
@@ -262,7 +263,7 @@
     padding: 14px 17px;
     border-bottom: 1px solid #f0f2f5;
     color: #4e5b6f;
-    font-size: 9px;
+    font-size: 12px;
     vertical-align: middle;
 }
 
@@ -300,15 +301,15 @@
     border-radius: 10px;
     background: #eef5ff;
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .participant-name {
     display: block;
     color: #263247;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .participant-email {
@@ -317,7 +318,7 @@
     margin-top: 3px;
     overflow: hidden;
     color: #9aa3b2;
-    font-size: 8px;
+    font-size: 11px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -333,8 +334,8 @@
     gap: 5px;
     padding: 5px 9px;
     border-radius: 999px;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -410,6 +411,7 @@
 ========================================================= */
 
 .action-button {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -420,8 +422,8 @@
     border-radius: 8px;
     background: #f8fbff;
     color: #2563eb;
-    font-size: 8px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     text-decoration: none;
     transition: all .18s ease;
 }
@@ -455,7 +457,7 @@
     margin-bottom: 13px;
     border-radius: 16px;
     background: #f8fafc;
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .empty-icon svg {
@@ -466,13 +468,13 @@
 .empty-title {
     color: #334155;
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .empty-description {
     margin-top: 5px;
     color: #9aa3b2;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -509,10 +511,131 @@
 
 }
 
+
+/* =========================================================
+   PERBAIKAN: FILTER & KOLOM DITEMPATKAN OLEH
+========================================================= */
+
+.pendaftaran-filter {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+    align-items: end;
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf1f5;
+    background: #fbfcfe;
+}
+
+.pendaftaran-filter label {
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pendaftaran-filter input,
+.pendaftaran-filter select {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #d7e0ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #334155;
+    font-family: var(--ds-font);
+    font-size: 12px;
+}
+
+.pendaftaran-filter > div:first-child {
+    grid-column: span 2;
+}
+
+.pendaftaran-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.pendaftaran-filter-actions button,
+.pendaftaran-filter-actions a {
+    flex: 1;
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .pendaftaran-filter > div:first-child {
+        grid-column: auto;
+    }
+}
+
+.pendaftaran-filter-actions button,
+.pendaftaran-filter-actions a {
+    height: 38px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pendaftaran-filter-actions button {
+    border: 0;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.pendaftaran-filter-actions a {
+    border: 1px solid #d7e0ea;
+    background: #ffffff;
+    color: #475569;
+}
+
+.placement-chip {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.placement-chip.sistem { background: #eff6ff; color: #1d4ed8; }
+.placement-chip.sekretariat { background: #EFF6FF; color: #0F3D7A; }
+.placement-chip.menunggu { background: #fff7ed; color: #c2410c; }
+
+.filter-result-info {
+    padding: 10px 20px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
 </style>
 
 
 <div class="pendaftaran-page">
+
+    @php
+        $perluTindakanBanner = $pendaftarans->whereIn('status', ['verifikasi', 'perlu_perbaikan'])->count();
+        $menungguPenempatanBanner = $pendaftarans->whereNull('division_id')->whereIn('status', ['verifikasi', 'perlu_perbaikan'])->count();
+    @endphp
+    @include('partials.panel-banner', [
+        'kicker' => 'Administrasi Magang',
+        'judul' => 'Verifikasi pendaftaran peserta',
+        'deskripsi' => 'Periksa berkas, tetapkan divisi bila diserahkan ke Sekretariat, lalu putuskan status pendaftaran.',
+        'stats' => [
+            ['nilai' => $perluTindakanBanner, 'label' => 'Perlu tindakan', 'sorot' => $perluTindakanBanner > 0],
+            ['nilai' => $menungguPenempatanBanner, 'label' => 'Menunggu penempatan'],
+        ],
+        'aksi' => [
+            ['label' => 'Lihat yang menunggu', 'url' => route('admin.pendaftaran', ['status' => 'verifikasi']), 'utama' => true, 'ikon' => 'panah'],
+            ['label' => 'Penempatan Sekretariat', 'url' => route('admin.pendaftaran', ['division_id' => 'belum']), 'ikon' => 'saring'],
+        ],
+    ])
 
 
     {{-- =========================================================
@@ -867,8 +990,89 @@
         </div>
 
 
+        {{-- FILTER (PERBAIKAN: Gambar 33) --}}
+        <form
+            method="GET"
+            action="{{ route('admin.pendaftaran') }}"
+            class="pendaftaran-filter"
+        >
 
-        @if($pendaftarans->isEmpty())
+            <div>
+                <label for="q">Cari</label>
+                <input
+                    type="search"
+                    id="q"
+                    name="q"
+                    value="{{ $filters['q'] ?? '' }}"
+                    placeholder="Nama, email, instansi, NIM/NISN"
+                >
+            </div>
+
+            <div>
+                <label for="f_status">Status</label>
+                <select id="f_status" name="status">
+                    <option value="">Semua status</option>
+                    @foreach([
+                        'verifikasi' => 'Menunggu Verifikasi',
+                        'perlu_perbaikan' => 'Perlu Perbaikan',
+                        'diterima' => 'Diterima',
+                        'selesai' => 'Selesai',
+                        'ditolak' => 'Ditolak',
+                    ] as $value => $label)
+                        <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label for="f_divisi">Divisi</label>
+                <select id="f_divisi" name="division_id">
+                    <option value="">Semua divisi</option>
+                    <option value="belum" @selected(($filters['division_id'] ?? '') === 'belum')>Belum ditempatkan</option>
+                    @foreach($divisions as $divisi)
+                        <option value="{{ $divisi->id }}" @selected((string) ($filters['division_id'] ?? '') === (string) $divisi->id)>{{ $divisi->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label for="f_oleh">Ditempatkan Oleh</label>
+                <select id="f_oleh" name="ditempatkan_oleh">
+                    <option value="">Semua</option>
+                    <option value="sistem" @selected(($filters['ditempatkan_oleh'] ?? '') === 'sistem')>Sistem</option>
+                    <option value="sekretariat" @selected(($filters['ditempatkan_oleh'] ?? '') === 'sekretariat')>Sekretariat</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="f_mulai">Dari Tanggal</label>
+                <input type="date" id="f_mulai" name="tanggal_mulai" value="{{ $filters['tanggal_mulai'] ?? '' }}">
+            </div>
+
+            <div>
+                <label for="f_akhir">Sampai Tanggal</label>
+                <input type="date" id="f_akhir" name="tanggal_akhir" value="{{ $filters['tanggal_akhir'] ?? '' }}">
+            </div>
+
+            <div class="pendaftaran-filter-actions">
+                <button type="submit">Terapkan</button>
+                @if(array_filter($filters ?? []))
+                    <a href="{{ route('admin.pendaftaran') }}">Reset</a>
+                @endif
+            </div>
+
+        </form>
+
+        @if(array_filter($filters ?? []))
+            <div class="filter-result-info">
+                Menampilkan {{ $daftarPendaftaran->count() }} dari {{ $pendaftarans->count() }} pendaftaran.
+            </div>
+        @endif
+
+
+
+
+        @if($daftarPendaftaran->isEmpty())
 
 
             <div class="empty-state">
@@ -892,12 +1096,12 @@
 
 
                 <div class="empty-title">
-                    Belum Ada Pendaftaran
+                    {{ array_filter($filters ?? []) ? 'Tidak Ada Data yang Sesuai' : 'Belum Ada Pendaftaran' }}
                 </div>
 
 
                 <div class="empty-description">
-                    Belum terdapat peserta yang melakukan pendaftaran magang.
+                    {{ array_filter($filters ?? []) ? 'Coba ubah kata kunci atau filter.' : 'Belum terdapat peserta yang melakukan pendaftaran magang.' }}
                 </div>
 
             </div>
@@ -921,6 +1125,8 @@
 
                             <th>Divisi</th>
 
+                            <th>Ditempatkan Oleh</th>
+
                             <th>Status</th>
 
                             <th>Tanggal Daftar</th>
@@ -935,7 +1141,7 @@
                     <tbody>
 
 
-                        @foreach($pendaftarans as $index => $pendaftaran)
+                        @foreach($daftarPendaftaran as $index => $pendaftaran)
 
                             <tr>
 
@@ -1004,8 +1210,25 @@
 
                                     {{
                                         $pendaftaran->division?->name
-                                        ?? '-'
+                                        ?? 'Belum ditempatkan'
                                     }}
+
+                                </td>
+
+
+                                {{-- DITEMPATKAN OLEH --}}
+
+                                <td>
+
+                                    @if($pendaftaran->division_id === null)
+                                        <span class="placement-chip menunggu">Menunggu Sekretariat</span>
+                                    @elseif($pendaftaran->ditempatkan_oleh === 'sistem')
+                                        <span class="placement-chip sistem">Sistem</span>
+                                    @elseif($pendaftaran->ditempatkan_oleh === 'sekretariat')
+                                        <span class="placement-chip sekretariat">Sekretariat</span>
+                                    @else
+                                        -
+                                    @endif
 
                                 </td>
 

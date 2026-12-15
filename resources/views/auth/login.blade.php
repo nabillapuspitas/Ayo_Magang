@@ -12,6 +12,8 @@
     
     <title>Login - Magang Diskominfo</title>
 
+    @include('partials.design-system')
+
     <style>
         :root {
             --blue: #2563eb;
@@ -37,14 +39,7 @@
         }
 
         body {
-            font-family:
-                Inter,
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
+            font-family: var(--ds-font);
             color: var(--text);
             background:
                 radial-gradient(
@@ -95,7 +90,8 @@
             background: rgba(59, 130, 246, .10);
             filter: blur(2px);
             pointer-events: none;
-        }
+    display: none;
+}
 
         .login-page::after {
             content: "";
@@ -110,7 +106,8 @@
                 0 0 0 50px rgba(37, 99, 235, .025),
                 0 0 0 100px rgba(37, 99, 235, .015);
             pointer-events: none;
-        }
+    display: none;
+}
 
         .login-shell {
             position: relative;
@@ -123,7 +120,7 @@
             border-radius: 28px;
             background: rgba(255, 255, 255, .94);
             box-shadow:
-                0 30px 80px rgba(15, 23, 42, .12),
+                0 30px 24px rgba(15, 23, 42, .12),
                 0 8px 28px rgba(37, 99, 235, .05);
         }
 
@@ -171,7 +168,8 @@
             box-shadow:
                 0 0 0 45px rgba(255, 255, 255, .035),
                 0 0 0 90px rgba(255, 255, 255, .022);
-        }
+    display: none;
+}
 
         .brand-content,
         .brand-bottom {
@@ -196,20 +194,20 @@
             background: #fff;
             box-shadow: 0 12px 28px rgba(0, 0, 0, .13);
             font-size: 21px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .brand-name {
             font-size: 14px;
             line-height: 1.3;
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .brand-region {
             margin-top: 3px;
             color: #bfdbfe;
-            font-size: 8px;
-            font-weight: 800;
+            font-size: 11px;
+            font-weight: 700;
             letter-spacing: .10em;
             text-transform: uppercase;
         }
@@ -228,8 +226,8 @@
             border-radius: 999px;
             color: #dbeafe;
             background: rgba(255, 255, 255, .09);
-            font-size: 8px;
-            font-weight: 800;
+            font-size: 11px;
+            font-weight: 700;
             backdrop-filter: blur(10px);
         }
 
@@ -243,16 +241,16 @@
 
         .brand-title {
             margin-top: 20px;
-            font-size: clamp(30px, 3.2vw, 43px);
+            font-size: clamp(26px, 2.6vw, 34px);
             line-height: 1.06;
-            letter-spacing: -.045em;
-            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .brand-description {
             margin: 17px 0 0;
             color: #dbeafe;
-            font-size: 10.5px;
+            font-size: 12px;
             line-height: 1.8;
         }
 
@@ -267,8 +265,8 @@
             align-items: center;
             gap: 9px;
             color: #e6efff;
-            font-size: 9px;
-            font-weight: 650;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .feature-icon {
@@ -284,7 +282,7 @@
 
         .brand-bottom {
             color: #bfdbfe;
-            font-size: 8px;
+            font-size: 11px;
             line-height: 1.7;
         }
 
@@ -306,8 +304,8 @@
 
         .eyebrow {
             color: var(--blue);
-            font-size: 8.5px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             letter-spacing: .10em;
             text-transform: uppercase;
         }
@@ -317,14 +315,14 @@
             color: var(--text);
             font-size: 32px;
             line-height: 1.1;
-            letter-spacing: -.045em;
-            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .login-description {
             margin: 10px 0 0;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
             line-height: 1.7;
         }
 
@@ -336,7 +334,7 @@
             margin-top: 20px;
             padding: 12px 14px;
             border-radius: 11px;
-            font-size: 9.5px;
+            font-size: 12px;
             line-height: 1.6;
         }
 
@@ -380,8 +378,8 @@
             display: block;
             margin-bottom: 7px;
             color: #334155;
-            font-size: 9px;
-            font-weight: 800;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .input-wrapper {
@@ -399,7 +397,7 @@
             height: 18px;
             display: grid;
             place-items: center;
-            color: #94a3b8;
+            color: #64748B;
             transform: translateY(-50%);
             pointer-events: none;
         }
@@ -421,7 +419,7 @@
             outline: none;
             color: #172033;
             background: #fff;
-            font-size: 10.5px;
+            font-size: 12px;
             line-height: 1.3;
             box-sizing: border-box;
             appearance: none;
@@ -443,7 +441,7 @@
         }
 
         .form-input::placeholder {
-            color: #a0aec0;
+            color: #64748B;
             opacity: 1;
         }
 
@@ -470,7 +468,7 @@
             padding: 0;
             border: 0;
             border-radius: 8px;
-            color: #94a3b8;
+            color: #64748B;
             background: transparent;
             transform: translateY(-50%);
             cursor: pointer;
@@ -498,9 +496,26 @@
             gap: 8px;
             margin: 0;
             color: #64748b;
-            font-size: 9px;
-            font-weight: 650;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-link-alert {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
         }
 
         .remember-label input {
@@ -521,15 +536,11 @@
             border: 0;
             border-radius: 11px;
             color: #fff;
-            background: linear-gradient(
-                135deg,
-                #2563eb,
-                #3b82f6
-            );
+            background: var(--ds-gradient);
             box-shadow:
                 0 13px 30px rgba(37, 99, 235, .20);
-            font-size: 10.5px;
-            font-weight: 850;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
             transition:
                 transform .2s ease,
@@ -566,13 +577,13 @@
         .register-link {
             margin-top: 19px;
             text-align: center;
-            color: #94a3b8;
-            font-size: 9px;
+            color: #64748B;
+            font-size: 12px;
         }
 
         .register-link a {
             color: var(--blue);
-            font-weight: 850;
+            font-weight: 700;
         }
 
         .register-link a:hover {
@@ -585,8 +596,8 @@
             justify-content: center;
             gap: 6px;
             margin-top: 18px;
-            color: #94a3b8;
-            font-size: 7.8px;
+            color: #64748B;
+            font-size: 11px;
         }
 
         .security-note svg {
@@ -645,7 +656,7 @@
             }
 
             .brand-description {
-                font-size: 10px;
+                font-size: 12px;
             }
 
             .brand-features {
@@ -690,7 +701,7 @@
                     <div class="brand-logo-row">
 
                         <div class="brand-logo">
-                            M
+                            <img src="{{ asset('images/logo-grobogan.png') }}" alt="Logo Kabupaten Grobogan" class="logo-grobogan">
                         </div>
 
                         <div>
@@ -875,6 +886,14 @@
                                 @endforeach
 
                             </ul>
+
+                            {{-- Tautan lupa password saat login gagal (Gambar 3 & 21) --}}
+                            <a
+                                href="{{ route('password.request') }}"
+                                class="forgot-link forgot-link-alert"
+                            >
+                                Lupa password? Atur ulang di sini
+                            </a>
 
                         </div>
 
@@ -1073,6 +1092,14 @@
                                 </span>
 
                             </label>
+
+                            {{-- LUPA PASSWORD (PERBAIKAN NO. 8) --}}
+                            <a
+                                href="{{ route('password.request') }}"
+                                class="forgot-link"
+                            >
+                                Lupa password?
+                            </a>
 
                         </div>
 

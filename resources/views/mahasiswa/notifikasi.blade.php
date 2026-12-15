@@ -17,7 +17,7 @@
 
 .notification-page {
     --blue: #2563eb;
-    --indigo: #4f46e5;
+    --indigo: #0F3D7A;
     --cyan: #38bdf8;
     --green: #10b981;
     --text: #172033;
@@ -33,7 +33,7 @@
 
     background:
         radial-gradient(circle at 0% 0%, rgba(37,99,235,.10), transparent 28%),
-        radial-gradient(circle at 100% 0%, rgba(79,70,229,.08), transparent 25%),
+        radial-gradient(circle at 100% 0%, rgba(15, 61, 122,.08), transparent 25%),
         radial-gradient(circle at 50% 100%, rgba(56,189,248,.055), transparent 30%),
         linear-gradient(180deg, #f8faff 0%, #f3f6fb 100%);
 }
@@ -54,7 +54,7 @@
     top: 80px;
     right: -220px;
     background: radial-gradient(circle, rgba(37,99,235,.10), transparent 68%);
-    animation: notificationFloat 9s ease-in-out infinite;
+    animation: none;
 }
 
 .notification-page::after {
@@ -62,8 +62,8 @@
     height: 340px;
     left: -190px;
     bottom: 80px;
-    background: radial-gradient(circle, rgba(79,70,229,.075), transparent 68%);
-    animation: notificationFloat 11s ease-in-out infinite reverse;
+    background: radial-gradient(circle, rgba(15, 61, 122,.075), transparent 68%);
+    animation: none;
 }
 
 .notification-container {
@@ -110,7 +110,7 @@
 
 .notification-breadcrumb-current {
     color: var(--blue);
-    font-weight: 850;
+    font-weight: 700;
 }
 
 /* Wrapper hanya menangani entrance animation.
@@ -145,7 +145,7 @@
         ),
         radial-gradient(
             380px circle at 5% 100%,
-            rgba(79,70,229,.055),
+            rgba(15, 61, 122,.055),
             transparent 70%
         ),
         linear-gradient(
@@ -156,7 +156,7 @@
         );
 
     box-shadow:
-        0 22px 55px rgba(37,99,235,.075),
+        0 22px 24px rgba(37,99,235,.075),
         0 8px 22px rgba(15,23,42,.035),
         inset 0 1px 0 rgba(255,255,255,1);
 
@@ -196,7 +196,8 @@
         );
 
     filter: blur(1px);
-    animation: notificationHeroFloat 9s ease-in-out infinite;
+    animation: none;
+    display: none;
 }
 
 /* Glow mengikuti cursor. */
@@ -260,7 +261,7 @@
 
     color: var(--blue);
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
     letter-spacing: .105em;
     text-transform: uppercase;
 }
@@ -276,7 +277,7 @@
         0 0 0 6px rgba(37,99,235,.075),
         0 0 20px rgba(37,99,235,.35);
 
-    animation: notificationPulse 2.2s ease-in-out infinite;
+    animation: none;
 }
 
 .notification-title {
@@ -284,8 +285,8 @@
     color: var(--text);
     font-size: 36px;
     line-height: 1.08;
-    font-weight: 900;
-    letter-spacing: -.055em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-shadow: 0 2px 12px rgba(15,23,42,.025);
 }
 
@@ -315,8 +316,8 @@
 
     background: rgba(255,255,255,.52);
     color: #64748b;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -346,7 +347,7 @@
         border-color: rgba(96,165,250,.88);
 
         box-shadow:
-            0 30px 66px rgba(37,99,235,.12),
+            0 30px 24px rgba(37,99,235,.12),
             0 12px 28px rgba(15,23,42,.055),
             0 0 36px rgba(37,99,235,.065),
             inset 0 1px 0 rgba(255,255,255,1);
@@ -409,6 +410,7 @@
     border-radius: 50%;
     background: rgba(16,185,129,.08);
     filter: blur(4px);
+    display: none;
 }
 
 .notification-success-icon {
@@ -453,7 +455,7 @@
 
 .notification-action-info strong {
     color: var(--blue);
-    font-weight: 850;
+    font-weight: 700;
 }
 
 .notification-mark-all {
@@ -478,7 +480,7 @@
 
     color: var(--blue);
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 700;
     cursor: pointer;
 
     box-shadow:
@@ -519,7 +521,7 @@
 .notification-mark-all:hover {
     background: rgba(239,246,255,.95);
     border-color: rgba(96,165,250,.60);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow:
         0 14px 28px rgba(37,99,235,.11),
         0 0 22px rgba(37,99,235,.05);
@@ -619,14 +621,14 @@
 .notification-card:hover {
     transform:
         perspective(1000px)
-        translateY(-7px)
+        translateY(-2px)
         rotateX(1deg)
         rotateY(-1deg);
 
     border-color: rgba(147,197,253,.60);
 
     box-shadow:
-        0 24px 48px rgba(15,23,42,.10),
+        0 24px 24px rgba(15,23,42,.10),
         0 8px 22px rgba(37,99,235,.07),
         0 0 30px rgba(37,99,235,.055),
         inset 0 1px 0 rgba(255,255,255,1);
@@ -672,7 +674,7 @@
         linear-gradient(
             180deg,
             #2563eb,
-            #4f46e5,
+            #0F3D7A,
             #38bdf8
         );
 
@@ -796,7 +798,7 @@
     color: var(--text);
     font-size: 14px;
     line-height: 1.45;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: -.015em;
 }
 
@@ -811,8 +813,8 @@
         linear-gradient(135deg, #e0efff, #dbeafe);
 
     color: var(--blue);
-    font-size: 10px;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
 
@@ -824,7 +826,7 @@
 .notification-time {
     flex-shrink: 0;
     padding-top: 2px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
@@ -856,8 +858,8 @@
     padding: 5px 9px;
     border: 1px solid transparent;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 850;
+    font-size: 12px;
+    font-weight: 700;
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,.7);
 }
@@ -899,7 +901,7 @@
     align-items: center;
     gap: 7px;
     font-size: 11px;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 .notification-read-status.unread {
@@ -907,7 +909,7 @@
 }
 
 .notification-read-status.read {
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .notification-read-dot {
@@ -936,15 +938,11 @@
     border-radius: 10px;
 
     background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #4f46e5
-        );
+        var(--ds-gradient);
 
     color: #ffffff;
     font-size: 11px;
-    font-weight: 850;
+    font-weight: 700;
     cursor: pointer;
 
     box-shadow:
@@ -979,7 +977,7 @@
 }
 
 .notification-mark-read:hover {
-    transform: translateY(-3px) translateZ(12px);
+    transform: translateY(-2px) translateZ(12px);
     filter: brightness(1.05);
     box-shadow:
         0 12px 24px rgba(37,99,235,.24),
@@ -1027,6 +1025,7 @@
     border-radius: 50%;
     background: rgba(96,165,250,.08);
     filter: blur(4px);
+    display: none;
 }
 
 .notification-empty-icon {
@@ -1055,7 +1054,7 @@
         0 0 25px rgba(37,99,235,.06),
         inset 0 1px 0 rgba(255,255,255,.95);
 
-    animation: notificationEmptyFloat 4s ease-in-out infinite;
+    animation: none;
 }
 
 .notification-empty-icon svg {
@@ -1067,13 +1066,13 @@
     margin: 0;
     color: var(--text);
     font-size: 18px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .notification-empty-description {
     max-width: 480px;
     margin: 8px auto 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 13px;
     line-height: 1.75;
 }
@@ -1164,7 +1163,7 @@
     }
 
     50% {
-        transform: translateY(-5px) rotate(1deg);
+        transform: translateY(-2px) rotate(1deg);
     }
 }
 
@@ -1193,7 +1192,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1230,7 +1229,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1241,7 +1240,7 @@
     }
 
     .notification-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .notification-card-inner {
@@ -1337,7 +1336,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1366,7 +1365,7 @@
     }
 
     .notification-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
         letter-spacing: .09em;
     }
 
@@ -1408,7 +1407,7 @@
     }
 
     .notification-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
     }
 }
 
@@ -1427,7 +1426,7 @@
     .notification-hero-status {
         margin-top: 15px;
         padding: 7px 9px;
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .notification-card-inner {
@@ -1598,12 +1597,90 @@
     .notification-hero-status {
         margin-top: 15px;
         padding: 7px 9px;
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .notification-empty {
         padding: 45px 20px;
     }
+}
+
+
+/* PERBAIKAN NO. 2: saluran pengiriman notifikasi */
+.notification-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notification-channel.channel-website { background: #eff6ff; color: #1d4ed8; }
+.notification-channel.channel-email { background: #fef3c7; color: #92400e; }
+.notification-channel.channel-whatsapp { background: #dcfce7; color: #15803d; }
+
+
+/* =========================================================
+   KARTU NOTIFIKASI: TENANG & SESUAI ISI
+========================================================= */
+
+.notification-card {
+    border: 0 !important;
+    border-left: 0 !important;
+    background: #FFFFFF !important;
+}
+
+.notification-card::before,
+.notification-card::after {
+    display: none !important;
+}
+
+.notification-card.unread {
+    background: #FFFFFF !important;
+    box-shadow: inset 4px 0 0 var(--tone, #2563EB), 0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(15,23,42,.05) !important;
+}
+
+.notification-card.tone-warning { --tone: #D97706; --tone-bg: #FFFBEB; }
+.notification-card.tone-danger  { --tone: #DC2626; --tone-bg: #FEF2F2; }
+.notification-card.tone-success { --tone: #16A34A; --tone-bg: #ECFDF3; }
+.notification-card.tone-info    { --tone: #2563EB; --tone-bg: #EFF6FF; }
+
+.notification-card .notification-icon {
+    background: var(--tone-bg) !important;
+    color: var(--tone) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.notification-card .notification-type {
+    background: var(--tone-bg) !important;
+    color: var(--tone) !important;
+    border-color: transparent !important;
+}
+
+.notification-card .notification-name {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.notification-card .notification-message {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+.notification-card .notification-time {
+    color: #64748B !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+}
+
+.notification-card .notification-new-badge {
+    background: var(--tone-bg) !important;
+    color: var(--tone) !important;
+    border: 0 !important;
 }
 
 </style>
@@ -1643,39 +1720,53 @@
         </nav>
 
         {{-- =====================================================
-             PREMIUM INTERACTIVE HERO
-             UI ONLY — tidak mengubah backend / route / flow
+             BANNER NOTIFIKASI — selaras dashboard
         ====================================================== --}}
-        <div class="notification-hero-wrap">
-            <section class="notification-hero" data-notification-hero>
+        @php
+            $totalNotif = $notifications->count();
+            $sudahDibaca = $totalNotif - $unreadCount;
+        @endphp
 
-                <span class="notification-hero-shine" aria-hidden="true"></span>
+        <section class="dt-hero nt-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-                <div class="notification-hero-content">
-
-                    <div class="notification-eyebrow">
-                        <span class="notification-eyebrow-dot"></span>
-                        Portal Magang Diskominfo
-                    </div>
-
-                    <h1 class="notification-title">
-                        Notifikasi
-                    </h1>
-
-                    <p class="notification-description">
-                        Informasi terbaru mengenai pendaftaran dan
-                        perkembangan magang Anda.
+            <div class="dt-hero-main nt-main">
+                <div>
+                    <span class="dt-kicker">Pusat Informasi</span>
+                    <h2 class="dt-name">
+                        @if($unreadCount > 0)
+                            Ada {{ $unreadCount }} pesan baru untukmu 🔔
+                        @else
+                            Semua notifikasi sudah dibaca ✨
+                        @endif
+                    </h2>
+                    <p class="ra-desc">
+                        Kabar terbaru tentang pendaftaran, penempatan divisi, surat balasan, dan sertifikat magangmu.
+                        Klik sebuah notifikasi untuk membaca pesannya secara lengkap.
                     </p>
 
+                    @if($unreadCount > 0)
+                        <form action="{{ route('mahasiswa.notifikasi.read.all') }}" method="POST" class="nt-form">
+                            @csrf
+                            @method('PUT')
+                            <button type="submit" class="pd-btn primary">
+                                Tandai Semua Sudah Dibaca
+                                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></b>
+                            </button>
+                        </form>
+                    @endif
                 </div>
 
-                <div class="notification-hero-status">
-                    <span class="notification-hero-status-dot"></span>
-                    Pusat informasi aktif
+                <div class="dv-stats">
+                    <div class="{{ $unreadCount > 0 ? 'hl' : '' }}"><strong>{{ $unreadCount }}</strong><span>Belum dibaca</span></div>
+                    <div><strong>{{ $sudahDibaca }}</strong><span>Sudah dibaca</span></div>
+                    <div><strong>{{ $totalNotif }}</strong><span>Total</span></div>
                 </div>
+            </div>
+        </section>
 
-            </section>
-        </div>
 
 
         {{-- =====================================================
@@ -1717,56 +1808,7 @@
              ACTION BAR
         ====================================================== --}}
 
-        @if($unreadCount > 0)
-
-            <div class="notification-action-bar">
-
-                <div class="notification-action-info">
-
-                    Anda memiliki
-                    <strong>{{ $unreadCount }}</strong>
-                    notifikasi yang belum dibaca.
-
-                </div>
-
-
-                <form
-                    action="{{ route('mahasiswa.notifikasi.read.all') }}"
-                    method="POST"
-                    style="margin:0;"
-                >
-
-                    @csrf
-
-                    @method('PUT')
-
-                    <button
-                        type="submit"
-                        class="notification-mark-all"
-                    >
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <path d="m5 12 4 4L19 6"/>
-
-                        </svg>
-
-                        Tandai Semua Sudah Dibaca
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        @endif
+        {{-- tombol "tandai semua" dipindah ke banner --}}
 
 
         {{-- =====================================================
@@ -1834,15 +1876,38 @@
                             $notification->type
                             === 'pendaftaran_baru';
 
+                        /* Warna & ikon mengikuti isi notifikasi */
+                        $teksNotif = strtolower($notification->title . ' ' . $notification->type . ' ' . \Illuminate\Support\Str::limit((string) $notification->message, 60));
+                        $tone = match (true) {
+                            str_contains($teksNotif, 'perbaikan') => 'warning',
+                            str_contains($teksNotif, 'ditolak') => 'danger',
+                            str_contains($teksNotif, 'diterima'),
+                            str_contains($teksNotif, 'selesai'),
+                            str_contains($teksNotif, 'sertifikat'),
+                            str_contains($teksNotif, 'surat_balasan'),
+                            str_contains($teksNotif, 'konfirmasi') => 'success',
+                            default => 'info',
+                        };
+                        $toneLabel = match ($tone) {
+                            'warning' => 'Perlu Perbaikan',
+                            'danger' => 'Ditolak',
+                            'success' => $notification->typeLabel(),
+                            default => $notification->typeLabel(),
+                        };
+
                     @endphp
 
 
                     <article
                         class="
                             notification-card
+                            tone-{{ $tone }}
                             {{ $isUnread ? 'unread' : '' }}
                         "
+                        data-read-url="{{ route('mahasiswa.notifikasi.read', $notification->id) }}"
+                        aria-expanded="false"
                     >
+
 
                         <div class="notification-card-inner">
 
@@ -1851,94 +1916,16 @@
                                  ICON
                             ================================================== --}}
 
-                            <div
-                                class="
-                                    notification-icon
-                                    {{
-                                        $isStatus
-                                            ? 'status'
-                                            : (
-                                                $isNew
-                                                    ? 'new'
-                                                    : 'info'
-                                            )
-                                    }}
-                                "
-                            >
-
-                                @if($isStatus)
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    >
-
-                                        <circle
-                                            cx="12"
-                                            cy="12"
-                                            r="8"
-                                        />
-
-                                        <path
-                                            d="m8.5 12 2.2 2.2 4.8-5"
-                                        />
-
-                                    </svg>
-
-
-                                @elseif($isNew)
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    >
-
-                                        <path d="M4 4h16v13H4z"/>
-
-                                        <path d="M8 21h8"/>
-
-                                        <path d="M12 17v4"/>
-
-                                        <path d="M8 8h8"/>
-
-                                        <path d="M8 12h5"/>
-
-                                    </svg>
-
-
+                            <div class="notification-icon tone-{{ $tone }}">
+                                @if($tone === 'warning')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+                                @elseif($tone === 'danger')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                                @elseif($tone === 'success')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg>
                                 @else
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    >
-
-                                        <circle
-                                            cx="12"
-                                            cy="12"
-                                            r="9"
-                                        />
-
-                                        <path d="M12 11v5"/>
-
-                                        <path d="M12 8h.01"/>
-
-                                    </svg>
-
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
                                 @endif
-
                             </div>
 
 
@@ -1979,27 +1966,15 @@
 
                                         <div class="notification-type-row">
 
-                                            @if($isStatus)
-
-                                                <span class="notification-type status">
-                                                    Status Pendaftaran
-                                                </span>
+                                            <span class="notification-type tone-{{ $tone }}">
+                                                {{ $toneLabel }}
+                                            </span>
 
 
-                                            @elseif($isNew)
-
-                                                <span class="notification-type new">
-                                                    Pendaftaran
-                                                </span>
-
-
-                                            @else
-
-                                                <span class="notification-type info">
-                                                    Informasi
-                                                </span>
-
-                                            @endif
+                                            {{-- SALURAN: WEBSITE / EMAIL / WHATSAPP --}}
+                                            <span class="notification-channel {{ $notification->channelClass() }}">
+                                                {{ $notification->channelLabel() }}
+                                            </span>
 
                                         </div>
 
@@ -2008,11 +1983,9 @@
 
                                     <div class="notification-time">
 
-                                        {{
-                                            $notification
-                                                ->created_at
-                                                ?->format('d/m/Y H:i')
-                                        }}
+                                        <span title="{{ $notification->waktuKirim()?->format('d/m/Y H:i') }}">
+                                            {{ $notification->waktuKirim()?->locale('id')->diffForHumans() }}
+                                        </span>
 
                                     </div>
 
@@ -2086,6 +2059,11 @@
 
 
                         </div>
+
+                                            {{-- tampil setelah kartu dibuka --}}
+                        <a href="{{ route('mahasiswa.notifikasi.buka', $notification) }}"
+                           class="notif-open-link"
+                           aria-label="Buka halaman terkait: {{ $notification->title }}">Buka halaman terkait →</a>
 
                     </article>
 

@@ -10,6 +10,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // ALTER ... MODIFY hanya berlaku di MySQL/MariaDB
+        if (!in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+            return;
+        }
+
         DB::statement("
             ALTER TABLE pendaftarans
             MODIFY COLUMN status ENUM(
@@ -29,6 +34,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (!in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+            return;
+        }
+
         /*
          * Jika ada data dengan status perlu_perbaikan,
          * ubah terlebih dahulu agar rollback tidak error.

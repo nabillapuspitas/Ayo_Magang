@@ -1,0 +1,667 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Division;
+use App\Models\Notification;
+use App\Models\Pendaftaran;
+use App\Models\User;
+use App\Notifications\ResetPasswordIndonesia;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification as NotificationFacade;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+/*
+|--------------------------------------------------------------------------
+| UJI PERBAIKAN WEBSITE MAGANG
+|--------------------------------------------------------------------------
+|
+| Jalankan: php artisan test --filter=PerbaikanWebsiteTest
+|
+*/
+
+class PerbaikanWebsiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake('public');
+        Storage::fake('local');
+        Mail::fake();
+    }
+
+    private function admin(): User
+    {
+        return User::factory()->create([
+            'role' => 'admin',
+            'name' => 'Admin Kominfo',
+        ]);
+    }
+
+    private function peserta(array $atribut = []): User
+    {
+        return User::factory()->create(array_merge([
+            'role' => 'mahasiswa',
+            'jenis_peserta' => 'mahasiswa',
+            'nim' => (string) fake()->unique()->numerify('L200######'),
+            'asal_instansi' => 'Universitas Muhammadiyah Surakarta',
+            'jenjang' => 'S1',
+            'jurusan' => 'S1 Informatika',
+            'semester' => 7,
+            'no_hp' => '081234567890',
+        ], $atribut));
+    }
+
+    private function divisi(array $atribut = []): Division
+    {
+        static $n = 0;
+        $n++;
+
+        return Division::create(array_merge([
+            'name' => 'Divisi ' . $n,
+            'slug' => 'divisi-' . $n,
+            'is_active' => true,
+            'kuota_penuh' => false,
+            'jurusan_terkait' => [],
+        ], $atribut));
+    }
+
+    private function kirimPendaftaran(User $peserta)
+    {
+        return $this->actingAs($peserta)->post(route('mahasiswa.pendaftaran.store'), [
+            'nim' => $peserta->nim,
+            'semester' => 7,
+            'no_hp' => $peserta->no_hp,
+            'surat_pengantar' => UploadedFile::fake()->create('surat.pdf', 100, 'application/pdf'),
+        ]);
+    }
+
+    /* ---------------------------------------------------------------
+     | No. 6 — penempatan otomatis sesuai jurusan
+     * --------------------------------------------------------------- */
+
+    public function test_peserta_ditempatkan_otomatis_sesuai_jurusan(): void
+    {
+        $this->divisi(['name' => 'Sekretariat', 'jurusan_terkait' => ['Administrasi']]);
+        $aptika = $this->divisi(['name' => 'Aplikasi Informatika', 'jurusan_terkait' => ['Informatika', 'Sistem Informasi']]);
+
+        $peserta = $this->peserta();
+
+        $this->kirimPendaftaran($peserta)->assertRedirect(route('mahasiswa.status'));
+
+        $pendaftaran = Pendaftaran::first();
+
+        $this->assertSame($aptika->id, $pendaftaran->division_id);
+        $this->assertSame('sistem', $pendaftaran->ditempatkan_oleh);
+        $this->assertSame(1, $pendaftaran->statusHistories()->count());
+    }
+
+    public function test_kuota_penuh_diserahkan_ke_sekretariat(): void
+    {
+        $this->divisi(['name' => 'Aplikasi Informatika', 'jurusan_terkait' => ['Informatika'], 'kuota_penuh' => true]);
+
+        $this->kirimPendaftaran($this->peserta())->assertRedirect(route('mahasiswa.status'));
+
+        $pendaftaran = Pendaftaran::first();
+
+        $this->assertNull($pendaftaran->division_id);
+        $this->assertNull($pendaftaran->ditempatkan_oleh);
+    }
+
+    public function test_pendaftaran_tetap_bisa_tanpa_divisi_sekretariat(): void
+    {
+        // dulu gagal bila divisi "Kesekretariatan" tidak ada
+        $this->kirimPendaftaran($this->peserta())->assertSessionHasNoErrors();
+
+        $this->assertSame(1, Pendaftaran::count());
+    }
+
+    public function test_admin_menetapkan_divisi_dan_status_diterima_mengirim_konfirmasi(): void
+    {
+        $admin = $this->admin();
+        $divisi = $this->divisi(['name' => 'Persandian']);
+        $peserta = $this->peserta(['jurusan' => 'Akuntansi']);
+
+        $this->kirimPendaftaran($peserta);
+        $pendaftaran = Pendaftaran::first();
+        $this->assertNull($pendaftaran->division_id);
+
+        // tidak bisa diterima sebelum divisi ditetapkan
+        $this->actingAs($admin)
+            ->put(route('admin.pendaftaran.status', $pendaftaran), [
+                'status' => 'diterima',
+                'catatan_admin' => 'Selamat',
+            ])
+            ->assertSessionHasErrors('status');
+
+        $this->actingAs($admin)
+            ->put(route('admin.pendaftaran.divisi', $pendaftaran), ['division_id' => $divisi->id])
+            ->assertSessionHas('success');
+
+        $pendaftaran->refresh();
+        $this->assertSame('sekretariat', $pendaftaran->ditempatkan_oleh);
+
+        $this->actingAs($admin)
+            ->put(route('admin.pendaftaran.status', $pendaftaran), [
+                'status' => 'diterima',
+                'catatan_admin' => 'Hadir hari Senin pukul 08.00',
+            ])
+            ->assertSessionHas('success');
+
+        $pendaftaran->refresh();
+
+        $this->assertSame('diterima', $pendaftaran->status);
+        $this->assertNotNull($pendaftaran->konfirmasi_terkirim_at);
+        Mail::assertSent(\App\Mail\PemberitahuanPeserta::class);
+
+        $kanal = Notification::where('user_id', $peserta->id)->pluck('channel')->all();
+        $this->assertContains('email', $kanal);
+        $this->assertContains('whatsapp', $kanal); // mode log
+        $this->assertContains('website', $kanal);
+
+        // riwayat: daftar, penetapan divisi, diterima
+        $this->assertSame(3, $pendaftaran->statusHistories()->count());
+    }
+
+    /* ---------------------------------------------------------------
+     | No. 3 & 4 — surat balasan dan sertifikat
+     * --------------------------------------------------------------- */
+
+    public function test_surat_balasan_dan_sertifikat(): void
+    {
+        $admin = $this->admin();
+        $peserta = $this->peserta();
+        $lain = $this->peserta();
+
+        $pendaftaran = Pendaftaran::create([
+            'user_id' => $peserta->id,
+            'division_id' => $this->divisi()->id,
+            'ditempatkan_oleh' => 'sistem',
+            'nim' => $peserta->nim,
+            'semester' => 7,
+            'no_hp' => $peserta->no_hp,
+            'surat_pengantar' => 'surat-pengantar/a.pdf',
+            'status' => 'diterima',
+        ]);
+
+        // sertifikat belum boleh (status belum selesai)
+        $this->actingAs($admin)
+            ->post(route('admin.pendaftaran.sertifikat', $pendaftaran), [
+                'sertifikat' => UploadedFile::fake()->create('s.pdf', 50, 'application/pdf'),
+            ])
+            ->assertSessionHas('error');
+
+        // bukan PDF ditolak
+        $this->actingAs($admin)
+            ->post(route('admin.pendaftaran.surat-balasan', $pendaftaran), [
+                'surat_balasan' => UploadedFile::fake()->create('s.docx', 50),
+            ])
+            ->assertSessionHasErrors('surat_balasan');
+
+        // lebih dari 5 MB ditolak
+        $this->actingAs($admin)
+            ->post(route('admin.pendaftaran.surat-balasan', $pendaftaran), [
+                'surat_balasan' => UploadedFile::fake()->create('besar.pdf', 6000, 'application/pdf'),
+            ])
+            ->assertSessionHasErrors('surat_balasan');
+
+        $this->actingAs($admin)
+            ->post(route('admin.pendaftaran.surat-balasan', $pendaftaran), [
+                'surat_balasan' => UploadedFile::fake()->create('balasan.pdf', 80, 'application/pdf'),
+            ])
+            ->assertSessionHas('success');
+
+        $pendaftaran->refresh();
+        Storage::disk('local')->assertExists($pendaftaran->surat_balasan);
+
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-balasan']))
+            ->assertOk();
+
+        $this->actingAs($lain)
+            ->get(route('mahasiswa.dokumen.unduh', [$pendaftaran, 'surat-balasan']))
+            ->assertForbidden();
+
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.dokumen.unduh', [$pendaftaran, 'sertifikat']))
+            ->assertNotFound();
+
+        $pendaftaran->update(['status' => 'selesai']);
+
+        $this->actingAs($admin)
+            ->post(route('admin.pendaftaran.sertifikat', $pendaftaran), [
+                'sertifikat' => UploadedFile::fake()->create('sertifikat.pdf', 80, 'application/pdf'),
+            ])
+            ->assertSessionHas('success');
+
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.dokumen.unduh', [$pendaftaran, 'sertifikat']))
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->get(route('admin.pendaftaran.dokumen', [$pendaftaran, 'sertifikat']))
+            ->assertOk();
+
+        Mail::assertSent(\App\Mail\PemberitahuanPeserta::class, 2);
+    }
+
+    /* ---------------------------------------------------------------
+     | No. 5 — kuota divisi
+     * --------------------------------------------------------------- */
+
+    public function test_admin_menandai_kuota_dan_jurusan_divisi(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->post(route('admin.divisi.store'), [
+                'name' => 'Statistik',
+                'is_active' => 1,
+                'jurusan_terkait' => "Statistika, Matematika\nSains Data",
+            ])
+            ->assertRedirect(route('admin.divisi'));
+
+        $divisi = Division::where('name', 'Statistik')->first();
+        $this->assertSame(['Statistika', 'Matematika', 'Sains Data'], $divisi->jurusan_terkait);
+        $this->assertFalse($divisi->kuota_penuh);
+
+        $this->actingAs($admin)->put(route('admin.divisi.kuota', $divisi));
+        $this->assertTrue($divisi->fresh()->kuota_penuh);
+    }
+
+    /* ---------------------------------------------------------------
+     | No. 8 — lupa password
+     * --------------------------------------------------------------- */
+
+    public function test_lupa_password_dan_reset(): void
+    {
+        NotificationFacade::fake();
+
+        $peserta = $this->peserta(['email' => 'nabilla@example.com']);
+
+        $this->get(route('password.request'))->assertOk();
+
+        $this->post(route('password.email'), ['email' => 'nabilla@example.com'])
+            ->assertSessionHas('status');
+
+        // email tidak terdaftar: pesan sama, tidak membocorkan
+        $this->post(route('password.email'), ['email' => 'tidakada@example.com'])
+            ->assertSessionHas('status');
+
+        NotificationFacade::assertSentTo($peserta, ResetPasswordIndonesia::class);
+
+        $token = Password::createToken($peserta);
+
+        $this->get(route('password.reset', ['token' => $token, 'email' => $peserta->email]))->assertOk();
+
+        $this->post(route('password.update'), [
+            'token' => $token,
+            'email' => $peserta->email,
+            'password' => 'passwordBaru123',
+            'password_confirmation' => 'passwordBaru123',
+        ])->assertRedirect(route('login'));
+
+        $this->post(route('login.post'), [
+            'email' => $peserta->email,
+            'password' => 'passwordBaru123',
+        ])->assertRedirect(route('mahasiswa.dashboard'));
+    }
+
+    /* ---------------------------------------------------------------
+     | Registrasi — NIM unik & nomor WhatsApp wajib
+     * --------------------------------------------------------------- */
+
+    public function test_registrasi_menolak_nim_ganda(): void
+    {
+        $this->peserta(['nim' => 'L200210001']);
+
+        $this->post(route('register.post'), [
+            'name' => 'Akun Kedua',
+            'email' => 'kedua@example.com',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+            'jenis_peserta' => 'mahasiswa',
+            'asal_instansi' => 'UMS',
+            'jurusan' => 'Informatika',
+            'no_hp' => '081234567890',
+            'nim' => 'L200210001',
+            'jenjang' => 'S1',
+            'semester' => 5,
+        ])->assertSessionHasErrors('nim');
+
+        $this->post(route('register.post'), [
+            'name' => 'Akun Ketiga',
+            'email' => 'ketiga@example.com',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+            'jenis_peserta' => 'mahasiswa',
+            'asal_instansi' => 'UMS',
+            'jurusan' => 'Informatika',
+            'nim' => 'L200210099',
+            'jenjang' => 'S1',
+            'semester' => 5,
+        ])->assertSessionHasErrors('no_hp');
+    }
+
+    /* ---------------------------------------------------------------
+     | No. 10 — kelola akun
+     * --------------------------------------------------------------- */
+
+    public function test_kelola_akun(): void
+    {
+        $admin = $this->admin();
+        $uji = $this->peserta(['name' => 'Akun Uji Coba']);
+
+        $this->actingAs($admin)->get(route('admin.akun'))->assertOk()->assertSee('Akun Uji Coba');
+
+        $this->actingAs($admin)->post(route('admin.akun.store'), [
+            'name' => 'Admin Baru',
+            'email' => 'adminbaru@example.com',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ])->assertRedirect(route('admin.akun'));
+
+        $this->assertTrue(User::where('email', 'adminbaru@example.com')->first()->isAdmin());
+
+        $this->actingAs($admin)->delete(route('admin.akun.destroy', $uji))->assertSessionHas('success');
+        $this->assertModelMissing($uji);
+
+        $this->actingAs($admin)->delete(route('admin.akun.destroy', $admin))->assertSessionHas('error');
+        $this->assertModelExists($admin);
+    }
+
+    /* ---------------------------------------------------------------
+     | No. 9 — laporan & ekspor
+     * --------------------------------------------------------------- */
+
+    public function test_laporan_filter_dan_ekspor(): void
+    {
+        $admin = $this->admin();
+        $divisi = $this->divisi(['jurusan_terkait' => ['Informatika']]);
+        $this->kirimPendaftaran($this->peserta());
+
+        $this->actingAs($admin)
+            ->get(route('admin.laporan', ['division_id' => $divisi->id, 'status' => 'verifikasi']))
+            ->assertOk()
+            ->assertSee('Rekap per Divisi');
+
+        $pdf = $this->actingAs($admin)->get(route('admin.laporan.pdf', ['status' => 'verifikasi']));
+        $excel = $this->actingAs($admin)->get(route('admin.laporan.excel'));
+
+        if (class_exists(\Dompdf\Dompdf::class)) {
+            $pdf->assertOk()->assertHeader('content-type', 'application/pdf');
+        } else {
+            $pdf->assertSessionHas('error');
+        }
+
+        if (class_exists(\PhpOffice\PhpSpreadsheet\Spreadsheet::class)) {
+            $excel->assertOk();
+            $this->assertStringContainsString('spreadsheetml', $excel->headers->get('content-type'));
+        } else {
+            $excel->assertSessionHas('error');
+        }
+    }
+
+    public function test_notifikasi_live_untuk_popup(): void
+    {
+        $peserta = $this->peserta();
+
+        $lama = Notification::create([
+            'user_id' => $peserta->id, 'type' => 'pendaftaran_status',
+            'title' => 'Lama', 'message' => 'Pesan lama', 'channel' => 'website',
+        ]);
+
+        $this->actingAs($peserta)->getJson(route('notifikasi.live'))
+            ->assertOk()
+            ->assertJson(['unread' => 1, 'latest_id' => $lama->id]);
+
+        Notification::create([
+            'user_id' => $peserta->id, 'type' => 'pendaftaran_status',
+            'title' => 'Status Pendaftaran: Diterima', 'message' => 'Selamat!', 'channel' => 'website',
+        ]);
+
+        // catatan email/WA tidak ikut muncul sebagai pop-up
+        Notification::create([
+            'user_id' => $peserta->id, 'type' => 'konfirmasi_penerimaan',
+            'title' => 'Dikirim ke WA', 'message' => 'x', 'channel' => 'whatsapp', 'read_at' => now(),
+        ]);
+
+        $this->actingAs($peserta)->getJson(route('notifikasi.live', ['after' => $lama->id]))
+            ->assertOk()
+            ->assertJsonPath('unread', 2)
+            ->assertJsonCount(1, 'items')
+            ->assertJsonPath('items.0.title', 'Status Pendaftaran: Diterima');
+
+        $this->getJson(route('notifikasi.live'))->assertOk();
+        auth()->logout();
+        $this->getJson(route('notifikasi.live'))->assertUnauthorized();
+    }
+
+    public function test_klik_notifikasi_langsung_terbaca_dan_diarahkan(): void
+    {
+        $peserta = $this->peserta();
+        $lain = $this->peserta();
+
+        $n = Notification::create([
+            'user_id' => $peserta->id, 'type' => 'pendaftaran_status',
+            'title' => 'Status', 'message' => 'Diterima', 'channel' => 'website',
+            'related_type' => Pendaftaran::class, 'related_id' => 1,
+        ]);
+
+        $this->actingAs($lain)->get(route('mahasiswa.notifikasi.buka', $n))->assertForbidden();
+        $this->assertNull($n->fresh()->read_at);
+
+        $this->actingAs($peserta)->get(route('mahasiswa.notifikasi.buka', $n))
+            ->assertRedirect(route('mahasiswa.status'));
+        $this->assertNotNull($n->fresh()->read_at);
+
+        $admin = $this->admin();
+        $na = Notification::create([
+            'user_id' => $admin->id, 'type' => 'pendaftaran_baru',
+            'title' => 'Baru', 'message' => 'x', 'channel' => 'website',
+        ]);
+        $this->actingAs($admin)->get(route('admin.notifikasi.buka', $na))
+            ->assertRedirect(route('admin.notifikasi'));
+        $this->assertNotNull($na->fresh()->read_at);
+
+        $this->actingAs($admin)->get(route('admin.notifikasi'))
+            ->assertOk()
+            ->assertSee(route('admin.notifikasi.buka', $na), false);
+    }
+
+    public function test_surat_pengantar_bisa_dibuka_tanpa_storage_link(): void
+    {
+        $this->divisi();
+        $peserta = $this->peserta();
+        $this->kirimPendaftaran($peserta)->assertSessionHasNoErrors();
+        $p = Pendaftaran::firstOrFail();
+
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.dokumen.unduh', [$p, 'surat-pengantar']))
+            ->assertOk();
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.pendaftaran.dokumen', [$p, 'surat-pengantar']))
+            ->assertOk();
+
+        $this->actingAs($this->peserta())
+            ->get(route('mahasiswa.dokumen.unduh', [$p, 'surat-pengantar']))
+            ->assertForbidden();
+
+        // berkas selain PDF ditolak sesuai rancangan
+        $baru = $this->peserta();
+        $this->actingAs($baru)->post(route('mahasiswa.pendaftaran.store'), [
+            'nim' => $baru->nim, 'semester' => 7, 'no_hp' => $baru->no_hp,
+            'surat_pengantar' => UploadedFile::fake()->create('surat.zip', 100, 'application/zip'),
+        ])->assertSessionHasErrors('surat_pengantar');
+    }
+
+    public function test_jurusan_terkait_divisi_terisi_otomatis(): void
+    {
+        $ti = Division::create(['name' => 'Bidang Teknologi Informasi & Persandian', 'slug' => 'ti', 'is_active' => true]);
+        $egov = Division::create(['name' => 'Bidang Sistem Informasi, E-Government & Statistik', 'slug' => 'egov', 'is_active' => true]);
+        $ikp = Division::create(['name' => 'Bidang Pengelolaan Informasi dan Komunikasi Publik', 'slug' => 'ikp', 'is_active' => true]);
+        $sek = Division::create(['name' => 'Sekretariat', 'slug' => 'sek', 'is_active' => true]);
+        $manual = Division::create(['name' => 'Sekretariat Lama', 'slug' => 'sek-2', 'is_active' => true, 'jurusan_terkait' => ['Hukum']]);
+
+        (include database_path('migrations/2026_12_15_000001_isi_jurusan_terkait_divisi.php'))->up();
+
+        $this->assertTrue($egov->fresh()->cocokDenganJurusan('S1 Teknik Informatika'));
+        $this->assertTrue($egov->fresh()->cocokDenganJurusan('Statistika'));
+        $this->assertTrue($ti->fresh()->cocokDenganJurusan('Teknik Komputer dan Jaringan'));
+        $this->assertFalse($ti->fresh()->cocokDenganJurusan('S1 Teknik Informatika'));
+        $this->assertTrue($ikp->fresh()->cocokDenganJurusan('Ilmu Komunikasi'));
+        $this->assertFalse($ikp->fresh()->cocokDenganJurusan('Teknik Telekomunikasi'));
+        $this->assertTrue($sek->fresh()->cocokDenganJurusan('Administrasi Perkantoran'));
+        $this->assertSame(['Hukum'], $manual->fresh()->daftarJurusan());
+    }
+
+    public function test_alumni_dari_pendaftaran_selesai_atau_manual(): void
+    {
+        $admin = $this->admin();
+        $divisi = $this->divisi();
+        $peserta = $this->peserta(['name' => 'Alumni Baru']);
+        $this->kirimPendaftaran($peserta);
+        $p = Pendaftaran::firstOrFail();
+
+        // belum selesai -> ditolak
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id, 'is_active' => 1])
+            ->assertSessionHasErrors('pendaftaran_id');
+
+        $p->update(['status' => 'selesai']);
+
+        $this->actingAs($admin)->get(route('admin.alumni.create'))->assertOk()->assertSee('Alumni Baru');
+
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id, 'is_active' => 1])
+            ->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('alumnis', ['pendaftaran_id' => $p->id, 'nama' => 'Alumni Baru']);
+
+        // tidak boleh dobel
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id])
+            ->assertSessionHasErrors('pendaftaran_id');
+
+        // alumni lama manual
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['nama' => 'Alumni 2019', 'division_id' => $divisi->id, 'is_active' => 1])
+            ->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('alumnis', ['nama' => 'Alumni 2019', 'division_id' => $divisi->id, 'pendaftaran_id' => null]);
+
+        // tanpa keduanya -> error
+        $this->actingAs($admin)->post(route('admin.alumni.store'), [])->assertSessionHasErrors('nama');
+    }
+
+    public function test_halaman_error_ramah(): void
+    {
+        $this->get('/halaman-yang-tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
+    }
+
+    public function test_template_pdf_laporan_bisa_dirender(): void
+    {
+        $this->kirimPendaftaran($this->peserta());
+
+        $html = view('admin.laporan-pdf', [
+            'pendaftarans' => Pendaftaran::with(['user', 'division'])->get(),
+            'totalPendaftaran' => 1,
+            'totalVerifikasi' => 1,
+            'totalPerbaikan' => 0,
+            'totalDiterima' => 0,
+            'totalSelesai' => 0,
+            'totalDitolak' => 0,
+            'totalMahasiswa' => 1,
+            'totalSiswaSmk' => 0,
+            'rekapDivisi' => collect([[
+                'name' => 'Belum ditempatkan', 'total' => 1, 'verifikasi' => 1,
+                'perbaikan' => 0, 'diterima' => 0, 'selesai' => 0, 'ditolak' => 0,
+            ]]),
+            'keteranganFilter' => 'Semua data',
+            'dicetakOleh' => 'Admin',
+            'dicetakPada' => now(),
+        ])->render();
+
+        $this->assertStringContainsString('LAPORAN PENDAFTARAN MAGANG', $html);
+        $this->assertStringContainsString('Belum ditempatkan', $html);
+    }
+
+    /* ---------------------------------------------------------------
+     | Semua halaman tetap bisa dibuka
+     * --------------------------------------------------------------- */
+
+    public function test_halaman_utama_bisa_dibuka(): void
+    {
+        $admin = $this->admin();
+        $divisi = $this->divisi(['jurusan_terkait' => ['Informatika'], 'kuota_penuh' => true]);
+        $peserta = $this->peserta();
+
+        $pendaftaran = Pendaftaran::create([
+            'user_id' => $peserta->id,
+            'division_id' => null,
+            'nim' => $peserta->nim,
+            'semester' => 7,
+            'no_hp' => $peserta->no_hp,
+            'surat_pengantar' => 'surat-pengantar/a.pdf',
+            'status' => 'verifikasi',
+        ]);
+        $pendaftaran->catatRiwayat(null, 'verifikasi', 'Uji', $peserta->id);
+
+        foreach (['home', 'login', 'register', 'password.request'] as $route) {
+            $this->get(route($route))->assertOk();
+        }
+
+        $this->get(route('home'))
+            ->assertSee('Kuota Penuh')
+            ->assertSee('Lihat Detail Divisi')
+            ->assertSee('Penempatan Divisi')
+            ->assertDontSee('Sedang Magang');
+
+        // detail divisi untuk pengunjung (tanpa login)
+        $this->get(route('divisi.publik', $divisi))
+            ->assertOk()
+            ->assertSee($divisi->name)
+            ->assertSee('Informatika')
+            ->assertSee('Daftar Magang Sekarang');
+
+        $nonaktif = $this->divisi(['is_active' => false]);
+        $this->get(route('divisi.publik', $nonaktif))->assertNotFound();
+
+        foreach ([
+            route('admin.dashboard'),
+            route('admin.divisi'),
+            route('admin.pendaftaran'),
+            route('admin.pendaftaran', ['division_id' => 'belum', 'q' => 'ums']),
+            route('admin.pendaftaran.detail', $pendaftaran),
+            route('admin.laporan'),
+            route('admin.akun'),
+            route('admin.notifikasi'),
+            route('admin.alumni.index'),
+        ] as $url) {
+            $this->actingAs($admin)->get($url)->assertOk();
+        }
+
+        $this->actingAs($admin)
+            ->get(route('admin.pendaftaran.detail', $pendaftaran))
+            ->assertSee('Tetapkan Divisi (Sekretariat)')
+            ->assertSee('Riwayat Status');
+
+        foreach ([
+            route('mahasiswa.dashboard'),
+            route('mahasiswa.divisi'),
+            route('mahasiswa.divisi.detail', $divisi),
+            route('mahasiswa.pendaftaran'),
+            route('mahasiswa.status'),
+            route('mahasiswa.notifikasi'),
+            route('mahasiswa.profile'),
+        ] as $url) {
+            $this->actingAs($peserta)->get($url)->assertOk();
+        }
+
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.status'))
+            ->assertSee('Menunggu Sekretariat');
+    }
+}

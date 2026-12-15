@@ -475,4 +475,38 @@ class User extends Authenticatable implements MustVerifyEmail
                 $this->no_hp,
         ];
     }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | KELOLA AKUN
+    |--------------------------------------------------------------------------
+    */
+
+    public function roleLabel(): string
+    {
+        if ($this->isAdmin()) {
+            return 'Admin';
+        }
+
+        return $this->jenisPesertaLabel();
+    }
+
+    /**
+     * Nomor WhatsApp dalam format internasional (62xxxxxxxx).
+     */
+    public function nomorWhatsApp(): ?string
+    {
+        return \App\Services\WhatsAppService::formatNomor($this->no_hp);
+    }
+
+    /**
+     * Email reset password dalam Bahasa Indonesia.
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(
+            new \App\Notifications\ResetPasswordIndonesia($token)
+        );
+    }
 }

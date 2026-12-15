@@ -37,7 +37,7 @@
             'class' => 'waiting',
         ],
 
-        'perbaikan' => [
+        'perlu_perbaikan' => [
             'label' => 'Perlu Perbaikan',
             'class' => 'revision',
         ],
@@ -98,8 +98,8 @@
     gap: 7px;
     margin-bottom: 7px;
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -116,8 +116,8 @@
     margin: 0;
     color: #26364f;
     font-size: clamp(25px, 3vw, 32px);
-    font-weight: 900;
-    letter-spacing: -.03em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .laporan-description {
@@ -138,9 +138,9 @@
 }
 
 .laporan-date-label {
-    color: #94a3b8;
-    font-size: 9px;
-    font-weight: 800;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
@@ -149,7 +149,7 @@
     margin-top: 5px;
     color: #334155;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 
@@ -169,12 +169,12 @@
     margin: 0;
     color: #334155;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .laporan-section-description {
     margin: 5px 0 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
 }
 
@@ -209,6 +209,7 @@
     border-radius: 50%;
     opacity: .55;
     content: "";
+    display: none;
 }
 
 .laporan-stat-card.total::after {
@@ -224,7 +225,7 @@
 }
 
 .laporan-stat-card.completed::after {
-    background: #e0e7ff;
+    background: #DBEAFE;
 }
 
 .laporan-stat-icon {
@@ -235,7 +236,7 @@
     justify-content: center;
     border-radius: 10px;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .total .laporan-stat-icon {
@@ -254,8 +255,8 @@
 }
 
 .completed .laporan-stat-icon {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .laporan-stat-label {
@@ -269,14 +270,14 @@
     margin-top: 3px;
     color: #26364f;
     font-size: 27px;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1;
 }
 
 .laporan-stat-description {
     margin-top: 9px;
-    color: #94a3b8;
-    font-size: 10px;
+    color: #64748B;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -314,8 +315,8 @@
 }
 
 .laporan-peserta-icon.smk {
-    background: #f5f3ff;
-    color: #7c3aed;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .laporan-peserta-content {
@@ -332,7 +333,7 @@
     margin-top: 4px;
     color: #26364f;
     font-size: 21px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .laporan-peserta-percent {
@@ -341,8 +342,8 @@
     border-radius: 999px;
     background: #f8fafc;
     color: #64748b;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     text-align: center;
 }
 
@@ -372,12 +373,12 @@
     margin: 0;
     color: #334155;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .laporan-card-description {
     margin: 5px 0 0;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 11px;
 }
 
@@ -386,8 +387,8 @@
     border-radius: 999px;
     background: #eff6ff;
     color: #2563eb;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -410,8 +411,8 @@
     padding: 12px 14px;
     border-bottom: 1px solid #edf1f5;
     color: #64748b;
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .05em;
     text-align: left;
     text-transform: uppercase;
@@ -435,14 +436,14 @@
 
 .laporan-name {
     color: #334155;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .laporan-email {
     display: block;
     margin-top: 3px;
-    color: #94a3b8;
-    font-size: 10px;
+    color: #64748B;
+    font-size: 12px;
 }
 
 .laporan-peserta-badge {
@@ -451,8 +452,8 @@
     border-radius: 999px;
     background: #f1f5f9;
     color: #475569;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .laporan-status-badge {
@@ -460,8 +461,8 @@
     align-items: center;
     padding: 6px 10px;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .laporan-status-badge.waiting {
@@ -480,8 +481,8 @@
 }
 
 .laporan-status-badge.completed {
-    background: #eef2ff;
-    color: #4338ca;
+    background: #EFF6FF;
+    color: #0F3D7A;
 }
 
 .laporan-status-badge.rejected {
@@ -491,7 +492,7 @@
 
 .laporan-empty {
     padding: 45px 20px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 13px;
     text-align: center;
 }
@@ -503,8 +504,8 @@
 
 .laporan-footer {
     margin-top: 25px;
-    color: #94a3b8;
-    font-size: 10px;
+    color: #64748B;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -546,12 +547,103 @@
 
 }
 
+
+/* =========================================================
+   PERBAIKAN NO. 9: FILTER & EKSPOR
+========================================================= */
+
+.laporan-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 18px;
+}
+
+.laporan-filter-field {
+    flex: 1 1 160px;
+}
+
+.laporan-filter-field label {
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.laporan-filter-field input,
+.laporan-filter-field select {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #d7e0ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #334155;
+    font-family: var(--ds-font);
+    font-size: 12px;
+}
+
+.laporan-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.laporan-btn {
+    height: 38px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: var(--ds-font);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.laporan-btn.primary { background: #2563eb; color: #ffffff; }
+.laporan-btn.light { background: #ffffff; border-color: #d7e0ea; color: #475569; }
+.laporan-btn.pdf { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.laporan-btn.excel { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+
+.laporan-flash {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.laporan-flash.error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+.laporan-flash.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+
+.laporan-filter-info {
+    padding: 0 18px 14px;
+    color: #64748b;
+    font-size: 11px;
+}
+
 </style>
 
 
 <div class="laporan-page">
 
     <div class="laporan-container">
+
+        @include('partials.panel-banner', [
+            'kicker' => 'Laporan Pendaftaran',
+            'judul' => 'Rekap & arsip program magang',
+            'deskripsi' => 'Saring berdasarkan periode, divisi, dan status, lalu ekspor ke PDF atau Excel untuk arsip dinas.',
+            'aksi' => [
+                ['label' => 'Ekspor PDF', 'url' => route('admin.laporan.pdf', array_filter($filters ?? [])), 'utama' => true, 'ikon' => 'unduh'],
+                ['label' => 'Ekspor Excel', 'url' => route('admin.laporan.excel', array_filter($filters ?? [])), 'ikon' => 'unduh'],
+            ],
+        ])
 
 
         {{-- =====================================================
@@ -595,6 +687,119 @@
 
 
         {{-- =====================================================
+             FILTER & EKSPOR (PERBAIKAN NO. 9)
+        ====================================================== --}}
+
+        @if(session('error'))
+            <div class="laporan-flash error">{{ session('error') }}</div>
+        @endif
+
+        @if($errors->any())
+            <div class="laporan-flash error">{{ $errors->first() }}</div>
+        @endif
+
+        <section class="laporan-section">
+
+            <div class="laporan-card">
+
+                <div class="laporan-card-header">
+                    <div>
+                        <h2 class="laporan-card-title">
+                            Filter &amp; Ekspor Laporan
+                        </h2>
+                        <p class="laporan-card-description">
+                            Pilih periode, divisi, dan status, lalu ekspor ke PDF atau Excel untuk arsip dinas.
+                        </p>
+                    </div>
+                </div>
+
+                <form
+                    method="GET"
+                    action="{{ route('admin.laporan') }}"
+                    class="laporan-filter"
+                    id="laporanFilter"
+                >
+
+                    <div class="laporan-filter-field">
+                        <label for="tanggal_mulai">Dari Tanggal</label>
+                        <input type="date" id="tanggal_mulai" name="tanggal_mulai" value="{{ $filters['tanggal_mulai'] ?? '' }}">
+                    </div>
+
+                    <div class="laporan-filter-field">
+                        <label for="tanggal_akhir">Sampai Tanggal</label>
+                        <input type="date" id="tanggal_akhir" name="tanggal_akhir" value="{{ $filters['tanggal_akhir'] ?? '' }}">
+                    </div>
+
+                    <div class="laporan-filter-field">
+                        <label for="division_id">Divisi</label>
+                        <select id="division_id" name="division_id">
+                            <option value="">Semua divisi</option>
+                            <option value="belum" @selected(($filters['division_id'] ?? '') === 'belum')>Belum ditempatkan</option>
+                            @foreach($divisions as $divisi)
+                                <option value="{{ $divisi->id }}" @selected((string) ($filters['division_id'] ?? '') === (string) $divisi->id)>
+                                    {{ $divisi->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="laporan-filter-field">
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="">Semua status</option>
+                            @foreach([
+                                'verifikasi' => 'Menunggu Verifikasi',
+                                'perlu_perbaikan' => 'Perlu Perbaikan',
+                                'diterima' => 'Diterima',
+                                'selesai' => 'Selesai',
+                                'ditolak' => 'Ditolak',
+                            ] as $value => $label)
+                                <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="laporan-filter-actions">
+
+                        <button type="submit" class="laporan-btn primary">
+                            Tampilkan
+                        </button>
+
+                        @if(array_filter($filters ?? []))
+                            <a href="{{ route('admin.laporan') }}" class="laporan-btn light">
+                                Reset
+                            </a>
+                        @endif
+
+                        <a
+                            href="{{ route('admin.laporan.pdf', array_filter($filters ?? [])) }}"
+                            class="laporan-btn pdf"
+                        >
+                            Ekspor PDF
+                        </a>
+
+                        <a
+                            href="{{ route('admin.laporan.excel', array_filter($filters ?? [])) }}"
+                            class="laporan-btn excel"
+                        >
+                            Ekspor Excel
+                        </a>
+
+                    </div>
+
+                </form>
+
+                <div class="laporan-filter-info">
+                    Data yang ditampilkan dan diekspor: <strong>{{ $keteranganFilter }}</strong>.
+                    Tekan <em>Tampilkan</em> dulu bila filter baru diubah, agar ekspor memakai filter tersebut.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {{-- =====================================================
              STATISTIK UTAMA
         ====================================================== --}}
 
@@ -607,9 +812,7 @@
 
                 <div class="laporan-stat-card total">
 
-                    <div class="laporan-stat-icon">
-                        ▣
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Total Pendaftaran
@@ -630,9 +833,7 @@
 
                 <div class="laporan-stat-card process">
 
-                    <div class="laporan-stat-icon">
-                        ◷
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Sedang Diproses
@@ -653,9 +854,7 @@
 
                 <div class="laporan-stat-card active">
 
-                    <div class="laporan-stat-icon">
-                        ✓
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Sedang Magang
@@ -676,9 +875,7 @@
 
                 <div class="laporan-stat-card completed">
 
-                    <div class="laporan-stat-icon">
-                        ✓
-                    </div>
+                    <div class="laporan-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div>
 
                     <div class="laporan-stat-label">
                         Magang Selesai
@@ -726,9 +923,7 @@
 
                 <div class="laporan-peserta-card">
 
-                    <div class="laporan-peserta-icon">
-                        🎓
-                    </div>
+                    <div class="laporan-peserta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/><path d="M22 8v6"/></svg></div>
 
                     <div class="laporan-peserta-content">
 
@@ -753,9 +948,7 @@
 
                 <div class="laporan-peserta-card">
 
-                    <div class="laporan-peserta-icon smk">
-                        ♙
-                    </div>
+                    <div class="laporan-peserta-icon smk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19.5A2 2 0 0 1 6 21h12"/><path d="M9 7h6"/></svg></div>
 
                     <div class="laporan-peserta-content">
 
@@ -782,6 +975,64 @@
 
 
         {{-- =====================================================
+             REKAP PER DIVISI (PERBAIKAN NO. 9)
+        ====================================================== --}}
+
+        <section class="laporan-section">
+
+            <div class="laporan-card">
+
+                <div class="laporan-card-header">
+                    <div>
+                        <h2 class="laporan-card-title">
+                            Rekap per Divisi
+                        </h2>
+                        <p class="laporan-card-description">
+                            Jumlah pendaftaran setiap divisi berdasarkan status.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="laporan-table-wrapper">
+
+                    <table class="laporan-table">
+
+                        <thead>
+                            <tr>
+                                <th>Divisi</th>
+                                <th>Total</th>
+                                <th>Verifikasi</th>
+                                <th>Perlu Perbaikan</th>
+                                <th>Diterima</th>
+                                <th>Selesai</th>
+                                <th>Ditolak</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach($rekapDivisi as $item)
+                                <tr>
+                                    <td><strong>{{ $item['name'] }}</strong></td>
+                                    <td>{{ $item['total'] }}</td>
+                                    <td>{{ $item['verifikasi'] }}</td>
+                                    <td>{{ $item['perbaikan'] }}</td>
+                                    <td>{{ $item['diterima'] }}</td>
+                                    <td>{{ $item['selesai'] }}</td>
+                                    <td>{{ $item['ditolak'] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {{-- =====================================================
              RIWAYAT PENDAFTARAN
         ====================================================== --}}
 
@@ -799,7 +1050,7 @@
                         </h2>
 
                         <p class="laporan-card-description">
-                            Seluruh data pengajuan magang yang tercatat melalui Sekretariat.
+                            Data pengajuan magang sesuai filter yang dipilih.
                         </p>
 
                     </div>
