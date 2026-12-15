@@ -298,8 +298,10 @@
     .dark .lp-oc-icon, .glass .lp-oc-icon { background: rgba(255, 255, 255, .16); color: #FFFFFF; }
 
     .lp-oc-img {
-        height: 92px;
-        margin: -16px -16px 12px;
+        position: relative;
+        height: 104px;
+        margin: -16px -16px 0;
+        overflow: hidden;
         background: linear-gradient(135deg, #DBEAFE, #EFF6FF);
         display: grid;
         place-items: center;
@@ -308,7 +310,50 @@
         font-weight: 700;
     }
 
-    .lp-oc-img img { width: 100%; height: 100%; object-fit: cover; }
+    .lp-oc-img img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center 35%;
+    }
+
+    /* kartu divisi: foto di atas, label + nama rapi di bawah */
+    .lp-orbit-card.divisi { display: flex; flex-direction: column; }
+
+    .lp-oc-divisi-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-top: 10px;
+        min-height: 0;
+    }
+
+    .lp-oc-chip {
+        align-self: flex-start;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        color: #1D4ED8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    .lp-oc-divisi-nama {
+        margin: 6px 0 0;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #0F172A;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
 
     .lp-oc-pill {
         display: inline-flex;
@@ -489,7 +534,7 @@
         </div>
 
         @foreach($kartuDivisi as $d)
-            <div class="lp-orbit-card">
+            <div class="lp-orbit-card divisi">
                 <div class="lp-oc-img">
                     @if($d->image)
                         <img src="{{ asset('storage/' . $d->image) }}" alt="" draggable="false">
@@ -497,8 +542,10 @@
                         {{ mb_strtoupper(mb_substr(trim(preg_replace('/^Bidang\s+/i', '', $d->name)), 0, 1)) }}
                     @endif
                 </div>
-                <span class="lp-oc-kicker">Divisi</span>
-                <p class="lp-oc-title" style="margin-top:4px">{{ \Illuminate\Support\Str::limit($d->name, 48) }}</p>
+                <div class="lp-oc-divisi-body">
+                    <span class="lp-oc-chip">{{ preg_match('/^Bidang\s/i', $d->name) ? 'Bidang' : 'Divisi' }}</span>
+                    <p class="lp-oc-divisi-nama" title="{{ $d->name }}">{{ trim(preg_replace('/^Bidang\s+/i', '', $d->name)) }}</p>
+                </div>
             </div>
 
             @if($loop->index === 0)
