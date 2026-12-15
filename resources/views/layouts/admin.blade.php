@@ -367,6 +367,24 @@
                 <span class="nav-label">Pengaturan Sistem</span>
             </a>
         </div>
+
+        {{-- RIWAYAT AKTIVITAS (khusus Super Admin) --}}
+        <div class="nav-item">
+            <a
+                href="{{ route('admin.riwayat') }}"
+                class="nav-link {{ request()->routeIs('admin.riwayat*') ? 'active' : '' }}"
+                aria-current="{{ request()->routeIs('admin.riwayat*') ? 'page' : 'false' }}"
+            >
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </span>
+                <span class="nav-label">Riwayat Aktivitas</span>
+            </a>
+        </div>
         @endif
 
     </div>

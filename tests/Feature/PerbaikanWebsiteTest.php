@@ -396,6 +396,57 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertModelExists($super);
     }
 
+    public function test_akun_saya_dan_riwayat_aktivitas(): void
+    {
+        $super = $this->superAdmin();
+        $admin = $this->admin();
+        $peserta = $this->peserta(['name' => 'Peserta Dicatat']);
+
+        // semua pengelola bisa ganti password sendiri
+        $this->actingAs($admin)->get(route('admin.akun-saya'))->assertOk()->assertSee('Ganti Password');
+        $this->actingAs($admin)->put(route('admin.akun-saya.password'), [
+            'current_password' => 'salah123', 'password' => 'BaruSekali123', 'password_confirmation' => 'BaruSekali123',
+        ])->assertSessionHasErrors('current_password');
+        $this->actingAs($admin)->put(route('admin.akun-saya.password'), [
+            'current_password' => 'password', 'password' => 'BaruSekali123', 'password_confirmation' => 'BaruSekali123',
+        ])->assertSessionHas('success');
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('BaruSekali123', $admin->fresh()->password));
+
+        // riwayat hanya super admin
+        $this->actingAs($admin)->get(route('admin.riwayat'))->assertForbidden();
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertDontSee('href="' . route('admin.riwayat') . '"', false);
+
+        // aksi berhasil tercatat, aksi gagal tidak
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $peserta))->assertSessionHas('success');
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $super))->assertSessionHas('error');
+
+        $this->assertDatabaseHas('log_aktivitas', [
+            'user_id' => $super->id, 'kategori' => 'akun', 'aksi' => 'Menghapus akun', 'objek' => 'Peserta Dicatat',
+        ]);
+        $this->assertDatabaseHas('log_aktivitas', ['user_id' => $admin->id, 'aksi' => 'Mengganti password sendiri']);
+        $this->assertSame(2, \App\Models\LogAktivitas::count());
+
+        $this->actingAs($super)->get(route('admin.riwayat'))->assertOk()
+            ->assertSee('Menghapus akun')->assertSee('Peserta Dicatat');
+        $this->actingAs($super)->get(route('admin.riwayat', ['kategori' => 'pengaturan']))->assertOk()
+            ->assertDontSee('Peserta Dicatat');
+    }
+
+    public function test_seeder_admin_tidak_memakai_password_bawaan(): void
+    {
+        $this->seed(\Database\Seeders\AdminSeeder::class);
+
+        $akun = User::where('email', 'admin@diskominfo.grobogan.go.id')->first();
+        $this->assertTrue($akun->isSuperAdmin());
+        $this->assertFalse(\Illuminate\Support\Facades\Hash::check('admin123', $akun->password));
+        $this->assertFalse(\Illuminate\Support\Facades\Hash::check('admin12345', $akun->password));
+
+        // dijalankan ulang tidak mengubah password
+        $akun->forceFill(['password' => 'PasswordStaf99'])->save();
+        $this->seed(\Database\Seeders\AdminSeeder::class);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('PasswordStaf99', $akun->fresh()->password));
+    }
+
     public function test_pengaturan_sistem_dan_reset_password(): void
     {
         $super = $this->superAdmin();
@@ -480,7 +531,7 @@ class PerbaikanWebsiteTest extends TestCase
         $peserta = $this->peserta();
 
         // Admin biasa tetap bisa kerja di panel, tapi tidak bisa kelola akun.
-        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()->assertDontSee(route('admin.akun'));
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()->assertDontSee('href="' . route('admin.akun') . '"', false);
         $this->actingAs($admin)->get(route('admin.akun'))->assertForbidden();
         $this->actingAs($admin)->post(route('admin.akun.store'), [
             'name' => 'X', 'email' => 'x@example.com',

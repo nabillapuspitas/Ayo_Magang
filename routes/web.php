@@ -50,6 +50,8 @@ use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\AkunSayaController;
+use App\Http\Controllers\Admin\RiwayatAktivitasController;
 
 
 /*
@@ -533,6 +535,7 @@ Route::middleware([
 Route::middleware([
     'auth',
     'admin',
+    'catat.aktivitas',
 ])
     ->prefix('admin')
     ->group(function () {
@@ -858,6 +861,15 @@ Route::middleware([
         |--------------------------------------------------------------------------
         */
 
+        /*
+        | AKUN SAYA — semua pengelola bisa mengganti password sendiri
+        */
+        Route::get('/akun-saya', [AkunSayaController::class, 'index'])
+            ->name('admin.akun-saya');
+
+        Route::put('/akun-saya/password', [AkunSayaController::class, 'updatePassword'])
+            ->name('admin.akun-saya.password');
+
         Route::middleware('superadmin')->group(function () {
 
             Route::get('/akun', [AkunController::class, 'index'])
@@ -880,6 +892,9 @@ Route::middleware([
 
             Route::put('/pengaturan', [PengaturanController::class, 'update'])
                 ->name('admin.pengaturan.update');
+
+            Route::get('/riwayat-aktivitas', [RiwayatAktivitasController::class, 'index'])
+                ->name('admin.riwayat');
         });
 
     });

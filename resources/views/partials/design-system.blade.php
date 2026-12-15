@@ -1249,6 +1249,10 @@ body:has(.app-shell),
     grid-template-columns: minmax(0, 1fr) 300px !important;
 }
 
+@media (max-width: 1100px) {
+    .akun-grid { grid-template-columns: 1fr !important; }
+}
+
 .hero-image-frame:has(.hero-empty-art)::before,
 .hero-image-frame:has(.hero-empty-art)::after {
     display: none !important;

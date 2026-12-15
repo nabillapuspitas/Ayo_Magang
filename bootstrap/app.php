@@ -24,6 +24,7 @@ return Application::configure(
             // yang boleh mengakses area admin.
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'superadmin' => \App\Http\Middleware\SuperAdminMiddleware::class,
+            'catat.aktivitas' => \App\Http\Middleware\CatatAktivitasAdmin::class,
 
             // Hanya user dengan role mahasiswa
             // yang boleh mengakses area mahasiswa.
