@@ -33,7 +33,9 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // dimatikan: file privat (surat balasan, sertifikat, surat pengantar)
+            // sudah dibuka lewat route berotorisasi, dan alamat /storage dipakai disk public
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

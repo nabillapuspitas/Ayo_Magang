@@ -561,6 +561,16 @@ class PerbaikanWebsiteTest extends TestCase
         $this->get('/halaman-yang-tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
     }
 
+    public function test_gambar_publik_tampil_walau_storage_link_belum_ada(): void
+    {
+        Storage::disk('public')->put('divisions/contoh.jpg', 'gambar');
+        Storage::disk('public')->put('surat-pengantar/rahasia.pdf', 'pdf');
+
+        $this->get('/storage/divisions/contoh.jpg')->assertOk();
+        $this->get('/storage/surat-pengantar/rahasia.pdf')->assertNotFound();
+        $this->get('/storage/divisions/../surat-pengantar/rahasia.pdf')->assertNotFound();
+    }
+
     public function test_template_pdf_laporan_bisa_dirender(): void
     {
         $this->kirimPendaftaran($this->peserta());
