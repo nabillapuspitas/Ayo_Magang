@@ -2,8 +2,13 @@
     GAYA PANEL ADMIN & PESERTA — diselaraskan dengan landing page.
     Dimuat di akhir layouts/app agar menimpa gaya bawaan tiap halaman.
 --}}
-@include('partials.peserta-dashboard-style')
+@php $bagian = $bagian ?? 'semua'; @endphp
 
+@if($bagian !== 'skrip')
+@include('partials.peserta-dashboard-style')
+@endif
+
+@if($bagian !== 'skrip')
 <style>
     /* =====================================================
        HERO DASHBOARD ADMIN: daftar "perlu tindakan"
@@ -1257,7 +1262,9 @@
         .sidebar .nav-link { transition: none !important; }
     }
 </style>
+@endif
 
+@if($bagian !== 'gaya')
 <script>
 /* Kartu notifikasi ala WhatsApp: klik = buka pesan lengkap & tandai dibaca. */
 (function () {
@@ -1323,7 +1330,9 @@
     });
 })();
 </script>
+@endif
 
+@if($bagian !== 'skrip')
 <style>
     /* pesan ukuran/format file langsung di bawah kolom unggah */
     .upload-hint-error {
@@ -1342,7 +1351,9 @@
     }
     @keyframes btnSpin { to { transform: rotate(360deg); } }
 </style>
+@endif
 
+@if($bagian !== 'gaya')
 <script>
 /* ---------------------------------------------------------------
    Rancangan 6.6: pesan bila file melebihi batas & tampilan memuat
@@ -1408,3 +1419,4 @@
     });
 })();
 </script>
+@endif

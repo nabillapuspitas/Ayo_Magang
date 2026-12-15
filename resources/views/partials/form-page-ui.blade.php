@@ -14,31 +14,6 @@
         'kembaliLabel' => 'Informasi Alumni',
     ])
 --}}
-<section class="fp-hero">
-    <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="fp-hero-photo" aria-hidden="true">
-    <span class="fp-hero-tint" aria-hidden="true"></span>
-    <span class="pd-cloud a"></span>
-
-    <div class="fp-hero-inner">
-        <a href="{{ $kembali }}" class="fp-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            {{ $kembaliLabel }}
-        </a>
-
-        <span class="fp-kicker">{{ $kicker }}</span>
-        <h2 class="fp-title">{{ $judul }}</h2>
-        <p class="fp-desc">{{ $deskripsi }}</p>
-    </div>
-
-    <div class="fp-hero-meter" aria-hidden="true">
-        <div class="pd-ring" id="fpRing" style="--p: 0"><span id="fpRingText">0%</span></div>
-        <div>
-            <strong id="fpMeterTitle">Mulai mengisi</strong>
-            <small>Kolom wajib terisi</small>
-        </div>
-    </div>
-</section>
-
 <style>
     /* ---------- tata letak ---------- */
     .alumni-form-page {
@@ -418,6 +393,32 @@
         .fp-actions-note { display: none; }
     }
 </style>
+
+<section class="fp-hero">
+    <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="fp-hero-photo" aria-hidden="true">
+    <span class="fp-hero-tint" aria-hidden="true"></span>
+    <span class="pd-cloud a"></span>
+
+    <div class="fp-hero-inner">
+        <a href="{{ $kembali }}" class="fp-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            {{ $kembaliLabel }}
+        </a>
+
+        <span class="fp-kicker">{{ $kicker }}</span>
+        <h2 class="fp-title">{{ $judul }}</h2>
+        <p class="fp-desc">{{ $deskripsi }}</p>
+    </div>
+
+    <div class="fp-hero-meter" aria-hidden="true">
+        <div class="pd-ring" id="fpRing" style="--p: 0"><span id="fpRingText">0%</span></div>
+        <div>
+            <strong id="fpMeterTitle">Mulai mengisi</strong>
+            <small>Kolom wajib terisi</small>
+        </div>
+    </div>
+</section>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

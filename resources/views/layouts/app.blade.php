@@ -30,6 +30,8 @@
     {{-- Styling utama seluruh halaman dipusatkan di resources/css/app.css. --}}
     {{-- Design system Ayo Magang (Gambar 15) --}}
     @include('partials.design-system')
+    {{-- gaya panel dimuat di <head> agar tidak ada kedipan tampilan saat pindah halaman --}}
+    @include('partials.panel-polish', ['bagian' => 'gaya'])
 
     @stack('styles')
 </head>
@@ -1159,7 +1161,7 @@
 
 @stack('scripts')
 
-@include('partials.panel-polish')
+@include('partials.panel-polish', ['bagian' => 'skrip'])
 @include('partials.notifikasi-live')
 
 </body>
