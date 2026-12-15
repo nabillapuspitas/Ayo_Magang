@@ -200,6 +200,61 @@
             linear-gradient(180deg, #0B3A78 0%, #1756C2 40%, #3B82F6 72%, #93C5FD 100%);
     }
 
+    /* kartu foto gedung kantor */
+    .lp2-card-photo {
+        min-height: 480px;
+        color: #FFFFFF;
+        background: #0B3A78;
+    }
+
+    .lp2-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 55% 50%;
+        transform: scale(1.02);
+        transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .lp2-card-photo:hover .lp2-photo { transform: scale(1.08); }
+
+    .lp2-card-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgba(11, 31, 63, .45) 0%, transparent 30%),
+            linear-gradient(0deg, rgba(11, 31, 63, .55) 0%, transparent 45%);
+        pointer-events: none;
+    }
+
+    .lp2-card-photo .lp2-card-top,
+    .lp2-card-photo .lp2-float { z-index: 2; }
+
+    .lp2-photo-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px 7px 8px;
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .16);
+        backdrop-filter: blur(10px);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .lp2-photo-tag svg {
+        width: 26px;
+        height: 26px;
+        padding: 5px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        color: #1D4ED8;
+    }
+
     .lp2-logo {
         font-size: 15px;
         font-weight: 700;
@@ -261,6 +316,7 @@
     .lp2-card-white { background: #FFFFFF; color: #0F172A; border: 1px solid #E6EBF3; }
 
     .lp2-card-accent .lp2-big { color: #1D4ED8; }
+    .lp2-card-navy .lp2-big { color: #FFFFFF !important; }
 
     .lp2-avatars {
         display: flex;
@@ -955,7 +1011,7 @@
     ====================================================== */
     @media (max-width: 1024px) {
         .lp2-bento { grid-template-columns: 1fr 1fr; }
-        .lp2-span-rows { grid-row: span 1; grid-column: 1 / -1; min-height: 420px; }
+        .lp2-span-rows { grid-row: span 1; grid-column: 1 / -1; min-height: 380px; }
         .lp2-steps { grid-template-columns: 1fr 1fr; }
         .lp2-steps-line { display: none; }
         .lp2-head-split { grid-template-columns: 1fr; gap: 16px; }
