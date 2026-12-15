@@ -1072,6 +1072,58 @@
         .st-actions { justify-content: flex-start; max-width: none; }
     }
 
+    /* =====================================================
+       NOTIFIKASI & PROFIL (PESERTA)
+    ====================================================== */
+    .notification-page, .profile-page { background: transparent !important; }
+    .nt-main { align-items: center !important; margin-top: 4px !important; }
+    .nt-form { margin: 20px 0 0; }
+    .notification-page:has(.nt-hero) :is(.notification-breadcrumb, nav.notification-breadcrumb) { display: none !important; }
+
+    .pf-main { align-items: center !important; margin-top: 0 !important; }
+    .pf-meter { width: 330px; flex: none; animation: none !important; }
+    .pf-missing { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .pf-missing span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .95); color: #B45309; font-size: 12px; font-weight: 600; }
+    /* avatar & nama sudah tampil di banner */
+    .profile-page:has(.pf-hero) .profile-summary-top { display: none !important; }
+    .pf-ok { margin: 12px 0 0; color: rgba(255, 255, 255, .8); font-size: 13px; }
+
+    /* kartu ringkasan profil di kiri & formulir */
+    .profile-page .profile-summary,
+    .profile-page .profile-form-card {
+        border: 1px solid #E6EBF3 !important;
+        border-radius: 24px !important;
+        box-shadow: none !important;
+        overflow: hidden;
+    }
+
+    .profile-page .profile-summary-top {
+        background:
+            radial-gradient(120% 90% at 100% 100%, rgba(59, 130, 246, .35), transparent 60%),
+            linear-gradient(160deg, #0B1F3F, #0F3D7A) !important;
+    }
+
+    .profile-page .profile-section {
+        border-radius: 20px !important;
+    }
+
+    .profile-page :is(.profile-control, select) {
+        border-color: #E2E8F0 !important;
+        border-radius: 14px !important;
+        background-color: #F8FAFC !important;
+    }
+
+    .profile-page :is(.profile-control, select):focus {
+        background-color: #FFFFFF !important;
+        border-color: #2563EB !important;
+    }
+
+    .profile-page :is(button, a)[class*="profile-"][class*="btn"], .profile-page button[type="submit"] { border-radius: 999px !important; }
+
+    @media (max-width: 1100px) {
+        .pf-meter { width: 100%; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }

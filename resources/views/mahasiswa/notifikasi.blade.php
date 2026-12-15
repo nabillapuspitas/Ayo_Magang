@@ -1720,39 +1720,53 @@
         </nav>
 
         {{-- =====================================================
-             PREMIUM INTERACTIVE HERO
-             UI ONLY — tidak mengubah backend / route / flow
+             BANNER NOTIFIKASI — selaras dashboard
         ====================================================== --}}
-        <div class="notification-hero-wrap">
-            <section class="notification-hero" data-notification-hero>
+        @php
+            $totalNotif = $notifications->count();
+            $sudahDibaca = $totalNotif - $unreadCount;
+        @endphp
 
-                <span class="notification-hero-shine" aria-hidden="true"></span>
+        <section class="dt-hero nt-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-                <div class="notification-hero-content">
-
-                    <div class="notification-eyebrow">
-                        <span class="notification-eyebrow-dot"></span>
-                        Portal Magang Diskominfo
-                    </div>
-
-                    <h1 class="notification-title">
-                        Notifikasi
-                    </h1>
-
-                    <p class="notification-description">
-                        Informasi terbaru mengenai pendaftaran dan
-                        perkembangan magang Anda.
+            <div class="dt-hero-main nt-main">
+                <div>
+                    <span class="dt-kicker">Pusat Informasi</span>
+                    <h2 class="dt-name">
+                        @if($unreadCount > 0)
+                            Ada {{ $unreadCount }} pesan baru untukmu 🔔
+                        @else
+                            Semua notifikasi sudah dibaca ✨
+                        @endif
+                    </h2>
+                    <p class="ra-desc">
+                        Kabar terbaru tentang pendaftaran, penempatan divisi, surat balasan, dan sertifikat magangmu.
+                        Klik sebuah notifikasi untuk membaca pesannya secara lengkap.
                     </p>
 
+                    @if($unreadCount > 0)
+                        <form action="{{ route('mahasiswa.notifikasi.read.all') }}" method="POST" class="nt-form">
+                            @csrf
+                            @method('PUT')
+                            <button type="submit" class="pd-btn primary">
+                                Tandai Semua Sudah Dibaca
+                                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></b>
+                            </button>
+                        </form>
+                    @endif
                 </div>
 
-                <div class="notification-hero-status">
-                    <span class="notification-hero-status-dot"></span>
-                    Pusat informasi aktif
+                <div class="dv-stats">
+                    <div class="{{ $unreadCount > 0 ? 'hl' : '' }}"><strong>{{ $unreadCount }}</strong><span>Belum dibaca</span></div>
+                    <div><strong>{{ $sudahDibaca }}</strong><span>Sudah dibaca</span></div>
+                    <div><strong>{{ $totalNotif }}</strong><span>Total</span></div>
                 </div>
+            </div>
+        </section>
 
-            </section>
-        </div>
 
 
         {{-- =====================================================
@@ -1794,56 +1808,7 @@
              ACTION BAR
         ====================================================== --}}
 
-        @if($unreadCount > 0)
-
-            <div class="notification-action-bar">
-
-                <div class="notification-action-info">
-
-                    Anda memiliki
-                    <strong>{{ $unreadCount }}</strong>
-                    notifikasi yang belum dibaca.
-
-                </div>
-
-
-                <form
-                    action="{{ route('mahasiswa.notifikasi.read.all') }}"
-                    method="POST"
-                    style="margin:0;"
-                >
-
-                    @csrf
-
-                    @method('PUT')
-
-                    <button
-                        type="submit"
-                        class="notification-mark-all"
-                    >
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-
-                            <path d="m5 12 4 4L19 6"/>
-
-                        </svg>
-
-                        Tandai Semua Sudah Dibaca
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        @endif
+        {{-- tombol "tandai semua" dipindah ke banner --}}
 
 
         {{-- =====================================================

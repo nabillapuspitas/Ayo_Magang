@@ -1695,59 +1695,76 @@ select.profile-control {
 
 
         {{-- =====================================================
-             BREADCRUMB + HERO
-             Komposisi disesuaikan dengan halaman Pendaftaran Magang
+             BANNER PROFIL — selaras dashboard
         ====================================================== --}}
+        @php
+            $smk = $user->isSiswaSMK();
+            $kolomProfil = $smk
+                ? ['name', 'email', 'no_hp', 'nisn', 'asal_instansi', 'jurusan', 'kelas', 'foto_profil']
+                : ['name', 'email', 'no_hp', 'nim', 'asal_instansi', 'jenjang', 'jurusan', 'semester', 'foto_profil'];
+            $labelKolom = [
+                'no_hp' => 'Nomor HP/WhatsApp', 'nisn' => 'NISN', 'nim' => 'NIM', 'asal_instansi' => $smk ? 'Asal sekolah' : 'Asal perguruan tinggi',
+                'jurusan' => 'Jurusan', 'kelas' => 'Kelas', 'jenjang' => 'Jenjang', 'semester' => 'Semester', 'foto_profil' => 'Foto profil',
+                'name' => 'Nama', 'email' => 'Email',
+            ];
+            $kosong = collect($kolomProfil)->filter(fn ($k) => blank($user->{$k}));
+            $persenProfil = (int) round(((count($kolomProfil) - $kosong->count()) / count($kolomProfil)) * 100);
+        @endphp
 
-        <nav class="profile-breadcrumb" aria-label="Breadcrumb">
+        <section class="dt-hero pf-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-            <a
-                href="{{ route('mahasiswa.dashboard') }}"
-                class="profile-breadcrumb-link"
-            >
-                Dashboard
-            </a>
-
-            <span
-                class="profile-breadcrumb-separator"
-                aria-hidden="true"
-            ></span>
-
-            <span class="profile-breadcrumb-current">
-                Profil
-            </span>
-
-        </nav>
-
-
-        <header class="profile-hero" id="profileHero">
-
-            <div class="profile-hero-content">
-
-                <div class="profile-eyebrow">
-                    <span class="profile-eyebrow-dot"></span>
-                    PORTAL MAGANG DISKOMINFO
+            <div class="dt-hero-main pf-main">
+                <div class="dt-person">
+                    <div class="dt-avatar">
+                        @if($user->foto_profil)
+                            <img src="{{ asset('storage/' . $user->foto_profil) }}" alt="">
+                        @else
+                            {{ mb_strtoupper(mb_substr($user->name ?? 'P', 0, 1)) }}
+                        @endif
+                    </div>
+                    <div>
+                        <span class="dt-kicker">Profil {{ $smk ? 'Siswa SMK' : 'Mahasiswa' }}</span>
+                        <h2 class="dt-name">{{ $user->name }}</h2>
+                        <div class="dt-chips">
+                            <span>{{ $user->email }}</span>
+                            @if($smk ? $user->nisn : $user->nim)
+                                <span>{{ $smk ? 'NISN ' . $user->nisn : 'NIM ' . $user->nim }}</span>
+                            @endif
+                            @if($user->asal_instansi)
+                                <span>{{ \Illuminate\Support\Str::limit($user->asal_instansi, 36) }}</span>
+                            @endif
+                            @if($user->jurusan)
+                                <span>{{ $user->jurusan }}</span>
+                            @endif
+                        </div>
+                    </div>
                 </div>
 
-                <h1 class="profile-title">
-                    Profil
-                    {{ $user->isSiswaSMK() ? 'Siswa' : 'Mahasiswa' }}
-                </h1>
-
-                <p class="profile-description">
-                    Kelola informasi pribadi dan data pendidikan Anda
-                    agar informasi pendaftaran magang tetap lengkap,
-                    akurat, dan mudah diperbarui.
-                </p>
-
+                <div class="pd-progress pf-meter">
+                    <div class="pd-progress-head">
+                        <div>
+                            <span class="pd-progress-kicker">Kelengkapan Profil</span>
+                            <strong>{{ $persenProfil === 100 ? 'Profil sudah lengkap' : $kosong->count() . ' data belum diisi' }}</strong>
+                        </div>
+                        <div class="pd-ring" style="--p: {{ $persenProfil }}"><span>{{ $persenProfil }}%</span></div>
+                    </div>
+                    @if($kosong->count())
+                        <div class="pf-missing">
+                            @foreach($kosong->take(4) as $k)
+                                <span>{{ $labelKolom[$k] ?? $k }}</span>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="pf-ok">Data ini dipakai otomatis saat kamu mendaftar magang.</p>
+                    @endif
+                </div>
             </div>
+        </section>
 
-            <div
-                class="profile-hero-decoration"
-                aria-hidden="true"
-            ></div>
 
-        </header>
 
 
 
