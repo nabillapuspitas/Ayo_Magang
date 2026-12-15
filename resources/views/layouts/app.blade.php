@@ -1159,6 +1159,7 @@
 
 @stack('scripts')
 
+@include('partials.panel-polish')
 @include('partials.notifikasi-live')
 
 </body>

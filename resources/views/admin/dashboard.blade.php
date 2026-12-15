@@ -777,76 +777,81 @@
 
 
     {{-- =====================================================
-         HEADER
+         HERO — panel langit + foto kantor (selaras landing)
     ====================================================== --}}
+    @php
+        $jam = now()->hour;
+        $sapaan = $jam < 11 ? 'Selamat pagi' : ($jam < 15 ? 'Selamat siang' : ($jam < 18 ? 'Selamat sore' : 'Selamat malam'));
+        $namaDepan = \Illuminate\Support\Str::of($user->name)->explode(' ')->first();
+        $kuotaPenuh = $statusKuota->filter(fn ($d) => $d->isKuotaPenuh())->count();
+        $perluTindakan = $pendaftaranVerifikasi + $pendaftaranPerluPerbaikan;
+        $persenDiproses = $totalPendaftaran > 0
+            ? (int) round((($totalPendaftaran - $perluTindakan) / $totalPendaftaran) * 100)
+            : 100;
+        $tugas = [
+            ['label' => 'Menunggu verifikasi', 'jumlah' => $pendaftaranVerifikasi, 'url' => route('admin.pendaftaran', ['status' => 'verifikasi'])],
+            ['label' => 'Perlu perbaikan', 'jumlah' => $pendaftaranPerluPerbaikan, 'url' => route('admin.pendaftaran', ['status' => 'perlu_perbaikan'])],
+            ['label' => 'Menunggu penempatan Sekretariat', 'jumlah' => $menungguPenempatan, 'url' => route('admin.pendaftaran', ['division_id' => 'belum'])],
+            ['label' => 'Divisi kuota penuh', 'jumlah' => $kuotaPenuh, 'url' => route('admin.divisi')],
+        ];
+    @endphp
 
-    <div class="dashboard-header">
+    <section class="pd-hero">
+        <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="pd-hero-photo" aria-hidden="true">
+        <span class="pd-hero-tint" aria-hidden="true"></span>
+        <span class="pd-cloud a"></span>
+        <span class="pd-cloud b"></span>
 
-        <div>
+        <div class="pd-hero-grid">
+            <div class="pd-hero-main">
+                <span class="pd-hero-badge"><i></i>Panel Administrator · Sistem Aktif</span>
 
-            <div class="dashboard-eyebrow">
+                <h1 class="pd-hero-title">
+                    {{ $sapaan }}, <em>{{ $namaDepan }}</em> 👋
+                </h1>
 
-                <span class="dashboard-eyebrow-dot"></span>
-
-                Sistem Aktif
-
-            </div>
-
-            <h1 class="dashboard-title">
-                Dashboard
-            </h1>
-
-            <p class="dashboard-description">
-                Kelola dan pantau aktivitas program magang
-                Diskominfo Kabupaten Grobogan.
-            </p>
-
-        </div>
-
-
-        <a
-            href="{{ route('admin.pendaftaran') }}"
-            class="dashboard-action"
-        >
-            Kelola Pendaftaran
-        </a>
-
-    </div>
-
-
-    {{-- =====================================================
-         WELCOME
-    ====================================================== --}}
-
-    <div class="welcome-card">
-
-        <div class="welcome-card-inner">
-
-            <div>
-
-                <div class="welcome-label">
-                    Selamat Datang Kembali
-                </div>
-
-                <h2 class="welcome-title">
-                    Halo, {{ $user->name }}
-                </h2>
-
-                <p class="welcome-text">
-                    Anda masuk sebagai administrator Portal Magang
-                    Diskominfo Kabupaten Grobogan.
+                <p class="pd-hero-desc">
+                    Kelola dan pantau aktivitas program magang Diskominfo Kabupaten Grobogan
+                    dari satu tempat.
                 </p>
 
+                <div class="pd-hero-actions">
+                    <a href="{{ route('admin.pendaftaran') }}" class="pd-btn primary">
+                        Kelola Pendaftaran
+                        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b>
+                    </a>
+                    <a href="{{ route('admin.laporan') }}" class="pd-btn ghost">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                        Lihat Laporan
+                    </a>
+                </div>
             </div>
 
+            <div class="pd-progress">
+                <div class="pd-progress-head">
+                    <div>
+                        <span class="pd-progress-kicker">Perlu Tindakan</span>
+                        <strong>{{ $perluTindakan }} pendaftaran menunggu</strong>
+                    </div>
+                    <div class="pd-ring" style="--p: {{ $persenDiproses }}" title="Pendaftaran yang sudah diproses">
+                        <span>{{ $persenDiproses }}%</span>
+                    </div>
+                </div>
 
-            <div class="welcome-profile ds-welcome-art">
-                @include('partials.ilustrasi-magang')
+                <ul class="pd-tasks">
+                    @foreach($tugas as $t)
+                        <li>
+                            <a href="{{ $t['url'] }}" class="{{ $t['jumlah'] > 0 ? 'ada' : '' }}">
+                                <span class="pd-task-num">{{ $t['jumlah'] }}</span>
+                                {{ $t['label'] }}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-
         </div>
-
-    </div>
+    </section>
 
 
     {{-- =====================================================

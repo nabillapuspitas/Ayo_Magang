@@ -10,7 +10,6 @@
     <div class="md-container">
 
 
-        @include('partials.peserta-dashboard-style')
 
         {{-- =====================================================
              HERO — panel langit + foto kantor, sama seperti landing
