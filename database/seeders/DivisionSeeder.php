@@ -193,5 +193,8 @@ class DivisionSeeder extends Seeder
 
         // isi jurusan terkait setiap divisi (dipakai untuk penempatan otomatis)
         (include database_path('migrations/2026_12_15_000001_isi_jurusan_terkait_divisi.php'))->up();
+
+        // pasang foto kegiatan setiap divisi
+        (include database_path('migrations/2026_12_15_000002_pasang_gambar_divisi.php'))->up();
     }
 }
