@@ -78,7 +78,7 @@
        kartu 1: biru gelap · kartu 2: biru muda · sisanya: putih
     ====================================================== */
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > * {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > * {
         position: relative;
         overflow: hidden;
         border-radius: 22px !important;
@@ -89,20 +89,20 @@
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:hover {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:hover {
         transform: translateY(-4px) !important;
         box-shadow: 0 22px 44px -26px rgba(15, 61, 122, .45) !important;
     }
 
     /* hilangkan garis warna/aksen bawaan di tepi kartu */
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *::before {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *::before {
         display: none !important;
     }
 
     /* kartu 1: biru gelap */
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:first-child {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:first-child {
         border-color: transparent !important;
         background:
             radial-gradient(120% 90% at 100% 100%, rgba(59, 130, 246, .35), transparent 60%),
@@ -111,29 +111,29 @@
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:first-child *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:first-child *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline) {
         color: #FFFFFF !important;
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:first-child :is([class*="label"], [class*="note"], [class*="description"], [class*="helper"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:first-child :is([class*="label"], [class*="note"], [class*="description"], [class*="helper"]) {
         color: rgba(255, 255, 255, .72) !important;
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:first-child :is([class*="icon"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:first-child :is([class*="icon"]) {
         background: rgba(255, 255, 255, .14) !important;
         border: 1px solid rgba(255, 255, 255, .22) !important;
         color: #FFFFFF !important;
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:first-child :is([class*="icon"]) svg {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:first-child :is([class*="icon"]) svg {
         stroke: #FFFFFF !important;
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:first-child :is([class*="badge"], [class*="pill"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:first-child :is([class*="badge"], [class*="pill"]) {
         background: rgba(255, 255, 255, .16) !important;
         color: #FFFFFF !important;
         border-color: transparent !important;
@@ -141,30 +141,30 @@
 
     /* kartu 2: biru muda */
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:nth-child(2) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:nth-child(2) {
         border-color: transparent !important;
         background: linear-gradient(150deg, #DBEAFE, #BFDBFE) !important;
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:nth-child(2) :is([class*="icon"], [class*="badge"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:nth-child(2) :is([class*="icon"], [class*="badge"]) {
         background: #FFFFFF !important;
     }
 
     /* angka besar lebih tegas */
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) :is([class*="number"], [class*="value"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) :is([class*="number"], [class*="value"]) {
         letter-spacing: -.03em !important;
     }
 
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > *:not(:first-child) :is([class$="number"], [class$="value"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > *:not(:first-child) :is([class$="number"], [class$="value"]) {
         color: #1D4ED8 !important;
     }
 
     /* ikon kartu: bulat */
     :is(.stats-grid, .division-stats, .alumni-summary-grid, .laporan-stat-grid,
-        .akun-stats, .notification-summary, .status-summary) > * :is([class$="-icon"], [class*="-icon "], [class$="icon-premium"]) {
+        .akun-stats, .notification-summary, .status-summary, .detail-quick-grid) > * :is([class$="-icon"], [class*="-icon "], [class$="icon-premium"]) {
         border-radius: 50% !important;
     }
 
@@ -967,6 +967,73 @@
 
     @media (max-width: 640px) {
         .ra-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================
+       INFORMASI DIVISI (PESERTA): banner + kartu ala landing
+    ====================================================== */
+    .division-page { background: transparent !important; }
+    .division-page :is(.division-info, .division-hero, .division-breadcrumb, .division-section-header) { display: none !important; }
+
+    .dv-hero-main { align-items: center !important; margin-top: 4px !important; }
+
+    .dv-stats { display: flex; gap: 10px; flex: none; }
+
+    .dv-stats div {
+        min-width: 104px;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, .24);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .1);
+        backdrop-filter: blur(10px);
+    }
+
+    .dv-stats div.hl { background: #FFFFFF; color: #0F3D7A; border-color: transparent; }
+    .dv-stats strong { display: block; font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+    .dv-stats span { display: block; margin-top: 6px; font-size: 12px; opacity: .8; }
+
+    .dv-me {
+        display: flex; align-items: center; gap: 12px;
+        margin-top: 20px; padding: 12px 16px 12px 12px;
+        border: 1px solid rgba(255, 255, 255, .22);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .1);
+        backdrop-filter: blur(10px);
+        font-size: 13.5px; line-height: 1.5;
+    }
+
+    .dv-me-icon {
+        width: 34px; height: 34px; flex: none;
+        display: grid; place-items: center;
+        border-radius: 50%; background: #FFFFFF; color: #1D4ED8;
+    }
+
+    .dv-me-icon svg { width: 17px; height: 17px; }
+
+    .dv-grid { margin-bottom: 26px; }
+    .dv-grid .lp2-div-card { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+    .dv-grid .lp2-div-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -28px rgba(15, 61, 122, .45); }
+    .dv-grid .lp2-div-card.is-match { border-color: #93C5FD; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
+
+    .dv-match {
+        position: absolute; z-index: 2; right: 12px; top: 12px;
+        padding: 5px 11px; border-radius: 999px;
+        background: #1D4ED8; color: #FFFFFF;
+        font-size: 12px; font-weight: 600;
+        box-shadow: 0 8px 18px -8px rgba(29, 78, 216, .8);
+    }
+
+    /* detail divisi */
+    .dd-hero { padding-bottom: 28px; }
+    .dd-body { margin-top: 26px; max-width: 760px; }
+    .dd-title { font-size: clamp(24px, 3vw, 34px) !important; line-height: 1.2 !important; }
+    .dd-chip.ok { background: #FFFFFF !important; color: #1D4ED8; font-weight: 700 !important; border-color: transparent !important; }
+    .dd-hero .pd-hero-actions { margin-top: 22px; }
+    .detail-page:has(.dd-hero) .detail-topbar { display: none !important; }
+
+    @media (max-width: 900px) {
+        .dv-stats { width: 100%; }
+        .dv-stats div { flex: 1; min-width: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {

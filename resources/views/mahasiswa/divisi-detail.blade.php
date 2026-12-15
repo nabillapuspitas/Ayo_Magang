@@ -1703,144 +1703,56 @@
 
 
         {{-- =====================================================
-             TOP BAR
+             BANNER DIVISI — selaras landing & dashboard
         ====================================================== --}}
+        @php
+            $sesuaiJurusan = $user?->jurusan && $division->cocokDenganJurusan($user->jurusan);
+        @endphp
 
-        <div class="detail-topbar">
+        <section class="dt-hero dd-hero">
+            <img src="{{ $division->image ? asset('storage/' . $division->image) : asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-            <a
-                href="{{ route('mahasiswa.divisi') }}"
-                class="detail-back"
-            >
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M19 12H5"/>
-                    <path d="m12 19-7-7 7-7"/>
-                </svg>
-
-                Kembali ke Informasi Divisi
-
-            </a>
-
-
-            <div class="detail-available {{ $division->isKuotaPenuh() ? 'kuota-penuh' : '' }}">
-
-                <span class="detail-available-dot"></span>
-
-                {{ $division->kuotaLabel() }}
-
+            <div class="dt-hero-top">
+                <a href="{{ route('mahasiswa.divisi') }}" class="fp-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Kembali ke Informasi Divisi
+                </a>
+                <span class="dt-status-pill {{ $division->isKuotaPenuh() ? 'bad' : 'ok' }}"><i></i>{{ $division->kuotaLabel() }}</span>
             </div>
 
-        </div>
-
-
-        {{-- =====================================================
-             HERO
-        ====================================================== --}}
-
-        <section class="detail-hero">
-
-            @if($division->image)
-
-                <div class="detail-hero-image">
-
-                    <img
-                        src="{{ asset('storage/' . $division->image) }}"
-                        alt="{{ $division->name }}"
-                    >
-
-                </div>
-
-            @endif
-
-
-            <div class="detail-hero-overlay"></div>
-
-
-            <div class="detail-hero-content">
-
+            <div class="dd-body">
                 @if($division->category)
-
-                    <div class="detail-category">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <path d="M3 21h18"/>
-
-                            <path
-                                d="M5 21V8l7-5 7 5v13"
-                            />
-                        </svg>
-
-                        {{ $division->category }}
-
-                    </div>
-
+                    <span class="dt-kicker">{{ $division->category }}</span>
                 @endif
-
-
-                <h1 class="detail-hero-title">
-                    {{ $division->name }}
-                </h1>
-
-
+                <h2 class="dt-name dd-title">{{ $division->name }}</h2>
                 @if($division->hero_description)
-
-                    <p class="detail-hero-description">
-                        {{ $division->hero_description }}
-                    </p>
-
+                    <p class="ra-desc">{{ $division->hero_description }}</p>
                 @endif
 
-
-                <div class="detail-hero-actions">
-
-                    <a
-                        href="{{ route('mahasiswa.divisi.apply', $division) }}"
-                        class="detail-primary-button"
-                    >
-
-                        Daftar Magang
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                        >
-                            <path d="M5 12h14"/>
-                            <path d="m13 6 6 6-6 6"/>
-                        </svg>
-
-                    </a>
-
-
-                    <a
-                        href="#informasi"
-                        class="detail-secondary-button"
-                    >
-                        Lihat Informasi
-                    </a>
-
+                <div class="dt-chips">
+                    @if($user?->jurusan)
+                        <span class="dd-chip {{ $sesuaiJurusan ? 'ok' : '' }}">
+                            {{ $sesuaiJurusan ? '★ Sesuai jurusanmu (' . $user->jurusan . ')' : 'Jurusanmu: ' . $user->jurusan }}
+                        </span>
+                    @endif
+                    @foreach(array_slice($division->daftarJurusan(), 0, 4) as $j)
+                        <span>{{ $j }}</span>
+                    @endforeach
                 </div>
 
+                <div class="pd-hero-actions">
+                    <a href="{{ route('mahasiswa.divisi.apply', $division) }}" class="pd-btn primary">
+                        Ajukan Pendaftaran
+                        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b>
+                    </a>
+                    <a href="#informasi" class="pd-btn ghost">Lihat Informasi</a>
+                </div>
             </div>
-
         </section>
+
+
 
 
         {{-- =====================================================

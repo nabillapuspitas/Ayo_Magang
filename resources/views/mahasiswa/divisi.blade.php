@@ -1230,351 +1230,102 @@
     <div class="division-container">
 
 
-        {{-- =====================================================
-             BREADCRUMB
-        ====================================================== --}}
-
-        <div class="division-breadcrumb">
-
-            <a href="{{ route('mahasiswa.dashboard') }}">
-                Dashboard
-            </a>
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            >
-                <path d="m9 18 6-6-6-6"/>
-            </svg>
-
-            <span class="division-breadcrumb-current">
-                Informasi Divisi
-            </span>
-
-        </div>
-
+        @include('partials.landing-sections-style')
 
         {{-- =====================================================
-             HERO
+             BANNER — selaras landing & dashboard
         ====================================================== --}}
+        @php
+            $jurusanSaya = $user->jurusan;
+            $jumlahTersedia = $divisions->filter(fn ($d) => ! $d->isKuotaPenuh())->count();
+            $cocok = $divisions->filter(fn ($d) => $jurusanSaya && $d->cocokDenganJurusan($jurusanSaya));
+            $ikonPanah = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+        @endphp
 
-        <section class="division-hero">
+        <section class="dt-hero dv-hero">
+            <img src="{{ asset('images/kantor-diskominfo.jpg') }}" alt="" class="dt-hero-photo" aria-hidden="true">
+            <span class="dt-hero-tint" aria-hidden="true"></span>
+            <span class="pd-cloud a"></span>
 
-            <div class="division-hero-content">
-
-                <div class="division-hero-label">
-
-                    <span class="division-hero-dot"></span>
-
-                    Program Magang
-
+            <div class="dt-hero-main dv-hero-main">
+                <div>
+                    <span class="dt-kicker">Program Magang Diskominfo</span>
+                    <h2 class="dt-name">Kenali divisi sebelum mendaftar</h2>
+                    <p class="ra-desc">
+                        Pelajari tugas, kualifikasi, persyaratan, dan benefit setiap divisi.
+                        Kamu tidak perlu memilih divisi: penempatan ditentukan otomatis sesuai jurusanmu.
+                    </p>
                 </div>
 
-
-                <h1 class="division-hero-title">
-                    Temukan Divisi yang Tepat untukmu
-                </h1>
-
-
-                <p class="division-hero-description">
-                    Kenali bidang, tugas, kualifikasi, dan status kuota
-                    setiap divisi. Kamu tidak perlu memilih divisi:
-                    penempatan ditentukan sesuai jurusanmu.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        {{-- =====================================================
-             INFORMATION NOTICE
-        ====================================================== --}}
-
-        <div class="division-info">
-
-            <div class="division-info-icon">
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <circle
-                        cx="12"
-                        cy="12"
-                        r="9"
-                    />
-
-                    <path d="M12 11v5"/>
-
-                    <path d="M12 8h.01"/>
-
-                </svg>
-
-            </div>
-
-
-            <div>
-
-                <div class="division-info-title">
-                    Sebelum melakukan pendaftaran
+                <div class="dv-stats">
+                    <div><strong>{{ $divisions->count() }}</strong><span>Divisi aktif</span></div>
+                    <div><strong>{{ $jumlahTersedia }}</strong><span>Kuota tersedia</span></div>
+                    <div class="hl"><strong>{{ $cocok->count() }}</strong><span>Sesuai jurusanmu</span></div>
                 </div>
-
-
-                <div class="division-info-text">
-                    Pelajari terlebih dahulu informasi setiap divisi.
-                    Klik <strong>Lihat Detail</strong> untuk melihat
-                    tugas, kualifikasi, persyaratan, dan benefit
-                    yang tersedia.
-                </div>
-
             </div>
 
-        </div>
-
-
-        {{-- =====================================================
-             SECTION HEADER
-        ====================================================== --}}
-
-        <div class="division-section-header">
-
-            <div>
-
-                <h2 class="division-section-title">
-                    Divisi yang Tersedia
-                </h2>
-
-                <p class="division-section-subtitle">
-                    Pilih divisi sesuai minat dan kemampuanmu.
-                </p>
-
-            </div>
-
-
-            @if($divisions->count() > 0)
-
-                <div class="division-count">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <path d="M3 21h18"/>
-
-                        <path
-                            d="M5 21V8l7-5 7 5v13"
-                        />
-
-                    </svg>
-
-                    {{ $divisions->count() }}
-                    divisi tersedia
-
+            @if($jurusanSaya)
+                <div class="dv-me">
+                    <span class="dv-me-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/></svg></span>
+                    <span>
+                        Jurusanmu: <b>{{ $jurusanSaya }}</b>.
+                        @if($cocok->count())
+                            Kemungkinan penempatan: <b>{{ $cocok->pluck('name')->join(', ', ' atau ') }}</b>.
+                        @else
+                            Belum ada divisi yang cocok, penempatanmu akan ditetapkan Sekretariat.
+                        @endif
+                    </span>
                 </div>
-
             @endif
-
-        </div>
-
-
-        {{-- =====================================================
-             DIVISIONS
-        ====================================================== --}}
+        </section>
 
         @if($divisions->count() > 0)
 
-            <div class="division-grid">
-
+            <div class="lp2-div-grid dv-grid">
                 @foreach($divisions as $division)
-
-                    <article class="division-card">
-
-                        <div class="division-accent"></div>
-
-
-                        <div class="division-card-body">
-
-
-                            {{-- =================================================
-                                 CARD TOP
-                            ================================================== --}}
-
-                            <div class="division-card-top">
-
-                                <div class="division-card-heading">
-
-
-                                    {{-- ICON --}}
-                                    <div class="division-icon">
-
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-
-                                            <path d="M3 21h18"/>
-
-                                            <path
-                                                d="M5 21V8l7-5 7 5v13"
-                                            />
-
-                                            <path
-                                                d="M9 21v-5h6v5"
-                                            />
-
-                                            <path
-                                                d="M9 10h.01"
-                                            />
-
-                                            <path
-                                                d="M15 10h.01"
-                                            />
-
-                                        </svg>
-
-                                    </div>
-
-
-                                    {{-- TITLE --}}
-                                    <div class="division-card-title-wrap">
-
-                                        <h3 class="division-card-title">
-                                            {{ $division->name }}
-                                        </h3>
-
-
-                                        @if($division->category)
-
-                                            <div class="division-card-category">
-                                                {{ $division->category }}
-                                            </div>
-
-                                        @endif
-
-                                    </div>
-
+                    @php $sesuai = $jurusanSaya && $division->cocokDenganJurusan($jurusanSaya); @endphp
+                    <article class="lp2-div-card {{ $sesuai ? 'is-match' : '' }}">
+                        <div class="lp2-div-media">
+                            @if($division->image)
+                                <img src="{{ asset('storage/' . $division->image) }}" alt="{{ $division->name }}" loading="lazy">
+                            @else
+                                <div class="lp2-div-empty">
+                                    <span class="lp2-cloud a"></span>
+                                    <span class="lp2-div-letter">{{ mb_strtoupper(mb_substr(trim(preg_replace('/^Bidang\s+/i', '', $division->name)), 0, 1)) }}</span>
                                 </div>
-
-
-                                {{-- STATUS --}}
-                                <span class="division-status {{ $division->isKuotaPenuh() ? 'kuota-penuh' : '' }}">
-
-                                    <span class="division-status-dot"></span>
-
-                                    {{ $division->kuotaLabel() }}
-
-                                </span>
-
-                            </div>
-
-
-                            {{-- =================================================
-                                 DESCRIPTION
-                            ================================================== --}}
-
-                            <p
-                                class="
-                                    division-card-description
-                                    {{
-                                        (
-                                            !$division->hero_description &&
-                                            !$division->program_description
-                                        )
-                                            ? 'empty'
-                                            : ''
-                                    }}
-                                "
-                            >
-
-                                @if($division->hero_description)
-
-                                    {{ $division->hero_description }}
-
-                                @elseif($division->program_description)
-
-                                    {{ $division->program_description }}
-
-                                @else
-
-                                    Informasi divisi belum tersedia.
-
-                                @endif
-
-                            </p>
-
-                            @if($division->daftarJurusan())
-                                <p class="division-card-jurusan">
-                                    <strong>Jurusan yang sesuai:</strong>
-                                    {{ implode(', ', $division->daftarJurusan()) }}
-                                </p>
                             @endif
-
-
-                            {{-- =================================================
-                                 FOOTER
-                            ================================================== --}}
-
-                            <div class="division-card-footer">
-
-                                <a
-                                    href="{{
-                                        route(
-                                            'mahasiswa.divisi.detail',
-                                            $division
-                                        )
-                                    }}"
-                                    class="division-detail-link"
-                                >
-
-                                    Lihat Detail Divisi
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                    >
-
-                                        <path d="M5 12h14"/>
-
-                                        <path d="m13 6 6 6-6 6"/>
-
-                                    </svg>
-
-                                </a>
-
-
-                                <span class="division-detail-hint">
-                                    Penempatan sesuai jurusan
-                                </span>
-
-                            </div>
-
-
+                            <span class="lp2-div-status {{ $division->isKuotaPenuh() ? 'penuh' : '' }}">
+                                <i></i>{{ $division->kuotaLabel() }}
+                            </span>
+                            @if($sesuai)
+                                <span class="dv-match">★ Sesuai jurusanmu</span>
+                            @endif
                         </div>
-
+                        <div class="lp2-div-body">
+                            @if($division->category)
+                                <span class="lp2-div-cat">{{ $division->category }}</span>
+                            @endif
+                            <h3 class="lp2-div-name">{{ $division->name }}</h3>
+                            <p class="lp2-div-desc">
+                                {{ $division->hero_description ?: $division->program_description ?: 'Informasi program magang tersedia pada divisi ini.' }}
+                            </p>
+                            @if($division->daftarJurusan())
+                                <div class="lp2-tags">
+                                    @foreach(array_slice($division->daftarJurusan(), 0, 3) as $j)
+                                        <span>{{ $j }}</span>
+                                    @endforeach
+                                    @if(count($division->daftarJurusan()) > 3)
+                                        <span>+{{ count($division->daftarJurusan()) - 3 }}</span>
+                                    @endif
+                                </div>
+                            @endif
+                            <a href="{{ route('mahasiswa.divisi.detail', $division) }}" class="lp2-div-link">
+                                Lihat Detail Divisi
+                                <b>{!! $ikonPanah !!}</b>
+                            </a>
+                        </div>
                     </article>
-
                 @endforeach
-
             </div>
 
 
