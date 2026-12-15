@@ -3903,7 +3903,7 @@ a.footer-information-card {
                     </div>
 
                     <div class="footer-information-value">
-                        Jl. Gatot Subroto No. 6, Purwodadi
+                        Jl. Mayjend Sutoyo Siswomiharjo No. 48, Jetis Timur, Purwodadi
                     </div>
 
                     <div class="footer-information-sub">
@@ -3915,7 +3915,7 @@ a.footer-information-card {
 
 
             <a
-                href="tel:0292421234"
+                href="tel:0292421059"
                 class="footer-information-card footer-information-link"
             >
 
@@ -3947,7 +3947,7 @@ a.footer-information-card {
                     </div>
 
                     <div class="footer-information-value">
-                        (0292) 421234
+                        (0292) 421059
                     </div>
                 </div>
 
@@ -4068,7 +4068,7 @@ a.footer-information-card {
                 <div class="footer-operational-text">
                     Senin – Jumat
                     <span>•</span>
-                    08.00 – 12.00 WIB
+                    Tutup pukul 15.30 WIB
                 </div>
 
                 <div class="footer-operational-note">
