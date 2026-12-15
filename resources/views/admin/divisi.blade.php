@@ -1303,6 +1303,23 @@ textarea.division-input {
 
     <div class="division-container">
 
+        @php
+            $kuotaPenuhBanner = $divisions->filter(fn ($d) => $d->isKuotaPenuh())->count();
+            $tanpaJurusan = $divisions->filter(fn ($d) => empty($d->daftarJurusan()))->count();
+        @endphp
+        @include('partials.panel-banner', [
+            'kicker' => 'Manajemen Divisi',
+            'judul' => 'Kelola divisi & kuota magang',
+            'deskripsi' => 'Atur informasi divisi, jurusan yang sesuai untuk penempatan otomatis, serta status kuota setiap divisi.',
+            'stats' => [
+                ['nilai' => $kuotaPenuhBanner, 'label' => 'Kuota penuh'],
+                ['nilai' => $tanpaJurusan, 'label' => 'Tanpa jurusan terkait', 'sorot' => $tanpaJurusan > 0],
+            ],
+            'aksi' => [
+                ['label' => 'Tambah Divisi', 'onclick' => 'openCreateModal()', 'utama' => true, 'ikon' => 'plus'],
+            ],
+        ])
+
 
         {{-- =====================================================
              HEADER

@@ -619,6 +619,24 @@
 
 <div class="pendaftaran-page">
 
+    @php
+        $perluTindakanBanner = $pendaftarans->whereIn('status', ['verifikasi', 'perlu_perbaikan'])->count();
+        $menungguPenempatanBanner = $pendaftarans->whereNull('division_id')->whereIn('status', ['verifikasi', 'perlu_perbaikan'])->count();
+    @endphp
+    @include('partials.panel-banner', [
+        'kicker' => 'Administrasi Magang',
+        'judul' => 'Verifikasi pendaftaran peserta',
+        'deskripsi' => 'Periksa berkas, tetapkan divisi bila diserahkan ke Sekretariat, lalu putuskan status pendaftaran.',
+        'stats' => [
+            ['nilai' => $perluTindakanBanner, 'label' => 'Perlu tindakan', 'sorot' => $perluTindakanBanner > 0],
+            ['nilai' => $menungguPenempatanBanner, 'label' => 'Menunggu penempatan'],
+        ],
+        'aksi' => [
+            ['label' => 'Lihat yang menunggu', 'url' => route('admin.pendaftaran', ['status' => 'verifikasi']), 'utama' => true, 'ikon' => 'panah'],
+            ['label' => 'Penempatan Sekretariat', 'url' => route('admin.pendaftaran', ['division_id' => 'belum']), 'ikon' => 'saring'],
+        ],
+    ])
+
 
     {{-- =========================================================
          HEADER

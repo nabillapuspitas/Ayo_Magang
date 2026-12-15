@@ -20,6 +20,15 @@
 
 <div class="alumni-page">
 
+    @include('partials.panel-banner', [
+        'kicker' => 'Informasi Alumni',
+        'judul' => 'Jejak alumni program magang',
+        'deskripsi' => 'Kelola profil alumni yang tampil di halaman utama, lengkap dengan kegiatan selama magang dan testimoninya.',
+        'aksi' => [
+            ['label' => 'Tambah Alumni', 'url' => route('admin.alumni.create'), 'utama' => true, 'ikon' => 'plus'],
+        ],
+    ])
+
     @if(session('success'))
         <div class="alumni-alert alumni-alert-success">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

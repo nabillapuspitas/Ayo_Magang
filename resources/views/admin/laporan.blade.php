@@ -635,6 +635,16 @@
 
     <div class="laporan-container">
 
+        @include('partials.panel-banner', [
+            'kicker' => 'Laporan Pendaftaran',
+            'judul' => 'Rekap & arsip program magang',
+            'deskripsi' => 'Saring berdasarkan periode, divisi, dan status, lalu ekspor ke PDF atau Excel untuk arsip dinas.',
+            'aksi' => [
+                ['label' => 'Ekspor PDF', 'url' => route('admin.laporan.pdf', array_filter($filters ?? [])), 'utama' => true, 'ikon' => 'unduh'],
+                ['label' => 'Ekspor Excel', 'url' => route('admin.laporan.excel', array_filter($filters ?? [])), 'ikon' => 'unduh'],
+            ],
+        ])
+
 
         {{-- =====================================================
              HEADER

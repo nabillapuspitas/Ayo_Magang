@@ -1176,6 +1176,29 @@
 
     .laporan-peserta-icon.smk { background: linear-gradient(135deg, #0B3A78, #2563EB) !important; }
 
+    /* =====================================================
+       BANNER HALAMAN ADMIN (Kelola Divisi, Pendaftaran, Alumni,
+       Notifikasi, Laporan, Kelola Akun)
+    ====================================================== */
+    .pb-hero { margin-bottom: 20px; }
+    .pb-main { align-items: center !important; margin-top: 2px !important; }
+    .pb-actions { margin-top: 20px !important; }
+    .pb-form { margin: 0; }
+    .pb-actions .pd-btn.ghost svg { width: 16px; height: 16px; }
+
+    :is(.division-page, .pendaftaran-page, .alumni-page, .notification-page, .laporan-page, .akun-page) {
+        background: transparent !important;
+    }
+
+    /* judul lama di halaman digantikan banner */
+    :is(.division-page, .pendaftaran-page, .notification-page, .laporan-page, .akun-page):has(.pb-hero)
+        :is(.division-header, .pendaftaran-header, .notification-header, .laporan-hero, .akun-hero) {
+        display: none !important;
+    }
+
+    #tambah-admin { scroll-margin-top: 100px; }
+    #tambah-admin:target { box-shadow: 0 0 0 3px rgba(37, 99, 235, .25) !important; }
+
     @media (prefers-reduced-motion: reduce) {
         .sidebar .nav-link { transition: none !important; }
     }

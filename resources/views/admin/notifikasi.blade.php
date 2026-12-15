@@ -778,6 +778,15 @@
 
     <div class="notification-container">
 
+        @include('partials.panel-banner', [
+            'kicker' => 'Pusat Notifikasi',
+            'judul' => $unreadCount > 0 ? 'Ada ' . $unreadCount . ' pemberitahuan baru 🔔' : 'Semua notifikasi sudah dibaca ✨',
+            'deskripsi' => 'Pendaftaran baru dan perubahan status peserta. Klik sebuah notifikasi untuk membaca pesannya secara lengkap.',
+            'aksi' => $unreadCount > 0
+                ? [['label' => 'Tandai Semua Sudah Dibaca', 'form' => route('admin.notifikasi.read.all'), 'method' => 'PUT', 'utama' => true, 'ikon' => 'cek']]
+                : [],
+        ])
+
 
         {{-- =====================================================
              HEADER

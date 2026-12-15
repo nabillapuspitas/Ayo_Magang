@@ -342,6 +342,15 @@
 
     <div class="akun-container">
 
+        @include('partials.panel-banner', [
+            'kicker' => 'Kelola Akun',
+            'judul' => 'Akun pengguna portal magang',
+            'deskripsi' => 'Cari dan kelola akun admin maupun peserta. Admin baru langsung aktif tanpa verifikasi email.',
+            'aksi' => [
+                ['label' => 'Tambah Admin', 'url' => '#tambah-admin', 'utama' => true, 'ikon' => 'plus'],
+            ],
+        ])
+
         <section class="akun-hero">
             <div class="akun-eyebrow">Admin</div>
             <h1 class="akun-title">Kelola Akun</h1>
@@ -504,7 +513,7 @@
 
 
             {{-- ================= TAMBAH ADMIN ================= --}}
-            <section class="akun-card">
+            <section class="akun-card" id="tambah-admin">
 
                 <div class="akun-card-header">
                     <h2 class="akun-card-title">Tambah Akun Admin</h2>
