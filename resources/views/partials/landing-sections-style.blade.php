@@ -412,6 +412,7 @@
 
     .lp2-div-body {
         flex: 1;
+        gap: 0;
         display: flex;
         flex-direction: column;
         padding: 18px 12px 10px;
@@ -439,7 +440,7 @@
     }
 
     .lp2-div-desc {
-        margin: 8px 0 0;
+        margin: 8px 0 18px;
         color: #64748B;
         font-size: 14px;
         line-height: 1.6;
@@ -450,10 +451,11 @@
     }
 
     .lp2-tags {
+        margin-bottom: 18px;
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        margin-top: 14px;
+        margin-top: -4px;
     }
 
     .lp2-tags span {
@@ -471,8 +473,8 @@
         justify-content: space-between;
         margin-top: auto;
         padding: 18px 0 0;
+        box-shadow: 0 -18px 0 -17px transparent;
         border-top: 1px dashed #E2E8F0;
-        margin-top: 18px;
         color: #0F172A;
         font-size: 14px;
         font-weight: 600;

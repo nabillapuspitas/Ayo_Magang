@@ -144,17 +144,15 @@
 ====================================================== --}}
 <section class="lp2-section lp2-tint" id="divisi">
     <div class="lp2-container">
-        <div class="lp2-head lp2-head-split">
-            <div>
-                <span class="lp2-kicker">Pilihan Divisi</span>
-                <h2 class="lp2-h2 left">
-                    Temukan divisi
-                    <span class="lp2-chip">{!! $ikon['gedung'] !!}</span>
-                    yang sesuai
-                    <span class="lp2-muted">dengan bidang studimu</span>
-                </h2>
-            </div>
-            <p class="lp2-lead">
+        <div class="lp2-head">
+            <span class="lp2-kicker">Pilihan Divisi</span>
+            <h2 class="lp2-h2">
+                Temukan divisi
+                <span class="lp2-chip">{!! $ikon['gedung'] !!}</span>
+                yang sesuai
+                <span class="lp2-muted">dengan bidang studimu</span>
+            </h2>
+            <p class="lp2-lead center">
                 Kenali setiap divisi beserta status kuotanya. Peserta tidak memilih
                 divisi sendiri: penempatan ditentukan sesuai jurusan.
             </p>
