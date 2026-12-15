@@ -518,16 +518,28 @@
     ====================================================== */
     .notification-card { position: relative; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important; }
 
+    /* tautan pembuka disembunyikan secara visual (tetap bisa dipakai keyboard);
+       klik di area kartu ditangani skrip di bawah */
     .notif-open-link {
         position: absolute;
-        inset: 0;
-        z-index: 1;
-        border-radius: inherit;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
     }
 
-    .notification-card :is(a:not(.notif-open-link), button, form, input, select, label) {
-        position: relative;
-        z-index: 2;
+    .notif-open-link:focus-visible {
+        width: auto;
+        height: auto;
+        clip: auto;
+        inset: 8px auto auto 8px;
+        z-index: 10;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #0F172A;
+        color: #FFFFFF;
+        font-size: 12px;
     }
 
     .notification-card:hover {
@@ -536,11 +548,6 @@
     }
 
     .notification-card:active { transform: scale(.995); }
-
-    .notification-card .notif-open-link:focus-visible {
-        outline: 3px solid rgba(37, 99, 235, .45);
-        outline-offset: 2px;
-    }
 
     /* yang belum dibaca: latar biru pucat + judul tebal, seperti chat baru di WA */
     .notification-card.unread { background: linear-gradient(90deg, #F3F8FF, #FFFFFF 70%) !important; }
@@ -551,3 +558,19 @@
         .sidebar .nav-link { transition: none !important; }
     }
 </style>
+
+<script>
+/* Klik di mana saja pada kartu notifikasi = buka & tandai dibaca (seperti WhatsApp).
+   Tombol/tautan di dalam kartu tetap berfungsi seperti biasa. */
+document.addEventListener('click', function (e) {
+    var kartu = e.target.closest('.notification-card');
+    if (!kartu || e.defaultPrevented || e.button !== 0) { return; }
+    if (e.target.closest('a, button, form, input, select, textarea, label')) { return; }
+    if (window.getSelection && String(window.getSelection()).length > 0) { return; }
+    var buka = kartu.querySelector('.notif-open-link');
+    if (!buka) { return; }
+    if (e.ctrlKey || e.metaKey) { window.open(buka.href, '_blank'); return; }
+    kartu.classList.remove('unread');
+    window.location.href = buka.href;
+});
+</script>
