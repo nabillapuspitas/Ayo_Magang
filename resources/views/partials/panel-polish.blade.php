@@ -514,32 +514,14 @@
     }
 
     /* =====================================================
-       NOTIFIKASI: klik kartu = buka & otomatis dibaca (seperti WhatsApp)
+       NOTIFIKASI ala WhatsApp:
+       daftar menampilkan cuplikan singkat; klik kartu = pesan terbuka
+       penuh + otomatis ditandai dibaca. Klik lagi untuk menutup.
     ====================================================== */
-    .notification-card { position: relative; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important; }
-
-    /* tautan pembuka disembunyikan secara visual (tetap bisa dipakai keyboard);
-       klik di area kartu ditangani skrip di bawah */
-    .notif-open-link {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-    }
-
-    .notif-open-link:focus-visible {
-        width: auto;
-        height: auto;
-        clip: auto;
-        inset: 8px auto auto 8px;
-        z-index: 10;
-        padding: 6px 12px;
-        border-radius: 999px;
-        background: #0F172A;
-        color: #FFFFFF;
-        font-size: 12px;
+    .notification-card {
+        position: relative;
+        cursor: pointer;
+        transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important;
     }
 
     .notification-card:hover {
@@ -547,11 +529,100 @@
         box-shadow: 0 18px 36px -24px rgba(15, 61, 122, .45) !important;
     }
 
-    .notification-card:active { transform: scale(.995); }
+    .notification-card.is-open { cursor: default; transform: none; }
 
-    /* yang belum dibaca: latar biru pucat + judul tebal, seperti chat baru di WA */
+    /* cuplikan: satu baris dengan titik-titik */
+    .notification-card .notification-message {
+        display: -webkit-box !important;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 0 !important;
+    }
+
+    .notification-card.is-open .notification-message {
+        display: block !important;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+        white-space: pre-line;
+        color: #334155 !important;
+    }
+
+    /* detail tambahan disembunyikan sampai kartu dibuka */
+    .notification-card:not(.is-open) :is(.notification-meta, .notification-actions,
+        .notification-type-row, .notification-footer) {
+        display: none !important;
+    }
+
+    .notification-card.is-open :is(.notification-meta, .notification-actions,
+        .notification-type-row, .notification-footer) {
+        animation: notifReveal .3s ease both;
+    }
+
+    @keyframes notifReveal {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    /* tanda panah buka/tutup di pojok kanan bawah */
+    .notification-card::after {
+        content: "" !important;
+        position: absolute !important;
+        right: 18px !important;
+        bottom: 16px !important;
+        top: auto !important;
+        left: auto !important;
+        width: 8px !important;
+        height: 8px !important;
+        border-right: 2px solid #94A3B8;
+        border-bottom: 2px solid #94A3B8;
+        background: none !important;
+        transform: rotate(45deg);
+        transition: transform .3s ease;
+        opacity: 1 !important;
+        pointer-events: none;
+    }
+
+    .notification-card.is-open::after { transform: rotate(-135deg); }
+
+    /* tautan ke halaman terkait: muncul setelah dibuka */
+    .notif-open-link { display: none; }
+
+    .notification-card.is-open .notif-open-link {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 12px 0 2px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        color: #1D4ED8 !important;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none !important;
+        animation: notifReveal .3s ease both;
+    }
+
+    .notification-card.is-open .notif-open-link:hover { background: #0F172A; color: #FFFFFF !important; }
+
+    /* admin sudah punya tombol "Lihat Pendaftaran", jadi tidak perlu dobel */
+    .notification-card:has(.notification-action-primary) .notif-open-link { display: none !important; }
+
+    /* peserta: sejajarkan dengan isi pesan */
+    .notification-card-inner + .notif-open-link,
+    .notification-card.is-open .notification-card-inner ~ .notif-open-link {
+        margin: -10px 0 20px 80px !important;
+    }
+
+    @media (max-width: 640px) {
+        .notification-card.is-open .notification-card-inner ~ .notif-open-link { margin-left: 20px !important; }
+    }
+
+    /* belum dibaca: latar biru pucat + judul tebal, seperti chat baru */
     .notification-card.unread { background: linear-gradient(90deg, #F3F8FF, #FFFFFF 70%) !important; }
-    .notification-card:not(.unread) { opacity: .92; }
+    .notification-card:not(.unread):not(.is-open) { opacity: .9; }
     .notification-card:not(.unread) :is(.notification-title, h3) { font-weight: 600 !important; color: #334155 !important; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -560,17 +631,67 @@
 </style>
 
 <script>
-/* Klik di mana saja pada kartu notifikasi = buka & tandai dibaca (seperti WhatsApp).
-   Tombol/tautan di dalam kartu tetap berfungsi seperti biasa. */
-document.addEventListener('click', function (e) {
-    var kartu = e.target.closest('.notification-card');
-    if (!kartu || e.defaultPrevented || e.button !== 0) { return; }
-    if (e.target.closest('a, button, form, input, select, textarea, label')) { return; }
-    if (window.getSelection && String(window.getSelection()).length > 0) { return; }
-    var buka = kartu.querySelector('.notif-open-link');
-    if (!buka) { return; }
-    if (e.ctrlKey || e.metaKey) { window.open(buka.href, '_blank'); return; }
-    kartu.classList.remove('unread');
-    window.location.href = buka.href;
-});
+/* Kartu notifikasi ala WhatsApp: klik = buka pesan lengkap & tandai dibaca. */
+(function () {
+    var token = document.querySelector('meta[name="csrf-token"]');
+    token = token ? token.getAttribute('content') : '';
+
+    function kurangiBadge() {
+        document.querySelectorAll('.live-count, .nav-badge').forEach(function (el) {
+            var n = parseInt(el.textContent, 10);
+            if (!isNaN(n)) {
+                n = Math.max(0, n - 1);
+                el.textContent = n;
+                if (n === 0) { el.style.display = 'none'; }
+            }
+        });
+    }
+
+    function tandaiDibaca(kartu) {
+        if (!kartu.classList.contains('unread') || !kartu.dataset.readUrl) { return; }
+        kartu.classList.remove('unread');
+        kartu.querySelectorAll('.notification-read-status.unread').forEach(function (el) {
+            el.classList.remove('unread');
+            el.classList.add('read');
+            el.innerHTML = '<span class="notification-read-dot"></span> Sudah dibaca';
+        });
+        kartu.querySelectorAll('form[action$="/read"]').forEach(function (f) { f.style.display = 'none'; });
+        kurangiBadge();
+
+        var data = new FormData();
+        data.append('_method', 'PUT');
+        data.append('_token', token);
+        fetch(kartu.dataset.readUrl, {
+            method: 'POST',
+            body: data,
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': token },
+            credentials: 'same-origin',
+            redirect: 'manual'
+        }).catch(function () {});
+    }
+
+    document.addEventListener('click', function (e) {
+        var kartu = e.target.closest('.notification-card');
+        if (!kartu || e.button !== 0) { return; }
+        if (e.target.closest('a, button, form, input, select, textarea, label')) { return; }
+        if (window.getSelection && String(window.getSelection()).length > 0) { return; }
+
+        var buka = !kartu.classList.contains('is-open');
+        kartu.classList.toggle('is-open', buka);
+        kartu.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        if (buka) { tandaiDibaca(kartu); }
+    });
+
+    /* keyboard: Enter / Spasi juga membuka kartu */
+    document.querySelectorAll('.notification-card').forEach(function (kartu) {
+        kartu.setAttribute('tabindex', '0');
+        kartu.setAttribute('role', 'button');
+        kartu.addEventListener('keydown', function (e) {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target === kartu) {
+                e.preventDefault();
+                kartu.click();
+            }
+        });
+    });
+})();
 </script>

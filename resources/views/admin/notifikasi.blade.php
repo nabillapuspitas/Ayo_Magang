@@ -1280,11 +1280,9 @@
                             notification-card
                             {{ $isUnread ? 'unread' : '' }}
                         "
+                        data-read-url="{{ route('admin.notifikasi.read', $notification->id) }}"
+                        aria-expanded="false"
                     >
-                        {{-- seluruh kartu bisa diklik: buka = otomatis dibaca --}}
-                        <a href="{{ route('admin.notifikasi.buka', $notification) }}"
-                           class="notif-open-link"
-                           aria-label="Buka notifikasi: {{ $notification->title }}"></a>
 
 
 
@@ -1590,6 +1588,11 @@
 
                         </div>
 
+
+                                            {{-- tampil setelah kartu dibuka --}}
+                        <a href="{{ route('admin.notifikasi.buka', $notification) }}"
+                           class="notif-open-link"
+                           aria-label="Buka halaman terkait: {{ $notification->title }}">Buka halaman terkait →</a>
 
                     </article>
 

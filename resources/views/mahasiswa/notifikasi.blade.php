@@ -1939,11 +1939,9 @@
                             tone-{{ $tone }}
                             {{ $isUnread ? 'unread' : '' }}
                         "
+                        data-read-url="{{ route('mahasiswa.notifikasi.read', $notification->id) }}"
+                        aria-expanded="false"
                     >
-                        {{-- seluruh kartu bisa diklik: buka = otomatis dibaca --}}
-                        <a href="{{ route('mahasiswa.notifikasi.buka', $notification) }}"
-                           class="notif-open-link"
-                           aria-label="Buka notifikasi: {{ $notification->title }}"></a>
 
 
                         <div class="notification-card-inner">
@@ -2096,6 +2094,11 @@
 
 
                         </div>
+
+                                            {{-- tampil setelah kartu dibuka --}}
+                        <a href="{{ route('mahasiswa.notifikasi.buka', $notification) }}"
+                           class="notif-open-link"
+                           aria-label="Buka halaman terkait: {{ $notification->title }}">Buka halaman terkait →</a>
 
                     </article>
 
