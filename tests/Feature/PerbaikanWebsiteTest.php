@@ -396,6 +396,113 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertModelExists($super);
     }
 
+    private function aturMetode(string $metode): void
+    {
+        \App\Models\Pengaturan::simpan(['metode_verifikasi' => $metode]);
+    }
+
+    private function daftarBaru(): User
+    {
+        $this->post(route('register'), [
+            'jenis_peserta' => 'mahasiswa',
+            'name' => 'Peserta Verifikasi',
+            'email' => 'verif@example.com',
+            'nim' => 'L200999001',
+            'asal_instansi' => 'Universitas Muhammadiyah Surakarta',
+            'jenjang' => 'S1',
+            'jurusan' => 'Informatika',
+            'semester' => 5,
+            'no_hp' => '081234567890',
+            'password' => 'Rahasia123',
+            'password_confirmation' => 'Rahasia123',
+        ])->assertRedirect(route('verification.notice'));
+
+        return User::where('email', 'verif@example.com')->firstOrFail();
+    }
+
+    public function test_verifikasi_email_tetap_default(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $user = $this->daftarBaru();
+        \Illuminate\Support\Facades\Notification::assertSentTo($user, \Illuminate\Auth\Notifications\VerifyEmail::class);
+        $this->get(route('verification.notice'))->assertOk()->assertSee('Verifikasi Email Anda');
+    }
+
+    public function test_verifikasi_lewat_whatsapp_otp(): void
+    {
+        $this->aturMetode('whatsapp');
+        \Illuminate\Support\Facades\Notification::fake();
+
+        $kode = null;
+        $wa = \Mockery::mock(\App\Services\WhatsAppService::class)->makePartial();
+        $wa->shouldReceive('kirim')->andReturnUsing(function ($nomor, $pesan) use (&$kode) {
+            preg_match('/\*(\d{6})\*/', $pesan, $m);
+            $kode = $m[1] ?? null;
+            return true;
+        });
+        $this->app->instance(\App\Services\WhatsAppService::class, $wa);
+
+        $user = $this->daftarBaru();
+        \Illuminate\Support\Facades\Notification::assertNothingSentTo($user);
+        $this->assertNotNull($kode);
+        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+
+        $this->get(route('verification.notice'))->assertOk()->assertSee('Verifikasi Akun lewat WhatsApp');
+        $this->get(route('mahasiswa.dashboard'))->assertRedirect(route('verification.notice'));
+
+        $salah = $kode === '111111' ? '222222' : '111111';
+        $this->post(route('verification.otp'), ['kode' => $salah])->assertSessionHasErrors('kode');
+        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+
+        $this->post(route('verification.otp'), ['kode' => $kode])->assertRedirect(route('mahasiswa.dashboard'));
+        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+    }
+
+    public function test_verifikasi_telegram_dan_manual(): void
+    {
+        config(['services.telegram.token' => '123:ABC', 'services.telegram.username' => 'MagangGroboganBot']);
+        \Illuminate\Support\Facades\Http::fake(['api.telegram.org/*' => \Illuminate\Support\Facades\Http::response(['ok' => true])]);
+        $this->aturMetode('telegram');
+
+        $user = $this->daftarBaru();
+        $halaman = $this->get(route('verification.notice'))->assertOk()->assertSee('t.me/MagangGroboganBot?start=', false);
+        preg_match('/start=([A-Za-z0-9]{32})/', $halaman->getContent(), $m);
+
+        // rahasia webhook salah ditolak
+        $this->postJson('/telegram/webhook/salah', ['message' => ['text' => '/start ' . $m[1], 'chat' => ['id' => 9]]])->assertNotFound();
+        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+
+        $this->postJson(route('telegram.webhook', \App\Services\VerifikasiAkunService::rahasiaWebhook()), [
+            'message' => ['text' => '/start ' . $m[1], 'chat' => ['id' => 9]],
+        ])->assertOk();
+        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+
+        // manual: super admin mendapat notifikasi dan mengaktifkan akun
+        auth()->logout();
+        $super = $this->superAdmin();
+        $this->aturMetode('manual');
+        $this->post(route('register'), [
+            'jenis_peserta' => 'mahasiswa', 'name' => 'Peserta Manual', 'email' => 'manual@example.com',
+            'nim' => 'L200999002', 'asal_instansi' => 'UMS', 'jenjang' => 'S1', 'jurusan' => 'Informatika',
+            'semester' => 5, 'no_hp' => '081234567891', 'password' => 'Rahasia123', 'password_confirmation' => 'Rahasia123',
+        ]);
+        $manual = User::where('email', 'manual@example.com')->firstOrFail();
+        $this->get(route('verification.notice'))->assertSee('Menunggu Aktivasi Akun');
+        $this->assertDatabaseHas('notifications', ['user_id' => $super->id, 'type' => 'akun_menunggu_aktivasi']);
+
+        $this->actingAs($this->admin())->put(route('admin.akun.verifikasi', $manual))->assertForbidden();
+        $this->actingAs($super)->put(route('admin.akun.verifikasi', $manual))->assertSessionHas('success');
+        $this->assertTrue($manual->fresh()->hasVerifiedEmail());
+
+        // pengaturan: telegram tidak bisa dipilih bila token kosong
+        config(['services.telegram.token' => null]);
+        $this->actingAs($super)->put(route('admin.pengaturan.update'), [
+            'metode_verifikasi' => 'telegram', 'kontak_alamat' => 'Jl. A', 'kontak_telepon' => '0292 1',
+            'kontak_email' => 'a@b.id', 'jam_layanan_hari' => 'Senin', 'jam_layanan_jam' => '08.00',
+        ])->assertSessionHasErrors('metode_verifikasi');
+        $this->actingAs($super)->get(route('admin.pengaturan'))->assertOk()->assertSee('Verifikasi Akun Peserta');
+    }
+
     public function test_akun_saya_dan_riwayat_aktivitas(): void
     {
         $super = $this->superAdmin();

@@ -36,6 +36,8 @@ class CatatAktivitasAdmin
         'admin.akun.destroy' => ['akun', 'Menghapus akun'],
         'admin.akun.level' => ['akun', 'Mengubah level akun'],
         'admin.akun.password' => ['akun', 'Mengatur ulang password akun'],
+        'admin.akun.verifikasi' => ['akun', 'Mengaktifkan akun peserta secara manual'],
+        'admin.pengaturan.telegram' => ['pengaturan', 'Menghubungkan webhook Telegram'],
         'admin.akun-saya.password' => ['akun', 'Mengganti password sendiri'],
         'admin.pengaturan.update' => ['pengaturan', 'Mengubah pengaturan sistem'],
     ];
@@ -64,7 +66,8 @@ class CatatAktivitasAdmin
         }
 
         if ($nama === 'admin.pengaturan.update') {
-            $objek = 'Pendaftaran ' . ($request->boolean('pendaftaran_dibuka') ? 'dibuka' : 'ditutup');
+            $objek = 'Pendaftaran ' . ($request->boolean('pendaftaran_dibuka') ? 'dibuka' : 'ditutup')
+                . '; verifikasi akun: ' . (\App\Services\VerifikasiAkunService::METODE[$request->input('metode_verifikasi')] ?? 'Email');
         }
 
         if (in_array($nama, ['admin.divisi.store', 'admin.alumni.store', 'admin.akun.store'], true)) {

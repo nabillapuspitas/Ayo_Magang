@@ -43,6 +43,12 @@ return [
         'fonnte_token' => env('FONNTE_TOKEN'),
     ],
 
+    // Bot Telegram untuk verifikasi akun (token dari @BotFather)
+    'telegram' => [
+        'token' => env('TELEGRAM_BOT_TOKEN'),
+        'username' => env('TELEGRAM_BOT_USERNAME'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

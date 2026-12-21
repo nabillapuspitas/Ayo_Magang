@@ -20,6 +20,10 @@
         <div class="ps-flash ok">{{ session('success') }}</div>
     @endif
 
+    @if(session('error'))
+        <div class="ps-flash err">{{ session('error') }}</div>
+    @endif
+
     <form method="POST" action="{{ route('admin.pengaturan.update') }}" class="ps-wrap">
         @csrf
         @method('PUT')
@@ -56,6 +60,41 @@
                         <textarea id="pesan_pendaftaran_ditutup" name="pesan_pendaftaran_ditutup" maxlength="300">{{ old('pesan_pendaftaran_ditutup', $p['pesan_pendaftaran_ditutup']) }}</textarea>
                         @error('pesan_pendaftaran_ditutup') <div class="ps-err">{{ $message }}</div> @enderror
                     </div>
+                </div>
+            </section>
+
+            {{-- VERIFIKASI AKUN --}}
+            <section class="ps-card lebar">
+                <div class="ps-head">
+                    <span class="ps-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <div>
+                        <h2 class="ps-judul">Verifikasi Akun Peserta</h2>
+                        <p class="ps-sub">Pilih satu metode yang aktif. Jika satu layanan bermasalah (mis. port SMTP ditutup), ganti ke metode lain.</p>
+                    </div>
+                </div>
+                <div class="ps-body">
+                    @php($metodeAktif = old('metode_verifikasi', $p['metode_verifikasi']))
+                    <div class="ps-metode">
+                        @foreach($metodeVerifikasi as $kode => $label)
+                            @php($st = $statusVerifikasi[$kode])
+                            <label class="ps-metode-opsi">
+                                <input type="radio" name="metode_verifikasi" value="{{ $kode }}" @checked($metodeAktif === $kode)>
+                                <span>
+                                    <b>{{ $label }}
+                                        <i class="ps-siap {{ $st['siap'] ? 'ya' : 'tidak' }}">{{ $st['siap'] ? 'Siap' : 'Belum siap' }}</i>
+                                    </b>
+                                    <small>{{ $st['catatan'] }}</small>
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+                    @error('metode_verifikasi') <div class="ps-err">{{ $message }}</div> @enderror
+
+                    @if(\App\Services\VerifikasiAkunService::telegramSiap())
+                        <div>
+                            <button type="submit" form="formWebhookTelegram" class="ps-btn ps-btn-light">Hubungkan Webhook Telegram</button>
+                        </div>
+                    @endif
                 </div>
             </section>
 
@@ -118,6 +157,10 @@
                 Simpan Pengaturan
             </button>
         </div>
+    </form>
+
+    <form method="POST" action="{{ route('admin.pengaturan.telegram') }}" id="formWebhookTelegram">
+        @csrf
     </form>
 </div>
 
