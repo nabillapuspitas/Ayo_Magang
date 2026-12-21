@@ -1,58 +1,54 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Magang Diskominfo Kabupaten Grobogan
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website pendaftaran dan pengelolaan peserta magang Dinas Komunikasi dan Informatika (Diskominfo) Kabupaten Grobogan. Website ini dikembangkan sebagai bagian dari penelitian skripsi di Program Studi Informatika, Universitas Muhammadiyah Surakarta.
 
-## About Laravel
+## Fitur utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Peserta (mahasiswa dan siswa SMK)**
+- Registrasi akun dengan verifikasi email, dan fitur lupa password
+- Melihat informasi divisi beserta status kuotanya
+- Mengajukan pendaftaran magang dan mengunggah surat pengantar (PDF); divisi ditentukan otomatis sesuai jurusan
+- Memantau status pendaftaran dan menerima notifikasi di website, email, dan WhatsApp
+- Mengunduh surat balasan dan sertifikat magang
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Admin**
+- Memverifikasi pendaftaran dan menetapkan penempatan divisi (Sekretariat)
+- Mengelola data divisi, kuota, dan alumni
+- Mengirim konfirmasi penerimaan, surat balasan, dan sertifikat
+- Melihat laporan dan mengekspornya ke PDF atau Excel
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Super Admin**
+- Semua hak Admin
+- Mengelola akun: tambah, hapus, ubah level, dan atur ulang password
+- Pengaturan sistem: buka/tutup pendaftaran, kontak kantor, jam layanan
+- Melihat riwayat aktivitas pengelola
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Laravel 13, PHP 8.3 ke atas (diuji sampai PHP 8.5)
+- MySQL / MariaDB
+- Email melalui SMTP, WhatsApp melalui Fonnte
+- Dompdf dan PhpSpreadsheet untuk ekspor laporan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Pemasangan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Langkah pemasangan di server, pengaturan `.env` untuk produksi, dan cara pembaruan ada di [PANDUAN-DEPLOY.md](PANDUAN-DEPLOY.md).
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Ringkasnya untuk pengembangan lokal:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+File `.env` berisi data rahasia (password database, email, dan token WhatsApp) dan tidak disimpan di repositori ini.
 
-## Contributing
+## Pengujian
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan test
+```
