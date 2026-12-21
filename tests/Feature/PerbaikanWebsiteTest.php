@@ -456,6 +456,17 @@ class PerbaikanWebsiteTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertSame('selesai', $p2->fresh()->status);
         $this->assertSame('Diterima.', $p2->fresh()->catatan_admin);
+
+        // ucapan terima kasih otomatis ke website, email, dan WhatsApp
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $p2->user_id, 'type' => 'pendaftaran_status',
+        ]);
+        $this->assertStringContainsString(
+            'Terima kasih telah menyelesaikan program magang di Diskominfo Kabupaten Grobogan. Semoga',
+            \App\Models\Notification::where('user_id', $p2->user_id)->where('type', 'pendaftaran_status')->latest('id')->value('message')
+        );
+        $this->assertDatabaseHas('notifications', ['user_id' => $p2->user_id, 'type' => 'magang_selesai', 'channel' => 'whatsapp']);
+        $this->assertDatabaseMissing('notifications', ['user_id' => $p2->user_id, 'type' => 'magang_selesai', 'channel' => 'website']);
     }
 
     public function test_verifikasi_email_tetap_default(): void
