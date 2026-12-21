@@ -778,9 +778,26 @@ class PerbaikanWebsiteTest extends TestCase
         $this->kirimPendaftaran($peserta)->assertSessionHasNoErrors();
         $p = Pendaftaran::firstOrFail();
 
+        // tersimpan di disk privat, tidak di disk publik (/storage/...)
+        Storage::disk('local')->assertExists($p->surat_pengantar);
+        Storage::disk('public')->assertMissing($p->surat_pengantar);
+        $this->get('/storage/' . $p->surat_pengantar)->assertNotFound();
+
         $this->actingAs($peserta)
             ->get(route('mahasiswa.dokumen.unduh', [$p, 'surat-pengantar']))
             ->assertOk();
+
+        // unggahan lama yang masih di disk publik tetap bisa dibuka
+        Storage::disk('local')->move($p->surat_pengantar, 'tmp.pdf');
+        Storage::disk('public')->put($p->surat_pengantar, Storage::disk('local')->get('tmp.pdf'));
+        $this->actingAs($peserta)
+            ->get(route('mahasiswa.dokumen.unduh', [$p, 'surat-pengantar']))
+            ->assertOk();
+
+        // migrasi memindahkan file lama ke disk privat
+        (include database_path('migrations/2026_12_21_000001_pindahkan_surat_pengantar_ke_privat.php'))->up();
+        Storage::disk('public')->assertMissing($p->surat_pengantar);
+        Storage::disk('local')->assertExists($p->surat_pengantar);
 
         $this->actingAs($this->admin())
             ->get(route('admin.pendaftaran.dokumen', [$p, 'surat-pengantar']))

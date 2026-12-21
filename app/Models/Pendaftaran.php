@@ -793,4 +793,24 @@ class Pendaftaran extends Model
     {
         return $this->konfirmasi_terkirim_at !== null;
     }
+
+    /**
+     * Disk tempat surat pengantar tersimpan.
+     * Unggahan baru disimpan di disk privat ("local");
+     * unggahan lama mungkin masih di disk "public".
+     */
+    public function diskSuratPengantar(): ?string
+    {
+        if (! $this->surat_pengantar) {
+            return null;
+        }
+
+        foreach (['local', 'public'] as $disk) {
+            if (\Illuminate\Support\Facades\Storage::disk($disk)->exists($this->surat_pengantar)) {
+                return $disk;
+            }
+        }
+
+        return null;
+    }
 }

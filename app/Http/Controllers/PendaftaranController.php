@@ -441,7 +441,7 @@ class PendaftaranController extends Controller
             ->file('surat_pengantar')
             ->store(
                 'surat-pengantar',
-                'public'
+                'local'
             );
 
         /*
@@ -588,7 +588,7 @@ class PendaftaranController extends Controller
                 }
             );
         } catch (\Throwable $e) {
-            Storage::disk('public')
+            Storage::disk('local')
                 ->delete(
                     $suratPengantarPath
                 );
@@ -714,7 +714,7 @@ class PendaftaranController extends Controller
             ->file('surat_pengantar')
             ->store(
                 'surat-pengantar',
-                'public'
+                'local'
             );
 
         try {
@@ -796,7 +796,7 @@ class PendaftaranController extends Controller
              * Hapus dokumen baru jika proses gagal.
              */
 
-            Storage::disk('public')
+            Storage::disk('local')
                 ->delete(
                     $dokumenBaru
                 );
@@ -811,10 +811,9 @@ class PendaftaranController extends Controller
          */
 
         if ($dokumenLama) {
-            Storage::disk('public')
-                ->delete(
-                    $dokumenLama
-                );
+            // file lama bisa ada di disk privat (baru) atau publik (versi lama)
+            Storage::disk('local')->delete($dokumenLama);
+            Storage::disk('public')->delete($dokumenLama);
         }
 
         /*
