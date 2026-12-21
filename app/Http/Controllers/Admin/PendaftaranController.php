@@ -366,10 +366,14 @@ class PendaftaranController extends Controller
          */
 
         /*
-         * Catatan admin WAJIB untuk setiap keputusan, agar peserta
-         * selalu tahu alasan/informasi dari setiap perubahan status.
+         * Catatan admin WAJIB untuk keputusan diterima, ditolak,
+         * dan perlu perbaikan, agar peserta tahu alasan/informasinya.
+         * (Verifikasi dan Selesai Magang boleh tanpa catatan.)
          */
-        if ($catatanBaru === null || $catatanBaru === '') {
+        if (
+            in_array($statusBaru, ['perlu_perbaikan', 'diterima', 'ditolak'], true)
+            && ($catatanBaru === null || $catatanBaru === '')
+        ) {
 
             $pesan = match ($statusBaru) {
 
@@ -381,9 +385,6 @@ class PendaftaranController extends Controller
 
                 'ditolak' =>
                     'Catatan admin wajib diisi agar peserta mengetahui alasan pendaftaran ditolak.',
-
-                'selesai' =>
-                    'Catatan admin wajib diisi ketika magang peserta dinyatakan selesai.',
 
                 default =>
                     'Catatan admin wajib diisi untuk setiap keputusan.',
@@ -445,9 +446,10 @@ class PendaftaranController extends Controller
                  * =============================================
                  */
 
-                // catatan wajib untuk setiap keputusan, jadi selalu disimpan
-                $dataUpdate['catatan_admin'] =
-                    $catatanBaru;
+                // simpan catatan bila diisi (wajib untuk diterima, ditolak, perlu perbaikan)
+                if ($catatanBaru !== null && $catatanBaru !== '') {
+                    $dataUpdate['catatan_admin'] = $catatanBaru;
+                }
 
 
                 /*
@@ -531,7 +533,7 @@ class PendaftaranController extends Controller
                         'Pendaftaran magang Anda ditolak oleh admin. Anda dapat mengajukan pendaftaran magang kembali.',
 
                     'selesai' =>
-                        'Selamat! Anda telah menyelesaikan program magang di Diskominfo Kabupaten Grobogan. Terima kasih atas partisipasi dan kontribusi Anda selama mengikuti program magang.',
+                        self::pesanSelesai($pendaftaran),
 
                     default =>
                         'Status pendaftaran magang Anda telah diperbarui.',
@@ -550,6 +552,8 @@ class PendaftaranController extends Controller
                         [
                             'perlu_perbaikan',
                             'diterima',
+                            'ditolak',
+                            'selesai',
                         ],
                         true
                     )
@@ -640,6 +644,34 @@ class PendaftaranController extends Controller
         ) {
             $hasil = $this->kirimKonfirmasiPenerimaan(
                 $pendaftaran,
+                false
+            );
+
+            $pesanSukses .= ' ' . PemberitahuanService::ringkasan($hasil);
+        }
+
+        /*
+         * Ucapan terima kasih saat magang selesai, dikirim juga
+         * ke email & WhatsApp peserta (notifikasi website sudah dibuat di atas).
+         */
+        if (
+            $statusBaru === 'selesai'
+            &&
+            $statusLama !== 'selesai'
+        ) {
+            $pesanSelesai = self::pesanSelesai($pendaftaran->fresh(['division']));
+
+            if ($catatanBaru) {
+                $pesanSelesai .= "\n\nCatatan Admin:\n" . $catatanBaru;
+            }
+
+            $hasil = app(PemberitahuanService::class)->kirim(
+                $pendaftaran,
+                'magang_selesai',
+                'Program Magang Selesai',
+                $pesanSelesai,
+                null,
+                null,
                 false
             );
 
@@ -1101,5 +1133,23 @@ class PendaftaranController extends Controller
                 fn ($p) => $p->created_at && $p->created_at->toDateString() <= $akhir
             ))
             ->values();
+    }
+
+    /**
+     * Pesan terima kasih untuk peserta yang selesai magang.
+     */
+    public static function pesanSelesai(Pendaftaran $pendaftaran): string
+    {
+        $pendaftaran->loadMissing('division');
+
+        $tempat = $pendaftaran->division?->name
+            ? $pendaftaran->division->name . ', Diskominfo Kabupaten Grobogan'
+            : 'Diskominfo Kabupaten Grobogan';
+
+        return 'Terima kasih telah menyelesaikan program magang di '
+            . $tempat
+            . '. Semoga pengalaman selama magang bermanfaat untuk studi dan karier Anda.'
+            . "\n\nSertifikat magang akan dikirim melalui website dan dapat diunduh di menu Status Pendaftaran. "
+            . 'Jika ada pertanyaan, silakan hubungi admin Diskominfo melalui kontak yang tertera di website.';
     }
 }

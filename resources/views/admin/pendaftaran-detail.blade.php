@@ -1719,6 +1719,7 @@
                                     <span
                                         id="requiredIndicator"
                                         class="detail-required"
+                                        style="display: none;"
                                     >
                                         *
                                     </span>
@@ -1732,13 +1733,12 @@
                                     maxlength="2000"
                                     class="detail-form-textarea"
                                     placeholder="Masukkan catatan atau informasi untuk peserta..."
-                                    required
                                 >{{ old('catatan_admin') }}</textarea>
 
                                 <div class="detail-form-hint">
-                                    Catatan wajib diisi untuk setiap keputusan
-                                    (verifikasi, perbaikan, diterima, ditolak,
-                                    maupun selesai). Catatan dikirim ke peserta.
+                                    Catatan wajib diisi jika peserta diterima,
+                                    ditolak, atau dikembalikan untuk perbaikan.
+                                    Catatan dikirim ke peserta.
                                 </div>
 
                                 <div
@@ -2202,8 +2202,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // catatan wajib untuk semua keputusan
-        const needsNote = true;
+        const needsNote =
+            ['diterima', 'ditolak', 'perlu_perbaikan'].includes(statusSelect.value);
 
 
         catatanAdmin.required =
@@ -2250,7 +2250,9 @@ document.addEventListener('DOMContentLoaded', function () {
             'submit',
             function (event) {
 
-                const needsNote = !!statusSelect;
+                const needsNote =
+                    statusSelect &&
+                    ['diterima', 'ditolak', 'perlu_perbaikan'].includes(statusSelect.value);
 
 
                 if (
