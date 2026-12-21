@@ -420,7 +420,7 @@ class PerbaikanWebsiteTest extends TestCase
         return User::where('email', 'verif@example.com')->firstOrFail();
     }
 
-    public function test_catatan_admin_wajib_untuk_semua_keputusan(): void
+    public function test_catatan_admin_wajib_untuk_diterima_ditolak_perbaikan(): void
     {
         $this->divisi();
         $peserta = $this->peserta();
@@ -428,18 +428,34 @@ class PerbaikanWebsiteTest extends TestCase
         $p = Pendaftaran::firstOrFail();
         $admin = $this->admin();
 
-        foreach (['verifikasi', 'ditolak', 'diterima', 'perlu_perbaikan'] as $status) {
+        foreach (['ditolak', 'diterima', 'perlu_perbaikan'] as $status) {
             $this->actingAs($admin)
                 ->put(route('admin.pendaftaran.status', $p), ['status' => $status, 'catatan_admin' => '   '])
                 ->assertSessionHasErrors('catatan_admin');
         }
         $this->assertSame('verifikasi', $p->fresh()->status);
 
+        // verifikasi (tetap) boleh tanpa catatan
+        $this->actingAs($admin)
+            ->put(route('admin.pendaftaran.status', $p), ['status' => 'verifikasi'])
+            ->assertSessionHasNoErrors();
+
         $this->actingAs($admin)
             ->put(route('admin.pendaftaran.status', $p), ['status' => 'ditolak', 'catatan_admin' => 'Kuota periode ini sudah penuh.'])
             ->assertSessionHasNoErrors();
         $this->assertSame('ditolak', $p->fresh()->status);
         $this->assertSame('Kuota periode ini sudah penuh.', $p->fresh()->catatan_admin);
+
+        // selesai magang boleh tanpa catatan (tombol "Tandai Magang Selesai")
+        $p2 = Pendaftaran::create([
+            'user_id' => $this->peserta()->id, 'division_id' => $p->division_id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'diterima', 'catatan_admin' => 'Diterima.',
+        ]);
+        $this->actingAs($admin)
+            ->put(route('admin.pendaftaran.status', $p2), ['status' => 'selesai'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('selesai', $p2->fresh()->status);
+        $this->assertSame('Diterima.', $p2->fresh()->catatan_admin);
     }
 
     public function test_verifikasi_email_tetap_default(): void
