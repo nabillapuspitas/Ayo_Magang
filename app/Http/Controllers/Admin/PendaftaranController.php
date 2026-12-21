@@ -365,18 +365,11 @@ class PendaftaranController extends Controller
          * - diterima
          */
 
-        if (
-            in_array(
-                $statusBaru,
-                [
-                    'perlu_perbaikan',
-                    'diterima',
-                ],
-                true
-            )
-            &&
-            empty($catatanBaru)
-        ) {
+        /*
+         * Catatan admin WAJIB untuk setiap keputusan, agar peserta
+         * selalu tahu alasan/informasi dari setiap perubahan status.
+         */
+        if ($catatanBaru === null || $catatanBaru === '') {
 
             $pesan = match ($statusBaru) {
 
@@ -386,8 +379,14 @@ class PendaftaranController extends Controller
                 'diterima' =>
                     'Catatan admin wajib diisi ketika peserta dinyatakan diterima.',
 
+                'ditolak' =>
+                    'Catatan admin wajib diisi agar peserta mengetahui alasan pendaftaran ditolak.',
+
+                'selesai' =>
+                    'Catatan admin wajib diisi ketika magang peserta dinyatakan selesai.',
+
                 default =>
-                    'Catatan admin wajib diisi.',
+                    'Catatan admin wajib diisi untuk setiap keputusan.',
             };
 
 
@@ -446,19 +445,9 @@ class PendaftaranController extends Controller
                  * =============================================
                  */
 
-                if (
-                    in_array(
-                        $statusBaru,
-                        [
-                            'perlu_perbaikan',
-                            'diterima',
-                        ],
-                        true
-                    )
-                ) {
-                    $dataUpdate['catatan_admin'] =
-                        $catatanBaru;
-                }
+                // catatan wajib untuk setiap keputusan, jadi selalu disimpan
+                $dataUpdate['catatan_admin'] =
+                    $catatanBaru;
 
 
                 /*

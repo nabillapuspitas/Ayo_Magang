@@ -420,6 +420,28 @@ class PerbaikanWebsiteTest extends TestCase
         return User::where('email', 'verif@example.com')->firstOrFail();
     }
 
+    public function test_catatan_admin_wajib_untuk_semua_keputusan(): void
+    {
+        $this->divisi();
+        $peserta = $this->peserta();
+        $this->kirimPendaftaran($peserta)->assertSessionHasNoErrors();
+        $p = Pendaftaran::firstOrFail();
+        $admin = $this->admin();
+
+        foreach (['verifikasi', 'ditolak', 'diterima', 'perlu_perbaikan'] as $status) {
+            $this->actingAs($admin)
+                ->put(route('admin.pendaftaran.status', $p), ['status' => $status, 'catatan_admin' => '   '])
+                ->assertSessionHasErrors('catatan_admin');
+        }
+        $this->assertSame('verifikasi', $p->fresh()->status);
+
+        $this->actingAs($admin)
+            ->put(route('admin.pendaftaran.status', $p), ['status' => 'ditolak', 'catatan_admin' => 'Kuota periode ini sudah penuh.'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('ditolak', $p->fresh()->status);
+        $this->assertSame('Kuota periode ini sudah penuh.', $p->fresh()->catatan_admin);
+    }
+
     public function test_verifikasi_email_tetap_default(): void
     {
         \Illuminate\Support\Facades\Notification::fake();
