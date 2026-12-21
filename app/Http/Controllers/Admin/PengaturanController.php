@@ -18,6 +18,8 @@ class PengaturanController extends Controller
         return view('admin.pengaturan', [
             'user' => auth()->user(),
             'p' => Pengaturan::semua(),
+            'metodeVerifikasi' => \App\Services\VerifikasiAkunService::METODE,
+            'statusVerifikasi' => \App\Services\VerifikasiAkunService::status(),
         ]);
     }
 
@@ -26,6 +28,7 @@ class PengaturanController extends Controller
         $data = $request->validate([
             'pendaftaran_dibuka' => ['nullable', 'in:1'],
             'pesan_pendaftaran_ditutup' => ['nullable', 'string', 'max:300'],
+            'metode_verifikasi' => ['nullable', 'in:email,whatsapp,telegram,manual'],
             'kontak_alamat' => ['required', 'string', 'max:255'],
             'kontak_alamat_sub' => ['nullable', 'string', 'max:255'],
             'kontak_telepon' => ['required', 'string', 'max:40', 'regex:/^[0-9()+\-\s]+$/'],
@@ -41,7 +44,17 @@ class PengaturanController extends Controller
             'kontak_email.email' => 'Format email tidak valid.',
             'jam_layanan_hari.required' => 'Hari layanan wajib diisi.',
             'jam_layanan_jam.required' => 'Jam layanan wajib diisi.',
+            'metode_verifikasi.required' => 'Pilih satu metode verifikasi akun.',
+            'metode_verifikasi.in' => 'Metode verifikasi tidak dikenal.',
         ]);
+
+        $data['metode_verifikasi'] = $data['metode_verifikasi'] ?? Pengaturan::nilai('metode_verifikasi', 'email');
+
+        if ($data['metode_verifikasi'] === 'telegram' && ! \App\Services\VerifikasiAkunService::telegramSiap()) {
+            return back()->withInput()->withErrors([
+                'metode_verifikasi' => 'Telegram belum bisa dipilih: isi TELEGRAM_BOT_TOKEN dan TELEGRAM_BOT_USERNAME di .env terlebih dahulu.',
+            ]);
+        }
 
         $data['pendaftaran_dibuka'] = $request->boolean('pendaftaran_dibuka') ? '1' : '0';
 
@@ -50,5 +63,14 @@ class PengaturanController extends Controller
         return redirect()
             ->route('admin.pengaturan')
             ->with('success', 'Pengaturan sistem berhasil disimpan.');
+    }
+
+    public function hubungkanTelegram(\App\Services\VerifikasiAkunService $verifikasi): RedirectResponse
+    {
+        $hasil = $verifikasi->hubungkanWebhook();
+
+        return redirect()
+            ->route('admin.pengaturan')
+            ->with($hasil['ok'] ? 'success' : 'error', $hasil['pesan']);
     }
 }

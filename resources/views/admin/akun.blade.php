@@ -511,6 +511,15 @@
                                                         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Reset Password
                                                     </button>
                                                 @endif
+                                                @if(! $item->isAdmin() && ! $item->email_verified_at)
+                                                    <form method="POST" action="{{ route('admin.akun.verifikasi', $item) }}" class="akun-level-form">
+                                                        @csrf
+                                                        @method('PUT')
+                                                        <button type="submit" class="akun-btn level" title="Aktifkan akun tanpa verifikasi">
+                                                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> Aktifkan
+                                                        </button>
+                                                    </form>
+                                                @endif
                                                 <button
                                                     type="button"
                                                     class="akun-btn danger"

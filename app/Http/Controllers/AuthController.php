@@ -390,7 +390,11 @@ class AuthController extends Controller
             ->route('verification.notice')
             ->with(
                 'success',
-                'Akun berhasil dibuat. Silakan cek email Anda untuk melakukan verifikasi.'
+                [
+                    'whatsapp' => 'Akun berhasil dibuat. Masukkan kode verifikasi yang dikirim ke WhatsApp Anda.',
+                    'telegram' => 'Akun berhasil dibuat. Verifikasi akun melalui bot Telegram di bawah ini.',
+                    'manual' => 'Akun berhasil dibuat dan sedang menunggu aktivasi oleh admin Diskominfo.',
+                ][\App\Services\VerifikasiAkunService::metode()] ?? 'Akun berhasil dibuat. Silakan cek email Anda untuk melakukan verifikasi.'
             );
     }
 

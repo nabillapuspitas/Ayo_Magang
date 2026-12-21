@@ -63,6 +63,18 @@
 .ps-filter .ps-btn { height: 42px; padding: 0 18px; }
 .ps-kosong { padding: 40px 22px; text-align: center; color: #94A3B8; font-size: 13.5px; }
 .ps-hal { padding: 14px 22px; }
+.ps-metode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ps-metode-opsi { display: flex; gap: 10px; align-items: flex-start; padding: 13px 14px; border: 1.5px solid #E2E8F0; border-radius: 14px; background: #F8FAFC; cursor: pointer; }
+.ps-metode-opsi:has(input:checked) { border-color: #2563EB; background: #EFF6FF; }
+.ps-metode-opsi input { margin-top: 3px; accent-color: #2563EB; width: 16px; height: 16px; flex: 0 0 16px; }
+.ps-metode-opsi b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: #0F172A; }
+.ps-metode-opsi small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: #64748B; }
+.ps-siap { font-style: normal; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+.ps-siap.ya { background: #DCFCE7; color: #15803D; }
+.ps-siap.tidak { background: #FEF3C7; color: #B45309; }
+.ps-btn.ps-btn-light { background: #EFF6FF; color: #1D4ED8; box-shadow: none; border: 1px solid #DBEAFE; height: 40px; font-size: 13px; }
+.ps-btn.ps-btn-light:hover { background: #DBEAFE; }
+@media (max-width: 760px) { .ps-metode { grid-template-columns: 1fr; } }
 .ps-flash.err { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
 .ps-tips { margin: 0; padding-left: 18px; list-style: disc; color: #475569; font-size: 13px; line-height: 1.7; }
 @media (max-width: 640px) {

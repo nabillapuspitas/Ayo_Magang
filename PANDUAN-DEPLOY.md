@@ -56,7 +56,20 @@ php artisan magang:ganti-password admin@diskominfo.grobogan.go.id
 
 File `.env` berisi rahasia (password database, App Password email, token WhatsApp): jangan dibagikan dan jangan di-commit ke GitHub.
 
-## 5. Level pengguna
+## 5. Metode verifikasi akun peserta
+
+Super Admin memilih **satu** metode di **Pengaturan Sistem → Verifikasi Akun Peserta**. Metode lain menjadi cadangan bila satu layanan bermasalah.
+
+| Metode | Kebutuhan | Catatan |
+|---|---|---|
+| Email | `MAIL_*` di `.env`, port SMTP (587/465) terbuka di server | Bawaan |
+| WhatsApp (kode OTP) | `WHATSAPP_DRIVER=fonnte` dan `FONNTE_TOKEN` | Lewat HTTPS (port 443), kode 6 angka berlaku 10 menit |
+| Telegram bot | `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_BOT_USERNAME`, website sudah HTTPS | Setelah memilih Telegram, klik **Hubungkan Webhook Telegram** sekali |
+| Manual | Tidak ada | Super Admin menekan **Aktifkan** di Kelola Akun |
+
+Membuat bot Telegram: buka @BotFather di Telegram, kirim `/newbot`, beri nama dan username bot (berakhiran `bot`), lalu salin token ke `.env`.
+
+## 6. Level pengguna
 
 | Hak akses | Peserta | Admin | Super Admin |
 |---|:-:|:-:|:-:|
@@ -66,10 +79,10 @@ File `.env` berisi rahasia (password database, App Password email, token WhatsAp
 | Kelola divisi, alumni, notifikasi, laporan | | ✓ | ✓ |
 | Ganti password sendiri (Akun Saya) | lewat Lupa Password | ✓ | ✓ |
 | Kelola akun (tambah, hapus, ubah level, reset password) | | | ✓ |
-| Pengaturan sistem (buka/tutup pendaftaran, kontak) | | | ✓ |
+| Pengaturan sistem (buka/tutup pendaftaran, kontak, metode verifikasi) | | | ✓ |
 | Riwayat aktivitas pengelola | | | ✓ |
 
-## 6. Pembaruan aplikasi
+## 7. Pembaruan aplikasi
 
 ```bash
 php artisan down

@@ -17,6 +17,7 @@ class Pengaturan extends Model
 
     public const BAWAAN = [
         'pendaftaran_dibuka' => '1',
+        'metode_verifikasi' => 'email',
         'pesan_pendaftaran_ditutup' => 'Pendaftaran magang sedang ditutup sementara. Silakan cek kembali nanti.',
         'kontak_alamat' => 'Jl. Mayjend Sutoyo Siswomiharjo No. 48, Jetis Timur, Purwodadi',
         'kontak_alamat_sub' => 'Kabupaten Grobogan, Jawa Tengah 58111',

@@ -186,7 +186,15 @@ Route::get(
             return redirect()->route('mahasiswa.dashboard');
         }
 
-        return view('auth.verify-email');
+        $metode = \App\Services\VerifikasiAkunService::metode();
+
+        return view('auth.verify-email', [
+            'metode' => $metode,
+            'tautanTelegram' => $metode === 'telegram'
+                ? \App\Services\VerifikasiAkunService::tautanTelegram($request->user())
+                : null,
+            'nomorSamar' => \App\Services\VerifikasiAkunService::samarkan($request->user()->no_hp),
+        ]);
 
     }
 )
@@ -237,12 +245,12 @@ Route::post(
             return redirect()->route('mahasiswa.dashboard');
         }
 
-        $request->user()
-            ->sendEmailVerificationNotification();
+        $hasil = app(\App\Services\VerifikasiAkunService::class)
+            ->kirim($request->user());
 
         return back()->with(
-            'status',
-            'Link verifikasi baru telah dikirim ke email Anda.'
+            $hasil['ok'] ? 'status' : 'gagal',
+            $hasil['pesan']
         );
 
     }
@@ -252,6 +260,58 @@ Route::post(
         'throttle:6,1',
     ])
     ->name('verification.send');
+
+
+/*
+|--------------------------------------------------------------------------
+| VERIFIKASI LEWAT KODE OTP WHATSAPP
+|--------------------------------------------------------------------------
+*/
+
+Route::post('/verifikasi/otp', function (Request $request) {
+
+    if ($request->user()->hasVerifiedEmail()) {
+        return redirect()->route('mahasiswa.dashboard');
+    }
+
+    $request->validate(
+        ['kode' => ['required', 'digits:6']],
+        ['kode.required' => 'Kode verifikasi wajib diisi.', 'kode.digits' => 'Kode verifikasi terdiri atas 6 angka.']
+    );
+
+    $hasil = app(\App\Services\VerifikasiAkunService::class)
+        ->cekOtp($request->user(), $request->input('kode'));
+
+    return $hasil['ok']
+        ? redirect()->route('mahasiswa.dashboard')->with('success', $hasil['pesan'])
+        : back()->withErrors(['kode' => $hasil['pesan']]);
+
+})
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('verification.otp');
+
+
+/*
+|--------------------------------------------------------------------------
+| WEBHOOK BOT TELEGRAM (dipanggil server Telegram)
+|--------------------------------------------------------------------------
+*/
+
+Route::post('/telegram/webhook/{rahasia}', function (Request $request, string $rahasia) {
+
+    abort_unless(
+        \App\Services\VerifikasiAkunService::telegramSiap()
+            && hash_equals(\App\Services\VerifikasiAkunService::rahasiaWebhook(), $rahasia),
+        404
+    );
+
+    app(\App\Services\VerifikasiAkunService::class)->prosesTelegram($request->all());
+
+    return response()->json(['ok' => true]);
+
+})
+    ->middleware('throttle:60,1')
+    ->name('telegram.webhook');
 
 
 /*
@@ -886,6 +946,12 @@ Route::middleware([
 
             Route::put('/akun/{akun}/password', [AkunController::class, 'resetPassword'])
                 ->name('admin.akun.password');
+
+            Route::put('/akun/{akun}/verifikasi', [AkunController::class, 'verifikasiManual'])
+                ->name('admin.akun.verifikasi');
+
+            Route::post('/pengaturan/telegram-webhook', [PengaturanController::class, 'hubungkanTelegram'])
+                ->name('admin.pengaturan.telegram');
 
             Route::get('/pengaturan', [PengaturanController::class, 'index'])
                 ->name('admin.pengaturan');

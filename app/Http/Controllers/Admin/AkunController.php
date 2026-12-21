@@ -197,4 +197,24 @@ class AkunController extends Controller
             ->route('admin.akun')
             ->with('success', 'Password ' . $akun->name . ' berhasil diatur ulang. Sampaikan password baru secara langsung ke yang bersangkutan.');
     }
+
+    /**
+     * Super Admin mengaktifkan akun peserta tanpa verifikasi email/WA/Telegram.
+     */
+    public function verifikasiManual(User $akun): RedirectResponse
+    {
+        if ($akun->isAdmin()) {
+            return back()->with('error', 'Akun pengelola tidak memerlukan verifikasi.');
+        }
+
+        if ($akun->hasVerifiedEmail()) {
+            return back()->with('error', 'Akun ' . $akun->name . ' sudah terverifikasi.');
+        }
+
+        $akun->markEmailAsVerified();
+
+        return redirect()
+            ->route('admin.akun')
+            ->with('success', 'Akun ' . $akun->name . ' berhasil diaktifkan.');
+    }
 }

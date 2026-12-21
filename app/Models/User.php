@@ -213,6 +213,16 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * role = admin
      */
+    /**
+     * Verifikasi akun mengikuti metode yang dipilih Super Admin
+     * (email, WhatsApp, Telegram, atau manual).
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        app(\App\Services\VerifikasiAkunService::class)->kirim($this);
+    }
+
+
     public function isAdmin(): bool
     {
         return in_array($this->role, self::ROLE_PENGELOLA, true);

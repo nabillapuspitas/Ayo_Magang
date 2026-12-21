@@ -32,6 +32,11 @@ return Application::configure(
 
         ]);
 
+        // Webhook bot Telegram dikirim oleh server Telegram (tanpa token CSRF).
+        $middleware->validateCsrfTokens(except: [
+            'telegram/webhook/*',
+        ]);
+
     })
 
     // =====================================================

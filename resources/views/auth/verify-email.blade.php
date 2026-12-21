@@ -299,6 +299,11 @@
                 font-size: 36px;
             }
         }
+        .otp-form { display: grid; gap: 10px; margin-bottom: 10px; text-align: left; }
+        .otp-label { font-size: 13px; font-weight: 600; color: #334155; }
+        .otp-input { width: 100%; padding: 14px; border: 1.5px solid #CBD5E1; border-radius: 14px; font-size: 26px; letter-spacing: .5em; text-align: center; font-weight: 700; box-sizing: border-box; }
+        .otp-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 4px rgba(37, 99, 235, .15); }
+        .resend-link { margin-top: 12px; background: none; border: 0; color: #2563EB; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; width: 100%; }
     </style>
 </head>
 
@@ -328,112 +333,141 @@
         </div>
 
 
+        @php($metode = $metode ?? 'email')
+
         {{-- =========================================================
-             ICON EMAIL
+             ICON & JUDUL SESUAI METODE VERIFIKASI
         ========================================================== --}}
         <div class="email-icon">
-            ✉
+            @if($metode === 'whatsapp') 💬 @elseif($metode === 'telegram') ✈ @elseif($metode === 'manual') ⏳ @else ✉ @endif
         </div>
 
-
-        {{-- =========================================================
-             TITLE
-        ========================================================== --}}
         <h1 class="title">
-            Verifikasi Email Anda
+            @if($metode === 'whatsapp')
+                Verifikasi Akun lewat WhatsApp
+            @elseif($metode === 'telegram')
+                Verifikasi Akun lewat Telegram
+            @elseif($metode === 'manual')
+                Menunggu Aktivasi Akun
+            @else
+                Verifikasi Email Anda
+            @endif
         </h1>
 
-
-        {{-- =========================================================
-             DESCRIPTION
-        ========================================================== --}}
         <p class="description">
-            Terima kasih telah mendaftar di Portal Magang Diskominfo.
-            Sebelum melanjutkan, silakan verifikasi alamat email
-            yang kamu gunakan saat membuat akun.
+            @if($metode === 'whatsapp')
+                Kami mengirim kode 6 angka ke WhatsApp
+                <strong>{{ $nomorSamar ?? '' }}</strong>.
+                Masukkan kode tersebut untuk mengaktifkan akun.
+            @elseif($metode === 'telegram')
+                Tekan tombol di bawah untuk membuka bot Telegram Diskominfo,
+                lalu tekan <strong>Start</strong>. Akun akan aktif otomatis.
+            @elseif($metode === 'manual')
+                Akun Anda sudah dibuat dan sedang menunggu aktivasi oleh
+                admin Diskominfo Kabupaten Grobogan. Silakan cek kembali halaman ini nanti.
+            @else
+                Terima kasih telah mendaftar di Portal Magang Diskominfo.
+                Sebelum melanjutkan, silakan verifikasi alamat email
+                yang kamu gunakan saat membuat akun.
+            @endif
         </p>
 
-
-        {{-- =========================================================
-             EMAIL USER
-        ========================================================== --}}
         @auth
-
-            <div class="email-address">
-                {{ auth()->user()->email }}
-            </div>
-
+            @if($metode === 'email')
+                <div class="email-address">
+                    {{ auth()->user()->email }}
+                </div>
+            @endif
         @endauth
 
 
         {{-- =========================================================
-             SUCCESS MESSAGE
+             PESAN
         ========================================================== --}}
         @if (session('status'))
-
-            <div class="alert alert-success">
-                {{ session('status') }}
-            </div>
-
+            <div class="alert alert-success">{{ session('status') }}</div>
         @endif
 
+        @if (session('gagal'))
+            <div class="alert alert-error">{{ session('gagal') }}</div>
+        @endif
 
-        {{-- =========================================================
-             VALIDATION / ERROR MESSAGE
-        ========================================================== --}}
         @if ($errors->any())
-
-            <div class="alert alert-error">
-
-                {{ $errors->first() }}
-
-            </div>
-
+            <div class="alert alert-error">{{ $errors->first() }}</div>
         @endif
 
-
-        {{-- =========================================================
-             SUCCESS FROM REGISTER
-        ========================================================== --}}
         @if (session('success'))
-
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-
+            <div class="alert alert-success">{{ session('success') }}</div>
         @endif
 
 
         {{-- =========================================================
-             RESEND VERIFICATION EMAIL
+             AKSI SESUAI METODE
         ========================================================== --}}
-        <form
-            method="POST"
-            action="{{ route('verification.send') }}"
-        >
+        @if($metode === 'whatsapp')
 
-            @csrf
+            <form method="POST" action="{{ route('verification.otp') }}" class="otp-form">
+                @csrf
+                <label for="kode" class="otp-label">Kode verifikasi</label>
+                <input id="kode" name="kode" class="otp-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+                       autocomplete="one-time-code" placeholder="••••••" required autofocus>
+                <button type="submit" class="verify-button">Verifikasi Akun</button>
+            </form>
 
-            <button
-                type="submit"
-                class="verify-button"
-            >
-                Kirim Ulang Email Verifikasi
-            </button>
+            <form method="POST" action="{{ route('verification.send') }}">
+                @csrf
+                <button type="submit" class="resend-link">Kirim ulang kode ke WhatsApp</button>
+            </form>
 
-        </form>
+            <p class="help-text">
+                Kode berlaku 10 menit. Jika nomor WhatsApp salah atau kode tidak masuk,
+                hubungi admin Diskominfo agar akun diaktifkan.
+            </p>
 
+        @elseif($metode === 'telegram')
 
-        {{-- =========================================================
-             INFORMATION
-        ========================================================== --}}
-        <p class="help-text">
-            Belum menerima email?
-            Periksa folder <strong>Spam</strong> atau
-            <strong>Promosi</strong> pada Gmail kamu.
-            Jika masih belum ada, klik tombol di atas untuk
-            mengirim ulang email verifikasi.
-        </p>
+            @if($tautanTelegram)
+                <a href="{{ $tautanTelegram }}" target="_blank" rel="noopener" class="verify-button" style="display:block;text-align:center;text-decoration:none;">
+                    Buka Bot Telegram
+                </a>
+                <a href="{{ route('verification.notice') }}" class="resend-link" style="display:block;text-align:center;">
+                    Sudah menekan Start? Muat ulang halaman ini
+                </a>
+            @else
+                <div class="alert alert-error">Bot Telegram belum dikonfigurasi. Hubungi admin Diskominfo.</div>
+            @endif
+
+            <p class="help-text">
+                Tautan berlaku 60 menit. Pastikan aplikasi Telegram sudah terpasang dan masuk dengan akun Anda.
+            </p>
+
+        @elseif($metode === 'manual')
+
+            <a href="{{ route('verification.notice') }}" class="verify-button" style="display:block;text-align:center;text-decoration:none;">
+                Cek Status Aktivasi
+            </a>
+
+            <p class="help-text">
+                Jika akun belum aktif dalam waktu lama, hubungi admin Diskominfo
+                melalui kontak yang tertera di halaman beranda.
+            </p>
+
+        @else
+
+            <form method="POST" action="{{ route('verification.send') }}">
+                @csrf
+                <button type="submit" class="verify-button">Kirim Ulang Email Verifikasi</button>
+            </form>
+
+            <p class="help-text">
+                Belum menerima email?
+                Periksa folder <strong>Spam</strong> atau
+                <strong>Promosi</strong> pada Gmail kamu.
+                Jika masih belum ada, klik tombol di atas untuk
+                mengirim ulang email verifikasi.
+            </p>
+
+        @endif
 
 
         {{-- =========================================================
