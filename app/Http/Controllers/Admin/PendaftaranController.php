@@ -943,15 +943,17 @@ class PendaftaranController extends Controller
         string $jenis
     ): StreamedResponse {
         /*
-        | Surat pengantar tersimpan di disk "public". Dibuka lewat route ini
+        | Surat pengantar tersimpan di disk privat "local" (unggahan lama
+        | mungkin masih di "public"). Dibuka lewat route ini
         | (bukan /storage/...) agar tetap bisa dibuka walau folder
         | public/storage belum dibuat dengan "php artisan storage:link",
         | dan hanya pemilik pendaftaran atau admin yang bisa membukanya.
         */
         if ($jenis === 'surat-pengantar') {
             $path = $pendaftaran->surat_pengantar;
+            $disk = $pendaftaran->diskSuratPengantar();
 
-            if (!$path || !Storage::disk('public')->exists($path)) {
+            if (!$path || !$disk) {
                 abort(404, 'Surat pengantar tidak ditemukan.');
             }
 
@@ -960,7 +962,7 @@ class PendaftaranController extends Controller
                 . \Illuminate\Support\Str::slug($pendaftaran->user?->name ?? 'peserta')
                 . '.' . $ext;
 
-            return Storage::disk('public')->response($path, $nama, [], 'inline');
+            return Storage::disk($disk)->response($path, $nama, [], 'inline');
         }
 
         $kolom = match ($jenis) {

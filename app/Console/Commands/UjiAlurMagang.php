@@ -332,6 +332,7 @@ class UjiAlurMagang extends Command
 
         foreach ($peserta->pendaftarans as $p) {
             if ($p->surat_pengantar) {
+                Storage::disk('local')->delete($p->surat_pengantar);
                 Storage::disk('public')->delete($p->surat_pengantar);
             }
             foreach (['surat_balasan', 'sertifikat'] as $kolom) {

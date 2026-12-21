@@ -122,7 +122,8 @@ class AkunController extends Controller
             ->filter();
 
         $filePrivat = $akun->pendaftarans
-            ->pluck('surat_balasan')
+            ->pluck('surat_pengantar')
+            ->merge($akun->pendaftarans->pluck('surat_balasan'))
             ->merge($akun->pendaftarans->pluck('sertifikat'))
             ->filter();
 
