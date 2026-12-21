@@ -1719,7 +1719,6 @@
                                     <span
                                         id="requiredIndicator"
                                         class="detail-required"
-                                        style="display: none;"
                                     >
                                         *
                                     </span>
@@ -1733,12 +1732,13 @@
                                     maxlength="2000"
                                     class="detail-form-textarea"
                                     placeholder="Masukkan catatan atau informasi untuk peserta..."
+                                    required
                                 >{{ old('catatan_admin') }}</textarea>
 
                                 <div class="detail-form-hint">
-                                    Catatan wajib diisi jika pendaftaran
-                                    dikembalikan untuk perbaikan atau
-                                    peserta dinyatakan diterima.
+                                    Catatan wajib diisi untuk setiap keputusan
+                                    (verifikasi, perbaikan, diterima, ditolak,
+                                    maupun selesai). Catatan dikirim ke peserta.
                                 </div>
 
                                 <div
@@ -2202,11 +2202,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        const needsNote =
-            [
-                'diterima',
-                'perlu_perbaikan'
-            ].includes(statusSelect.value);
+        // catatan wajib untuk semua keputusan
+        const needsNote = true;
 
 
         catatanAdmin.required =
@@ -2253,14 +2250,7 @@ document.addEventListener('DOMContentLoaded', function () {
             'submit',
             function (event) {
 
-                const needsNote =
-                    statusSelect &&
-                    [
-                        'diterima',
-                        'perlu_perbaikan'
-                    ].includes(
-                        statusSelect.value
-                    );
+                const needsNote = !!statusSelect;
 
 
                 if (
@@ -2271,9 +2261,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     event.preventDefault();
 
-                    alert(
-                        'Catatan admin wajib diisi ketika pendaftaran dikembalikan untuk perbaikan atau peserta dinyatakan diterima.'
-                    );
+                    if (requiredNote) {
+                        requiredNote.classList.add('show');
+                    }
 
                     catatanAdmin.focus();
 
