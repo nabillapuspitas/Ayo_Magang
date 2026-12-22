@@ -469,6 +469,40 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertDatabaseMissing('notifications', ['user_id' => $p2->user_id, 'type' => 'magang_selesai', 'channel' => 'website']);
     }
 
+    public function test_perlu_perbaikan_dan_ditolak_dikirim_ke_email_dan_whatsapp(): void
+    {
+        $admin = $this->admin();
+        $kasus = [
+            'perlu_perbaikan' => ['perlu_perbaikan', 'Tanda tangan surat belum ada.'],
+            'ditolak' => ['pendaftaran_ditolak', 'Kuota periode ini penuh.'],
+        ];
+
+        foreach ($kasus as $status => [$type, $catatan]) {
+            $peserta = $this->peserta();
+            $p = Pendaftaran::create([
+                'user_id' => $peserta->id, 'no_hp' => '081234567890',
+                'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'verifikasi',
+            ]);
+
+            $this->actingAs($admin)
+                ->put(route('admin.pendaftaran.status', $p), ['status' => $status, 'catatan_admin' => $catatan])
+                ->assertSessionHasNoErrors();
+
+            Mail::assertSent(
+                \App\Mail\PemberitahuanPeserta::class,
+                fn ($m) => $m->hasTo($peserta->email) && str_contains($m->pesan, $catatan)
+            );
+            foreach (['email', 'whatsapp'] as $saluran) {
+                $this->assertSame(1, \App\Models\Notification::where('user_id', $peserta->id)
+                    ->where('type', $type)->where('channel', $saluran)->count());
+            }
+            // notifikasi website tetap satu, tidak dobel
+            $this->assertSame(1, \App\Models\Notification::where('user_id', $peserta->id)
+                ->where(fn ($q) => $q->whereNull('channel')->orWhere('channel', 'website'))->count());
+        }
+        Mail::assertSent(\App\Mail\PemberitahuanPeserta::class, 2);
+    }
+
     public function test_keterangan_dokumen_mengikuti_kondisi_sebenarnya(): void
     {
         $this->divisi();
