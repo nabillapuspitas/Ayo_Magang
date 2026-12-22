@@ -24,6 +24,7 @@ class Alumni extends Model
     protected $fillable = [
         'pendaftaran_id',
         'nama',
+        'tahun_magang',
         'division_id',
         'photo',
         'internship_activity',
@@ -44,6 +45,7 @@ class Alumni extends Model
         return [
             'pendaftaran_id' => 'integer',
             'division_id' => 'integer',
+            'tahun_magang' => 'integer',
             'is_active' => 'boolean',
         ];
     }
@@ -353,30 +355,26 @@ class Alumni extends Model
     */
     
     /**
-     * ACCESSOR TAHUN ALUMNI
+     * TAHUN ALUMNI
      *
-     * Logika Penentuan Tahun:
-     * 1. Jika terhubung ke tabel pendaftarans -> Ambil tahun dari pendaftarans.updated_at.
-     * 2. Jika alumni manual (pendaftaran_id NULL) -> Ambil tahun dari alumnis.created_at.
+     * 1. Alumni dari pendaftaran -> tahun saat magang ditandai selesai.
+     * 2. Alumni manual -> tahun_magang yang diisi admin.
+     * 3. Data manual lama yang tahunnya belum diisi -> tahun data dibuat.
      */
-    public function getGraduationYearAttribute()
+    public function getGraduationYearAttribute(): int|string
     {
-        // 1. Jika ada relasi pendaftaran & memiliki data updated_at
-        if ($this->pendaftaran?->updated_at) {
-            return $this->pendaftaran->updated_at->format('Y');
-        }
-    
-        // 2. Fallback untuk alumni manual: Ambil tahun dari created_at milik tabel alumnis
-        if ($this->created_at) {
-            return $this->created_at->format('Y');
-        }
-    
-        // 3. Cadangan akhir jika data tanggal tidak tersedia
-        return '-';
+        return $this->completion_date?->year
+            ?? $this->tahun_magang
+            ?? $this->created_at?->year
+            ?? '-';
     }
-    
-    
-    
+
+    public function isManual(): bool
+    {
+        return $this->pendaftaran_id === null;
+    }
+
+
     /*
     |--------------------------------------------------------------------------
     | TANGGAL SELESAI MAGANG
@@ -385,8 +383,7 @@ class Alumni extends Model
 
     public function getCompletionDateAttribute()
     {
-        return $this->pendaftaran
-            ?->updated_at;
+        return $this->pendaftaran?->tanggalSelesai();
     }
 
 

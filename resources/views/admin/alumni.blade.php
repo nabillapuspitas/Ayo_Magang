@@ -723,12 +723,7 @@
                     |--------------------------------------------------------------------------
                     */
 
-                    $completionDate =
-                        $alumni->pendaftaran?->updated_at;
-
-                    $graduationYear = $completionDate
-                        ? $completionDate->year
-                        : '-';
+                    $graduationYear = $alumni->graduation_year;
 
 
                     /*
