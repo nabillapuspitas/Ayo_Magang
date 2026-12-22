@@ -622,6 +622,7 @@
     @php
         $perluTindakanBanner = $pendaftarans->whereIn('status', ['verifikasi', 'perlu_perbaikan'])->count();
         $menungguPenempatanBanner = $pendaftarans->whereNull('division_id')->whereIn('status', ['verifikasi', 'perlu_perbaikan'])->count();
+        $belumSertifikatBanner = $pendaftarans->filter->menungguSertifikat()->count();
     @endphp
     @include('partials.panel-banner', [
         'kicker' => 'Administrasi Magang',
@@ -630,6 +631,7 @@
         'stats' => [
             ['nilai' => $perluTindakanBanner, 'label' => 'Perlu tindakan', 'sorot' => $perluTindakanBanner > 0],
             ['nilai' => $menungguPenempatanBanner, 'label' => 'Menunggu penempatan'],
+            ['nilai' => $belumSertifikatBanner, 'label' => 'Belum ada sertifikat', 'sorot' => $belumSertifikatBanner > 0],
         ],
         'aksi' => [
             ['label' => 'Lihat yang menunggu', 'url' => route('admin.pendaftaran', ['status' => 'verifikasi']), 'utama' => true, 'ikon' => 'panah'],
@@ -1017,6 +1019,7 @@
                         'perlu_perbaikan' => 'Perlu Perbaikan',
                         'diterima' => 'Diterima',
                         'selesai' => 'Selesai',
+                        'belum_sertifikat' => 'Belum ada sertifikat',
                         'ditolak' => 'Ditolak',
                     ] as $value => $label)
                         <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>
@@ -1290,6 +1293,19 @@
                                             Selesai Magang
 
                                         </span>
+
+                                        @if($pendaftaran->menungguSertifikat())
+                                            <a
+                                                href="{{ route('admin.pendaftaran.detail', $pendaftaran) }}"
+                                                class="status-pill status-perbaikan"
+                                                style="margin-top: 6px; text-decoration: none;"
+                                                title="Unggah sertifikat peserta ini"
+                                            >
+                                                <span class="status-dot"></span>
+                                                Belum ada sertifikat
+                                            </a>
+                                        @endif
+
 
 
                                     @elseif(

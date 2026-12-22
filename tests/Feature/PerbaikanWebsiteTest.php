@@ -469,6 +469,39 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertDatabaseMissing('notifications', ['user_id' => $p2->user_id, 'type' => 'magang_selesai', 'channel' => 'website']);
     }
 
+    public function test_keterangan_dokumen_mengikuti_kondisi_sebenarnya(): void
+    {
+        $this->divisi();
+        $peserta = $this->peserta();
+        $admin = $this->admin();
+        $p = Pendaftaran::create([
+            'user_id' => $peserta->id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'selesai',
+        ]);
+        $lain = Pendaftaran::create([
+            'user_id' => $this->peserta()->id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/c.pdf', 'status' => 'diterima',
+        ]);
+        $filter = route('admin.pendaftaran', ['status' => 'belum_sertifikat']);
+
+        $this->actingAs($peserta)->get(route('mahasiswa.status'))->assertOk()
+            ->assertSee('Sertifikat disiapkan')->assertDontSee('Sertifikat terbit')
+            ->assertSee('Surat balasan disiapkan')->assertDontSee('Surat balasan dikirim');
+        $this->actingAs($admin)->get($filter)->assertOk()
+            ->assertSee('Unggah sertifikat peserta ini')
+            ->assertSee(route('admin.pendaftaran.detail', $p))
+            ->assertDontSee(route('admin.pendaftaran.detail', $lain));
+
+        $p->update(['sertifikat' => 'sertifikat/a.pdf', 'surat_balasan' => 'surat-balasan/a.pdf']);
+
+        $this->actingAs($peserta)->get(route('mahasiswa.status'))->assertOk()
+            ->assertSee('Sertifikat terbit')->assertDontSee('Sertifikat disiapkan')
+            ->assertSee('Surat balasan dikirim');
+        $this->actingAs($admin)->get($filter)->assertOk()
+            ->assertDontSee('Unggah sertifikat peserta ini')
+            ->assertDontSee(route('admin.pendaftaran.detail', $p));
+    }
+
     public function test_verifikasi_email_tetap_default(): void
     {
         \Illuminate\Support\Facades\Notification::fake();

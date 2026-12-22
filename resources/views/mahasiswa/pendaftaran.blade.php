@@ -1721,7 +1721,7 @@
                     ['judul' => 'Penempatan', 'ket' => $pa->division?->name ? \Illuminate\Support\Str::limit($pa->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pa->division_id],
                     ['judul' => 'Verifikasi', 'ket' => $st === 'diterima' ? 'Selesai diperiksa' : ($st === 'perlu_perbaikan' ? 'Perlu perbaikan' : 'Sedang diperiksa'), 'selesai' => $st === 'diterima'],
                     ['judul' => 'Diterima', 'ket' => $st === 'diterima' ? 'Sedang magang' : 'Belum diputuskan', 'selesai' => $st === 'diterima'],
-                    ['judul' => 'Selesai', 'ket' => 'Sertifikat terbit', 'selesai' => false],
+                    ['judul' => 'Selesai', 'ket' => 'Setelah magang', 'selesai' => false],
                 ];
                 $idxAktif = collect($tahapAktif)->search(fn ($t) => ! $t['selesai']);
             @endphp

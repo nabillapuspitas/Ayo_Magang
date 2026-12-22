@@ -1122,7 +1122,8 @@ class PendaftaranController extends Controller
 
                 return str_contains($teks, $q);
             }))
-            ->when($status, fn ($items) => $items->where('status', $status))
+            ->when($status === 'belum_sertifikat', fn ($items) => $items->filter(fn ($p) => $p->menungguSertifikat()))
+            ->when($status && $status !== 'belum_sertifikat', fn ($items) => $items->where('status', $status))
             ->when($divisionId === 'belum', fn ($items) => $items->whereNull('division_id'))
             ->when($divisionId && $divisionId !== 'belum', fn ($items) => $items->where('division_id', (int) $divisionId))
             ->when($oleh, fn ($items) => $items->where('ditempatkan_oleh', $oleh))
