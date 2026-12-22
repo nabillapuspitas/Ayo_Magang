@@ -143,17 +143,11 @@
                 >
 
                     <div class="sidebar-user-avatar">
-
-                        {{
-                            strtoupper(
-                                substr(
-                                    auth()->user()->name ?? 'U',
-                                    0,
-                                    1
-                                )
-                            )
-                        }}
-
+                        @if(auth()->user()->foto_profil)
+                            <img src="{{ asset('storage/' . auth()->user()->foto_profil) }}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">
+                        @else
+                            {{ mb_strtoupper(mb_substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                        @endif
                     </div>
 
 
@@ -508,18 +502,12 @@
 
 
                         <div class="avatar">
-
-                            {{
-                                strtoupper(
-                                    substr(
-                                        auth()->user()->name ?? 'U',
-                                        0,
-                                        1
-                                    )
-                                )
-                            }}
-
-                        </div>
+                        @if(auth()->user()->foto_profil)
+                            <img src="{{ asset('storage/' . auth()->user()->foto_profil) }}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">
+                        @else
+                            {{ mb_strtoupper(mb_substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                        @endif
+                    </div>
 
                     </div>
 
