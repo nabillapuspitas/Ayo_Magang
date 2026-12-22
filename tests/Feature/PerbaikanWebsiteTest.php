@@ -35,6 +35,10 @@ class PerbaikanWebsiteTest extends TestCase
         Storage::fake('public');
         Storage::fake('local');
         Mail::fake();
+
+        // anggap WhatsApp (Fonnte) aktif, tetapi tidak benar-benar mengirim
+        config(['services.whatsapp.driver' => 'fonnte', 'services.whatsapp.fonnte_token' => 'token-tes']);
+        \Illuminate\Support\Facades\Http::fake(['api.fonnte.com/*' => \Illuminate\Support\Facades\Http::response(['status' => true])]);
     }
 
     private function admin(): User
@@ -171,7 +175,7 @@ class PerbaikanWebsiteTest extends TestCase
 
         $kanal = Notification::where('user_id', $peserta->id)->pluck('channel')->all();
         $this->assertContains('email', $kanal);
-        $this->assertContains('whatsapp', $kanal); // mode log
+        $this->assertContains('whatsapp', $kanal);
         $this->assertContains('website', $kanal);
 
         // riwayat: daftar, penetapan divisi, diterima
@@ -501,6 +505,57 @@ class PerbaikanWebsiteTest extends TestCase
                 ->where(fn ($q) => $q->whereNull('channel')->orWhere('channel', 'website'))->count());
         }
         Mail::assertSent(\App\Mail\PemberitahuanPeserta::class, 2);
+    }
+
+    public function test_whatsapp_belum_aktif_tidak_dilaporkan_terkirim(): void
+    {
+        config(['services.whatsapp.driver' => 'log']);
+        $peserta = $this->peserta();
+        $p = Pendaftaran::create([
+            'user_id' => $peserta->id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'verifikasi',
+        ]);
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.pendaftaran.status', $p), ['status' => 'ditolak', 'catatan_admin' => 'Kuota penuh.']);
+
+        $pesan = session('success');
+        $this->assertStringContainsString('juga ke email.', $pesan);
+        $this->assertStringContainsString('Pengiriman WhatsApp belum diaktifkan', $pesan);
+        $this->assertDatabaseMissing('notifications', ['user_id' => $peserta->id, 'channel' => 'whatsapp']);
+    }
+
+    public function test_login_dikunci_setelah_lima_kali_salah(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'password' => bcrypt('Benar12345')]);
+        $lain = User::factory()->create(['role' => 'admin', 'password' => bcrypt('Benar12345')]);
+
+        // login benar menghapus hitungan salah sebelumnya
+        for ($i = 0; $i < 4; $i++) {
+            $this->post(route('login.post'), ['email' => $user->email, 'password' => 'salah']);
+        }
+        $this->post(route('login.post'), ['email' => $user->email, 'password' => 'Benar12345']);
+        $this->assertAuthenticatedAs($user);
+        $this->post(route('logout'));
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post(route('login.post'), ['email' => $user->email, 'password' => 'salah'])
+                ->assertSessionHasErrors(['email' => 'Email atau password tidak sesuai.']);
+        }
+
+        // password benar pun ditolak selama terkunci
+        $this->post(route('login.post'), ['email' => $user->email, 'password' => 'Benar12345'])
+            ->assertSessionHasErrors(['email' => 'Terlalu banyak percobaan login. Silakan coba lagi dalam 5 menit.']);
+        $this->assertGuest();
+
+        // akun lain tidak ikut terkunci
+        $this->post(route('login.post'), ['email' => $lain->email, 'password' => 'Benar12345']);
+        $this->assertAuthenticatedAs($lain);
+        $this->post(route('logout'));
+
+        $this->travel(6)->minutes();
+        $this->post(route('login.post'), ['email' => $user->email, 'password' => 'Benar12345']);
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_keterangan_dokumen_mengikuti_kondisi_sebenarnya(): void
