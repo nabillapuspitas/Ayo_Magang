@@ -172,6 +172,7 @@ class LandingController extends Controller
                 'division',
                 'pendaftaran.user',
                 'pendaftaran.division',
+                'pendaftaran.riwayatSelesai',
             ])
 
             /*

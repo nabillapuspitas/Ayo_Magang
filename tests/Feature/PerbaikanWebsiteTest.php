@@ -1006,6 +1006,68 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertSame(['Hukum'], $manual->fresh()->daftarJurusan());
     }
 
+    public function test_alumni_manual_bisa_diedit_dan_dicari(): void
+    {
+        $divisi = $this->divisi();
+        $this->actingAs($this->admin());
+
+        // tahun wajib untuk alumni manual
+        $this->post(route('admin.alumni.store'), ['nama' => 'Budi Lama'])->assertSessionHasErrors('tahun_magang');
+        $this->post(route('admin.alumni.store'), ['nama' => 'Budi Lama', 'tahun_magang' => 2021, 'is_active' => 1])
+            ->assertSessionHasNoErrors();
+        $alumni = \App\Models\Alumni::firstOrFail();
+        $this->assertSame(2021, $alumni->graduation_year);
+
+        $this->get(route('admin.alumni.edit', $alumni))->assertOk()->assertSee('name="nama"', false)->assertSee('value="2021"', false);
+        $this->put(route('admin.alumni.update', $alumni), [
+            'nama' => 'Budi Santoso', 'tahun_magang' => 2020, 'division_id' => $divisi->id, 'current_activity' => 'Bekerja', 'is_active' => 1,
+        ])->assertSessionHasNoErrors();
+        $alumni->refresh();
+        $this->assertSame(['Budi Santoso', 2020, 'Bekerja', $divisi->id, null],
+            [$alumni->nama, $alumni->tahun_magang, $alumni->current_activity, $alumni->division_id, $alumni->pendaftaran_id]);
+
+        $this->put(route('admin.alumni.update', $alumni), ['nama' => '', 'tahun_magang' => 1800])
+            ->assertSessionHasErrors(['nama', 'tahun_magang']);
+
+        $lihat = fn (array $q) => $this->get(route('admin.alumni.index', $q))->assertOk();
+        $lihat(['search' => 'Santoso'])->assertSee('Budi Santoso');
+        $lihat(['search' => 'Tidak Ada'])->assertDontSee('Budi Santoso');
+        $lihat(['year' => 2020])->assertSee('Budi Santoso');
+        $lihat(['year' => now()->year])->assertDontSee('Budi Santoso');
+        $this->get(route('home'))->assertOk()->assertSee('data-alumni-year="2020"', false);
+    }
+
+    public function test_tahun_alumni_mengikuti_tanggal_selesai_bukan_unggah_sertifikat(): void
+    {
+        $divisi = $this->divisi();
+        $admin = $this->admin();
+        $this->travelTo('2026-12-20 09:00:00');
+        $peserta = $this->peserta();
+        $p = Pendaftaran::create([
+            'user_id' => $peserta->id, 'division_id' => $divisi->id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'diterima',
+        ]);
+        $this->actingAs($admin)->put(route('admin.pendaftaran.status', $p), ['status' => 'selesai']);
+
+        $this->travelTo('2027-01-15 09:00:00');
+        $this->actingAs($admin)->post(route('admin.pendaftaran.sertifikat', $p), [
+            'sertifikat' => UploadedFile::fake()->create('s.pdf', 50, 'application/pdf'),
+        ])->assertSessionHasNoErrors();
+        $this->assertSame(2027, $p->fresh()->updated_at->year);
+
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['pendaftaran_id' => $p->id, 'is_active' => 1])
+            ->assertSessionHasNoErrors();
+        $alumni = \App\Models\Alumni::with('pendaftaran.riwayatSelesai')->firstOrFail();
+        $this->assertSame(2026, $alumni->graduation_year);
+
+        // edit alumni dari pendaftaran tetap berjalan
+        $this->actingAs($admin)->put(route('admin.alumni.update', $alumni), [
+            'pendaftaran_id' => $p->id, 'current_activity' => 'Kuliah', 'is_active' => 1,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('Kuliah', $alumni->fresh()->current_activity);
+        $this->actingAs($admin)->get(route('admin.alumni.index', ['year' => 2026]))->assertSee($peserta->name);
+    }
+
     public function test_alumni_dari_pendaftaran_selesai_atau_manual(): void
     {
         $admin = $this->admin();
@@ -1031,7 +1093,7 @@ class PerbaikanWebsiteTest extends TestCase
             ->assertSessionHasErrors('pendaftaran_id');
 
         // alumni lama manual
-        $this->actingAs($admin)->post(route('admin.alumni.store'), ['nama' => 'Alumni 2019', 'division_id' => $divisi->id, 'is_active' => 1])
+        $this->actingAs($admin)->post(route('admin.alumni.store'), ['nama' => 'Alumni 2019', 'tahun_magang' => 2019, 'division_id' => $divisi->id, 'is_active' => 1])
             ->assertSessionHasNoErrors();
         $this->assertDatabaseHas('alumnis', ['nama' => 'Alumni 2019', 'division_id' => $divisi->id, 'pendaftaran_id' => null]);
 

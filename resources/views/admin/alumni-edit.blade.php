@@ -42,7 +42,18 @@
         </div>
     
         <div class="form-group">
-            @if ($alumni->nama)
+            @if ($alumni->isManual())
+                {{-- Alumni lama tanpa data pendaftaran: nama dan tahun bisa diubah --}}
+                <label for="nama">Nama Alumni <span>*</span></label>
+                <input type="text" id="nama" name="nama" maxlength="200" class="@error('nama') is-invalid @enderror" value="{{ old('nama', $alumni->nama) }}" required>
+                @error('nama') <small class="error-text">{{ $message }}</small> @enderror
+        </div>
+
+        <div class="form-group" style="margin-top:18px">
+                <label for="tahun_magang">Tahun Magang <span>*</span></label>
+                <input type="number" id="tahun_magang" name="tahun_magang" min="2000" max="{{ now()->year }}" inputmode="numeric" class="@error('tahun_magang') is-invalid @enderror" value="{{ old('tahun_magang', $alumni->tahun_magang) }}" placeholder="Contoh: 2024" required>
+                @error('tahun_magang') <small class="error-text">{{ $message }}</small> @enderror
+            @elseif ($alumni->nama)
                 {{-- TAMPILAN 1: Jika alumnis.nama ADA ISINYA --}}
                 <label for="nama_display">Nama Peserta Alumni <span>*</span></label>
                 <input 
@@ -95,7 +106,7 @@
                 <div class="form-group">
                     <label for="division_id">Divisi</label>
                     <select id="division_id" name="division_id" class="@error('division_id') is-invalid @enderror">
-                        <option value="">-- Gunakan Divisi dari Pendaftaran --</option>
+                        <option value="">{{ $alumni->isManual() ? '-- Pilih Divisi --' : '-- Gunakan Divisi dari Pendaftaran --' }}</option>
                         @foreach ($divisions as $division)
                             <option value="{{ $division->id }}" @selected((string) old('division_id', $alumni->division_id) === (string) $division->id)>{{ $division->name }}</option>
                         @endforeach

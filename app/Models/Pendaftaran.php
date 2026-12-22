@@ -703,6 +703,28 @@ class Pendaftaran extends Model
         )->latest('id');
     }
 
+    public function riwayatSelesai(): HasOne
+    {
+        // saat status berubah menjadi selesai (bukan catatan unggah sertifikat)
+        return $this->hasOne(PendaftaranStatusHistory::class, 'pendaftaran_id')
+            ->where('status_baru', 'selesai')
+            ->where(fn ($q) => $q->whereNull('status_lama')->orWhere('status_lama', '!=', 'selesai'))
+            ->oldest('id');
+    }
+
+    /**
+     * Tanggal admin menandai magang selesai. Data lama yang belum punya
+     * riwayat status memakai updated_at.
+     */
+    public function tanggalSelesai(): ?\Illuminate\Support\Carbon
+    {
+        if ($this->status !== 'selesai') {
+            return null;
+        }
+
+        return $this->riwayatSelesai?->created_at ?? $this->updated_at;
+    }
+
     /**
      * Catat perubahan status ke tabel riwayat.
      */

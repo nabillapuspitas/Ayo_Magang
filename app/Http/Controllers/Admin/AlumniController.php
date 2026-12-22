@@ -20,6 +20,13 @@ class AlumniController extends Controller
      */
     public function index(Request $request): View
     {
+        // id alumni => tahun magang (dari riwayat selesai atau isian manual)
+        $tahunPerAlumni = Alumni::query()
+            ->with('pendaftaran.riwayatSelesai')
+            ->get()
+            ->mapWithKeys(fn (Alumni $alumni) => [$alumni->id => $alumni->graduation_year]);
+
+
         /*
         |--------------------------------------------------------------------------
         | QUERY ALUMNI
@@ -28,6 +35,7 @@ class AlumniController extends Controller
 
         $query = Alumni::query()
             ->with([
+                'pendaftaran.riwayatSelesai',
                 'pendaftaran.user',
                 'pendaftaran.division',
                 'division',
@@ -77,6 +85,10 @@ class AlumniController extends Controller
 
                     }
                 );
+
+
+                // nama yang tersimpan di data alumni (termasuk alumni manual)
+                $q->orWhere('nama', 'like', "%{$search}%");
 
 
                 /*
@@ -138,17 +150,7 @@ class AlumniController extends Controller
 
             $year = (int) $request->input('year');
 
-            $query->whereHas(
-                'pendaftaran',
-                function ($pendaftaranQuery) use ($year) {
-
-                    $pendaftaranQuery->whereYear(
-                        'updated_at',
-                        $year
-                    );
-
-                }
-            );
+            $query->whereIn('id', $tahunPerAlumni->filter(fn ($tahun) => $tahun === $year)->keys());
         }
 
 
@@ -223,20 +225,8 @@ class AlumniController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $years = Pendaftaran::query()
-            ->where('status', 'selesai')
-            ->whereNotNull('updated_at')
-            ->get([
-                'updated_at',
-            ])
-            ->map(function ($pendaftaran) {
-
-                return $pendaftaran
-                    ->updated_at
-                    ?->year;
-
-            })
-            ->filter()
+        $years = $tahunPerAlumni
+            ->filter(fn ($tahun) => is_int($tahun))
             ->unique()
             ->sortDesc()
             ->values();
@@ -299,19 +289,8 @@ class AlumniController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $recentAlumni = Alumni::query()
-            ->whereHas(
-                'pendaftaran',
-                function ($query) {
-
-                    $query->where(
-                        'updated_at',
-                        '>=',
-                        now()->subYears(2)
-                    );
-
-                }
-            )
+        $recentAlumni = $tahunPerAlumni
+            ->filter(fn ($tahun) => is_int($tahun) && $tahun >= now()->year - 1)
             ->count();
 
 
@@ -434,6 +413,14 @@ class AlumniController extends Controller
                     'max:200',
                 ],
                 
+                'tahun_magang' => [
+                    'required_without:pendaftaran_id',
+                    'nullable',
+                    'integer',
+                    'min:2000',
+                    'max:' . now()->year,
+                ],
+
                 'pendaftaran_id' => [
                     'nullable',
                     'integer',
@@ -482,6 +469,7 @@ class AlumniController extends Controller
             [
                 'nama.required_without' => 'Pilih peserta dari pendaftaran selesai, atau isi nama alumni lama.',
                 'pendaftaran_id.exists' => 'Pendaftaran yang dipilih belum berstatus Selesai.',
+                ...self::pesanTahunMagang(),
                 'nama.max' => 'Nama alumni maksimal 200 karakter.',
                 'pendaftaran_id.unique' => 'ID Pendaftaran ini sudah terdaftar sebagai alumni.',
                 'division_id.exists' => 'Divisi yang dipilih tidak valid.',
@@ -505,6 +493,11 @@ class AlumniController extends Controller
         /* Nama otomatis dari akun peserta bila dipilih dari pendaftaran */
         if (! empty($validated['pendaftaran_id']) && blank($validated['nama'] ?? null)) {
             $validated['nama'] = Pendaftaran::with('user')->find($validated['pendaftaran_id'])?->user?->name;
+        }
+
+        // tahun alumni dari pendaftaran mengikuti tanggal selesai magangnya
+        if (! empty($validated['pendaftaran_id'])) {
+            $validated['tahun_magang'] = null;
         }
 
         $validated['division_id'] = $this->divisiManualAlumni(
@@ -668,6 +661,7 @@ class AlumniController extends Controller
         Request $request,
         Alumni $alumni
     ) {
+        $manual = $alumni->isManual();
         /*
         |--------------------------------------------------------------------------
         | VALIDASI
@@ -676,8 +670,25 @@ class AlumniController extends Controller
 
         $validated = $request->validate(
             [
+                // alumni manual tidak punya pendaftaran: nama & tahun diisi sendiri
+                'nama' => [
+                    Rule::requiredIf($manual),
+                    'nullable',
+                    'string',
+                    'max:200',
+                ],
+
+                'tahun_magang' => [
+                    Rule::requiredIf($manual),
+                    'nullable',
+                    'integer',
+                    'min:2000',
+                    'max:' . now()->year,
+                ],
+
                 'pendaftaran_id' => [
-                    'required',
+                    Rule::requiredIf(! $manual),
+                    'nullable',
                     'integer',
                     'exists:pendaftarans,id',
                     Rule::unique(
@@ -725,6 +736,9 @@ class AlumniController extends Controller
                 ],
             ],
             [
+                'nama.required' => 'Nama alumni wajib diisi.',
+                'nama.max' => 'Nama alumni maksimal 200 karakter.',
+                ...self::pesanTahunMagang(),
                 'pendaftaran_id.required' =>
                     'Peserta alumni wajib dipilih.',
 
@@ -755,10 +769,13 @@ class AlumniController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $pendaftaran = Pendaftaran::with('user')->findOrFail($validated['pendaftaran_id']);
-
-        // Set kolom 'nama' di tabel alumni dengan nama dari relation user
-        $validated['nama'] = $pendaftaran->user?->name;
+        if ($manual) {
+            $validated['pendaftaran_id'] = null;
+        } else {
+            $pendaftaran = Pendaftaran::with('user')->findOrFail($validated['pendaftaran_id']);
+            $validated['nama'] = $pendaftaran->user?->name;
+            $validated['tahun_magang'] = null;
+        }
 
         $validated['division_id'] = $this->divisiManualAlumni(
             $validated['pendaftaran_id'] ?? null,
@@ -901,6 +918,17 @@ class AlumniController extends Controller
             );
     }
 
+
+    private static function pesanTahunMagang(): array
+    {
+        return [
+            'tahun_magang.required' => 'Tahun magang wajib diisi untuk alumni manual.',
+            'tahun_magang.required_without' => 'Tahun magang wajib diisi untuk alumni manual.',
+            'tahun_magang.integer' => 'Tahun magang harus berupa angka, misalnya 2024.',
+            'tahun_magang.min' => 'Tahun magang minimal 2000.',
+            'tahun_magang.max' => 'Tahun magang tidak boleh melebihi tahun ini.',
+        ];
+    }
 
     /**
      * Divisi manual hanya disimpan bila alumni tidak memiliki

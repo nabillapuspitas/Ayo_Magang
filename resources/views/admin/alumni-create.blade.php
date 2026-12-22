@@ -102,6 +102,12 @@
                 <small class="help-text">Untuk alumni lama, pilih juga divisinya di bagian berikutnya.</small>
             </div>
 
+            <div class="form-group af-field-manual" style="margin-top:18px">
+                <label for="tahun_magang">Tahun Magang <span>*</span></label>
+                <input type="number" id="tahun_magang" name="tahun_magang" min="2000" max="{{ now()->year }}" inputmode="numeric" class="@error('tahun_magang') is-invalid @enderror" value="{{ old('tahun_magang') }}" placeholder="Contoh: 2024">
+                @error('tahun_magang') <small class="error-text">{{ $message }}</small> @enderror
+            </div>
+
             <script>
             document.addEventListener('DOMContentLoaded', function () {
                 var radios = document.querySelectorAll('input[name="sumber"]');
@@ -110,16 +116,19 @@
                 var divisi = document.getElementById('division_id');
                 var info = document.getElementById('afDivisiInfo');
                 var blokP = document.querySelector('.af-field-pendaftaran');
-                var blokM = document.querySelector('.af-field-manual');
+                var blokM = document.querySelectorAll('.af-field-manual');
+                var tahun = document.getElementById('tahun_magang');
 
                 function terapkan() {
                     var dariDaftar = (document.querySelector('input[name="sumber"]:checked') || {}).value === 'pendaftaran';
                     blokP.style.display = dariDaftar ? '' : 'none';
-                    blokM.style.display = dariDaftar ? 'none' : '';
+                    blokM.forEach(function (b) { b.style.display = dariDaftar ? 'none' : ''; });
                     pilih.required = dariDaftar;
                     nama.required = !dariDaftar;
+                    tahun.required = !dariDaftar;
                     if (dariDaftar) {
                         nama.value = '';
+                        tahun.value = '';
                         if (divisi) { divisi.value = ''; divisi.disabled = true; }
                         var opt = pilih.options[pilih.selectedIndex];
                         info.textContent = opt && opt.dataset.divisi
