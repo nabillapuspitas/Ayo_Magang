@@ -50,7 +50,19 @@ class PemberitahuanService
             'website' => false,
             'email' => false,
             'whatsapp' => false,
+            // saluran yang belum diaktifkan di .env (pesan hanya dicatat ke log)
+            'nonaktif' => [],
         ];
+
+        $emailAktif = config('mail.default') !== 'log';
+
+        if (!$emailAktif) {
+            $hasil['nonaktif'][] = 'email';
+        }
+
+        if (!$this->whatsApp->aktif()) {
+            $hasil['nonaktif'][] = 'whatsapp';
+        }
 
         if (!$user) {
             return $hasil;
@@ -79,15 +91,17 @@ class PemberitahuanService
                 )
             );
 
-            $hasil['email'] = true;
+            if ($emailAktif) {
+                $hasil['email'] = true;
 
-            $this->catat(
-                $pendaftaran,
-                $type,
-                $judul,
-                'Dikirim ke email ' . $user->email . '. ' . $pesan,
-                'email'
-            );
+                $this->catat(
+                    $pendaftaran,
+                    $type,
+                    $judul,
+                    'Dikirim ke email ' . $user->email . '. ' . $pesan,
+                    'email'
+                );
+            }
 
         } catch (\Throwable $e) {
 
@@ -102,7 +116,8 @@ class PemberitahuanService
                 "\n\nInformasi lengkap: " . route('mahasiswa.status') .
                 "\n\n_Diskominfo Kabupaten Grobogan_");
 
-        if ($this->whatsApp->kirim($user->no_hp, $teksWa)) {
+        // saat mode log, kirim() hanya mencatat pesan: jangan dianggap terkirim
+        if ($this->whatsApp->kirim($user->no_hp, $teksWa) && $this->whatsApp->aktif()) {
 
             $hasil['whatsapp'] = true;
 
@@ -125,10 +140,13 @@ class PemberitahuanService
     {
         $berhasil = [];
         $gagal = [];
+        $nonaktif = [];
 
         foreach (['email' => 'email', 'whatsapp' => 'WhatsApp'] as $key => $label) {
             if ($hasil[$key] ?? false) {
                 $berhasil[] = $label;
+            } elseif (in_array($key, $hasil['nonaktif'] ?? [], true)) {
+                $nonaktif[] = $label;
             } else {
                 $gagal[] = $label;
             }
@@ -145,6 +163,11 @@ class PemberitahuanService
         if ($gagal) {
             $teks .= ' Gagal dikirim ke ' . implode(' dan ', $gagal) .
                 ' (periksa email/nomor WhatsApp peserta dan pengaturan .env).';
+        }
+
+        if ($nonaktif) {
+            $teks .= ' Pengiriman ' . implode(' dan ', $nonaktif) .
+                ' belum diaktifkan di pengaturan .env, jadi pesan belum sampai ke peserta.';
         }
 
         return $teks;

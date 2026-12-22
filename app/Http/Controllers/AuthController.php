@@ -7,7 +7,9 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -458,6 +460,21 @@ class AuthController extends Controller
         |--------------------------------------------------------------------------
         */
 
+        // maksimal 5 kali salah per email & perangkat, lalu dikunci 5 menit
+        $kunciLogin = 'login:' . sha1(Str::lower($validated['email']) . '|' . $request->ip());
+
+        if (RateLimiter::tooManyAttempts($kunciLogin, 5)) {
+
+            $menit = max(1, (int) ceil(RateLimiter::availableIn($kunciLogin) / 60));
+
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors([
+                    'email' =>
+                        'Terlalu banyak percobaan login. Silakan coba lagi dalam ' . $menit . ' menit.',
+                ]);
+        }
+
         if (
             !Auth::attempt(
                 [
@@ -468,6 +485,8 @@ class AuthController extends Controller
             )
         ) {
 
+            RateLimiter::hit($kunciLogin, 300);
+
             return back()
                 ->withInput(
                     $request->only('email')
@@ -477,6 +496,9 @@ class AuthController extends Controller
                         'Email atau password tidak sesuai.',
                 ]);
         }
+
+
+        RateLimiter::clear($kunciLogin);
 
 
         /*

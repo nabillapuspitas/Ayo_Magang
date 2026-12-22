@@ -865,8 +865,10 @@
         background-color: #F8FAFC !important;
     }
 
-    .detail-page .detail-submit {
-        border-radius: 999px !important;
+    .detail-page .detail-submit { border-radius: 999px !important; }
+
+    /* tombol .secondary tetap putih dengan tulisan biru supaya terbaca */
+    .detail-page .detail-submit:not(.secondary) {
         background: linear-gradient(135deg, #0B3A78, #1D4ED8) !important;
     }
 
