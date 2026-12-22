@@ -784,6 +784,14 @@ class Pendaftaran extends Model
         return in_array($this->status, ['diterima', 'selesai'], true);
     }
 
+    /**
+     * Magang sudah selesai, tetapi sertifikat belum diunggah admin.
+     */
+    public function menungguSertifikat(): bool
+    {
+        return $this->status === 'selesai' && !$this->punyaSertifikat();
+    }
+
     public function bisaUnggahSertifikat(): bool
     {
         return $this->status === 'selesai';

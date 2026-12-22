@@ -1859,8 +1859,8 @@
                     ['judul' => 'Dikirim', 'ket' => optional($pendaftaran->created_at)?->locale('id')->translatedFormat('d M Y'), 'selesai' => true],
                     ['judul' => 'Penempatan', 'ket' => $pendaftaran->division?->name ? \Illuminate\Support\Str::limit($pendaftaran->division->name, 26) : 'Menunggu Sekretariat', 'selesai' => (bool) $pendaftaran->division_id],
                     ['judul' => 'Verifikasi', 'ket' => in_array($stS, ['verifikasi', 'perlu_perbaikan'], true) ? ($stS === 'perlu_perbaikan' ? 'Perlu perbaikan' : 'Sedang diperiksa') : 'Selesai diperiksa', 'selesai' => ! in_array($stS, ['verifikasi', 'perlu_perbaikan'], true)],
-                    ['judul' => $stS === 'ditolak' ? 'Ditolak' : 'Diterima', 'ket' => $stS === 'ditolak' ? 'Lihat catatan admin' : (in_array($stS, ['diterima', 'selesai'], true) ? 'Surat balasan dikirim' : 'Belum diputuskan'), 'selesai' => in_array($stS, ['diterima', 'selesai', 'ditolak'], true), 'gagal' => $stS === 'ditolak'],
-                    ['judul' => 'Selesai', 'ket' => $stS === 'selesai' ? 'Sertifikat terbit' : 'Setelah magang', 'selesai' => $stS === 'selesai'],
+                    ['judul' => $stS === 'ditolak' ? 'Ditolak' : 'Diterima', 'ket' => $stS === 'ditolak' ? 'Lihat catatan admin' : (in_array($stS, ['diterima', 'selesai'], true) ? ($pendaftaran->punyaSuratBalasan() ? 'Surat balasan dikirim' : 'Surat balasan disiapkan') : 'Belum diputuskan'), 'selesai' => in_array($stS, ['diterima', 'selesai', 'ditolak'], true), 'gagal' => $stS === 'ditolak'],
+                    ['judul' => 'Selesai', 'ket' => $stS === 'selesai' ? ($pendaftaran->punyaSertifikat() ? 'Sertifikat terbit' : 'Sertifikat disiapkan') : 'Setelah magang', 'selesai' => $stS === 'selesai'],
                 ];
                 $idxS = collect($tahapS)->search(fn ($t) => ! $t['selesai']);
             @endphp
