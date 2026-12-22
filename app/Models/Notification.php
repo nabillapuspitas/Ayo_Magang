@@ -251,6 +251,12 @@ class Notification extends Model
                 'Surat Balasan',
             'sertifikat' =>
                 'Sertifikat Magang',
+            'perlu_perbaikan' =>
+                'Perlu Perbaikan',
+            'pendaftaran_ditolak' =>
+                'Pendaftaran Ditolak',
+            'magang_selesai' =>
+                'Magang Selesai',
 
             default =>
                 'Notifikasi',

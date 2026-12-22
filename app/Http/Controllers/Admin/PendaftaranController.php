@@ -651,6 +651,33 @@ class PendaftaranController extends Controller
         }
 
         /*
+         * Perlu perbaikan & ditolak: dikirim juga ke email & WhatsApp
+         * lengkap dengan catatan admin (notifikasi website sudah dibuat di atas).
+         */
+        if (
+            in_array($statusBaru, ['perlu_perbaikan', 'ditolak'], true)
+            &&
+            $statusLama !== $statusBaru
+        ) {
+            $perluPerbaikan = $statusBaru === 'perlu_perbaikan';
+
+            $hasil = app(PemberitahuanService::class)->kirim(
+                $pendaftaran,
+                $perluPerbaikan ? 'perlu_perbaikan' : 'pendaftaran_ditolak',
+                $perluPerbaikan ? 'Dokumen Perlu Diperbaiki' : 'Hasil Pendaftaran Magang',
+                ($perluPerbaikan
+                    ? 'Surat pengantar Anda perlu diperbaiki atau dilengkapi. Silakan baca catatan admin di bawah ini, lalu unggah ulang dokumen yang sudah diperbaiki di menu Status Pendaftaran.'
+                    : 'Terima kasih telah mendaftar magang di Diskominfo Kabupaten Grobogan. Mohon maaf, pendaftaran Anda belum dapat kami terima. Anda dapat mengajukan pendaftaran magang kembali melalui website.')
+                    . "\n\nCatatan Admin:\n" . $catatanBaru,
+                null,
+                null,
+                false
+            );
+
+            $pesanSukses .= ' ' . PemberitahuanService::ringkasan($hasil);
+        }
+
+        /*
          * Ucapan terima kasih saat magang selesai, dikirim juga
          * ke email & WhatsApp peserta (notifikasi website sudah dibuat di atas).
          */
