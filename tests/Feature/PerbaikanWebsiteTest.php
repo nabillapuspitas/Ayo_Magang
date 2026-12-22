@@ -525,6 +525,48 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertDatabaseMissing('notifications', ['user_id' => $peserta->id, 'channel' => 'whatsapp']);
     }
 
+    public function test_login_berhasil_diarahkan_sesuai_peran(): void
+    {
+        $sandi = ['password' => bcrypt('Benar12345')];
+        $peserta = $this->peserta($sandi);
+        $admin = User::factory()->create($sandi + ['role' => 'admin']);
+        $super = User::factory()->create($sandi + ['role' => 'superadmin']);
+
+        foreach ([
+            [$peserta, 'mahasiswa.dashboard'],
+            [$admin, 'admin.dashboard'],
+            [$super, 'admin.dashboard'],
+        ] as [$user, $tujuan]) {
+            $this->post(route('login.post'), ['email' => $user->email, 'password' => 'Benar12345'])
+                ->assertRedirect(route($tujuan));
+            $this->assertAuthenticatedAs($user);
+            $this->get(route($tujuan))->assertOk();
+            $this->post(route('logout'));
+            $this->assertGuest();
+        }
+
+        // peserta tidak bisa membuka panel admin
+        $this->actingAs($peserta);
+        $this->assertNotSame(200, $this->get(route('admin.dashboard'))->getStatusCode());
+    }
+
+    public function test_divisi_yang_punya_pendaftar_tidak_bisa_dihapus(): void
+    {
+        $dipakai = $this->divisi();
+        $kosong = Division::create(['name' => 'Bidang Kosong', 'slug' => 'bidang-kosong', 'is_active' => true]);
+        Pendaftaran::create([
+            'user_id' => $this->peserta()->id, 'division_id' => $dipakai->id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'verifikasi',
+        ]);
+        $this->actingAs($this->admin());
+
+        $this->delete(route('admin.divisi.destroy', $dipakai))->assertSessionHas('error');
+        $this->assertModelExists($dipakai);
+
+        $this->delete(route('admin.divisi.destroy', $kosong))->assertSessionHas('success');
+        $this->assertModelMissing($kosong);
+    }
+
     public function test_login_dikunci_setelah_lima_kali_salah(): void
     {
         $user = User::factory()->create(['role' => 'admin', 'password' => bcrypt('Benar12345')]);
