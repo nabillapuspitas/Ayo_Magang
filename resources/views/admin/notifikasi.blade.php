@@ -1446,7 +1446,7 @@
                                         {{
                                             $notification
                                                 ->created_at
-                                                ?->format(
+                                                ?->locale('id')->translatedFormat(
                                                     'd M Y, H:i'
                                                 )
                                         }}

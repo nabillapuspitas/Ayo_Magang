@@ -2447,7 +2447,7 @@
 
                                     Anda dapat melakukan pendaftaran kembali
                                     setelah pendaftaran sebelumnya berstatus
-                                    <strong>Diterima</strong> atau
+                                    <strong>Selesai</strong> atau
                                     <strong>Ditolak</strong>.
 
                                 </div>

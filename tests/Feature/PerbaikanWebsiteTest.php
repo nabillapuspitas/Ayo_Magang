@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Notifications\ResetPasswordIndonesia;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Illuminate\Support\Facades\Password;
@@ -1141,6 +1142,38 @@ class PerbaikanWebsiteTest extends TestCase
 
         // tanpa keduanya -> error
         $this->actingAs($admin)->post(route('admin.alumni.store'), [])->assertSessionHasErrors('nama');
+    }
+
+    public function test_waktu_ditampilkan_dalam_wib(): void
+    {
+        $this->assertSame('Asia/Jakarta', config('app.timezone'));
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-22 04:05:00', 'UTC'));
+
+        $p = Pendaftaran::create([
+            'user_id' => $this->peserta()->id, 'no_hp' => '081234567890',
+            'surat_pengantar' => 'surat-pengantar/b.pdf', 'status' => 'verifikasi',
+        ]);
+        $this->actingAs($this->admin())->get(route('admin.pendaftaran.detail', $p))->assertSee('22/12/2026 11:05');
+        $this->get(route('admin.pendaftaran'))->assertSee('22 Des 2026, 11:05');
+
+        // data lama (UTC) digeser 7 jam sekali oleh migrasi
+        DB::table('pendaftarans')->where('id', $p->id)->update(['created_at' => '2026-12-21 20:30:00', 'konfirmasi_terkirim_at' => null]);
+        $migrasi = require database_path('migrations/2026_12_22_000002_ubah_waktu_utc_ke_wib.php');
+        $migrasi->up();
+        $this->assertSame('2026-12-22 03:30:00', $p->fresh()->created_at->format('Y-m-d H:i:s'));
+        $this->assertNull($p->fresh()->konfirmasi_terkirim_at);
+        $migrasi->down();
+        $this->assertSame('2026-12-21 20:30:00', $p->fresh()->created_at->format('Y-m-d H:i:s'));
+    }
+
+    public function test_foto_profil_tampil_di_menu(): void
+    {
+        $peserta = $this->peserta();
+        $this->actingAs($peserta)->get(route('mahasiswa.dashboard'))->assertOk()->assertDontSee('storage/foto-profil');
+
+        $peserta->forceFill(['foto_profil' => 'foto-profil/a.jpg'])->save();
+        $isi = $this->get(route('mahasiswa.dashboard'))->assertOk()->getContent();
+        $this->assertSame(2, substr_count($isi, 'storage/foto-profil/a.jpg'));
     }
 
     public function test_halaman_error_ramah(): void

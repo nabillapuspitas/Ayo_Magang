@@ -1552,7 +1552,7 @@
 
                                     {{
                                         $item->created_at
-                                            ? $item->created_at->format('d M Y, H:i')
+                                            ? $item->created_at->locale('id')->translatedFormat('d M Y, H:i')
                                             : '-'
                                     }}
 

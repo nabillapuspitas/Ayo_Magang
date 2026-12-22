@@ -1354,7 +1354,7 @@
                                     {{
                                         $pendaftaran->created_at
                                             ? $pendaftaran->created_at
-                                                ->format('d M Y, H:i')
+                                                ->locale('id')->translatedFormat('d M Y, H:i')
                                             : '-'
                                     }}
 

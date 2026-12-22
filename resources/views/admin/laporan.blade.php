@@ -678,7 +678,7 @@
                 </div>
 
                 <div class="laporan-date-value">
-                    {{ now()->translatedFormat('d F Y') }}
+                    {{ now()->locale('id')->translatedFormat('d F Y') }}
                 </div>
 
             </div>
@@ -1203,7 +1203,7 @@
 
                                             {{
                                                 $pendaftaran->created_at
-                                                    ?->translatedFormat('d M Y, H:i')
+                                                    ?->locale('id')->translatedFormat('d M Y, H:i')
                                                 ?? '-'
                                             }}
 
