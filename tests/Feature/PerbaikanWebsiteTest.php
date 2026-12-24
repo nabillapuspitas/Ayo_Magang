@@ -1176,6 +1176,27 @@ class PerbaikanWebsiteTest extends TestCase
         $this->assertSame(2, substr_count($isi, 'storage/foto-profil/a.jpg'));
     }
 
+    public function test_halaman_admin_tetap_terbuka_saat_data_lebih_dari_satu_halaman(): void
+    {
+        $super = $this->superAdmin();
+
+        for ($i = 1; $i <= 40; $i++) {
+            $akun = $this->peserta(['name' => 'Peserta ' . $i, 'email' => "banyak{$i}@uji.test", 'nim' => 'BANYAK' . $i]);
+            \App\Models\LogAktivitas::catat($super, 'akun', 'Aksi uji ' . $i, $akun->name, '127.0.0.1');
+        }
+
+        foreach (['admin.akun', 'admin.riwayat'] as $rute) {
+            $this->actingAs($super)->get(route($rute))->assertOk()->assertSee('Berikutnya');
+            $this->actingAs($super)->get(route($rute, ['page' => 2]))->assertOk()->assertSee('Sebelumnya');
+        }
+
+        // pencarian tetap terbawa saat pindah halaman
+        $this->actingAs($super)
+            ->get(route('admin.akun', ['q' => 'Peserta', 'page' => 2]))
+            ->assertOk()
+            ->assertSee('q=Peserta', false);
+    }
+
     public function test_halaman_error_ramah(): void
     {
         $this->get('/halaman-yang-tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
