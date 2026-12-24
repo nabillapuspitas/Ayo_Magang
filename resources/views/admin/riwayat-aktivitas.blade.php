@@ -68,7 +68,7 @@
             </div>
 
             @if($log->hasPages())
-                <div class="ps-hal">{{ $log->links() }}</div>
+                <div class="ps-hal">{{ $log->links('partials.paginasi') }}</div>
             @endif
         @endif
     </section>

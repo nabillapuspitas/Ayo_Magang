@@ -266,29 +266,6 @@
     border-top: 1px solid #edf1f5;
 }
 
-.akun-pagination .pagination {
-    display: flex;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 12px;
-}
-
-.akun-pagination .pagination a,
-.akun-pagination .pagination span {
-    display: inline-block;
-    padding: 6px 12px;
-    border: 1px solid #d7e0ea;
-    border-radius: 8px;
-    color: #475569;
-    text-decoration: none;
-}
-
-.akun-pagination .pagination .disabled span {
-    color: #cbd5e1;
-}
-
 .akun-note {
     margin-top: 10px;
     color: #64748B;
@@ -545,7 +522,7 @@
 
                     @if($akun->hasPages())
                         <div class="akun-pagination">
-                            {{ $akun->links('pagination::simple-default') }}
+                            {{ $akun->links('partials.paginasi') }}
                         </div>
                     @endif
 
