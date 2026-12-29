@@ -940,6 +940,9 @@ Route::middleware([
         Route::put('/aktivasi-akun/{akun}', [AktivasiAkunController::class, 'update'])
             ->name('admin.aktivasi.update');
 
+        Route::delete('/aktivasi-akun/{akun}', [AktivasiAkunController::class, 'destroy'])
+            ->name('admin.aktivasi.destroy');
+
         Route::middleware('superadmin')->group(function () {
 
             Route::get('/akun', [AkunController::class, 'index'])

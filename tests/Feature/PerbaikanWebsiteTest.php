@@ -987,6 +987,40 @@ class PerbaikanWebsiteTest extends TestCase
         $this->actingAs($admin)->put(route('admin.akun.verifikasi', $aktif))->assertForbidden();
     }
 
+    public function test_admin_dan_super_admin_menghapus_akun_yang_belum_aktif(): void
+    {
+        $admin = $this->admin();
+
+        foreach ([$admin, $this->superAdmin()] as $i => $pengelola) {
+            $belum = $this->peserta(['name' => 'Salah Daftar ' . $i, 'email_verified_at' => null]);
+
+            $this->actingAs($pengelola)->get(route('admin.aktivasi'))->assertOk()
+                ->assertSee('Bypass Verifikasi')->assertSee('Hapus akun Salah Daftar ' . $i);
+            $this->actingAs($pengelola)->delete(route('admin.aktivasi.destroy', $belum))->assertSessionHas('success');
+            $this->assertModelMissing($belum);
+            $this->assertDatabaseHas('log_aktivitas', [
+                'user_id' => $pengelola->id, 'aksi' => 'Menghapus akun peserta yang belum aktif', 'objek' => 'Salah Daftar ' . $i,
+            ]);
+        }
+
+        // akun aktif, akun pengelola, dan akun yang sudah punya pendaftaran tidak bisa dihapus dari sini
+        $aktif = $this->peserta();
+        $pengelolaBelum = User::factory()->create(['role' => 'admin', 'email_verified_at' => null]);
+        $terdaftar = $this->peserta();
+        $this->kirimPendaftaran($terdaftar);
+        $this->assertSame(1, $terdaftar->pendaftarans()->count());
+        $terdaftar->forceFill(['email_verified_at' => null])->save();
+
+        foreach ([$aktif, $pengelolaBelum, $terdaftar] as $akun) {
+            $this->actingAs($admin)->delete(route('admin.aktivasi.destroy', $akun))->assertSessionHas('error');
+            $this->assertModelExists($akun);
+        }
+
+        $belum = $this->peserta(['email_verified_at' => null]);
+        $this->actingAs($aktif)->delete(route('admin.aktivasi.destroy', $belum))->assertForbidden();
+        $this->assertModelExists($belum);
+    }
+
     public function test_level_superadmin(): void
     {
         $super = $this->superAdmin();
