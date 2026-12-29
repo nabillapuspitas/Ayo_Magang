@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Schema;
 |
 | Jika di database sudah ada NIM/NISN yang sama pada beberapa akun,
 | index unik tidak dipasang dan daftar data ganda ditampilkan.
-| Rapikan data tersebut lewat menu Kelola Akun, lalu jalankan:
+| Rapikan data tersebut lewat menu Akun Peserta, lalu jalankan:
 |
 |   php artisan migrate:refresh --path=database/migrations/2026_12_14_000005_make_nim_and_nisn_unique_on_users_table.php
 |

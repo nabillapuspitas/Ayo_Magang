@@ -70,13 +70,13 @@ class UjiAlurMagang extends Command
         $admin = User::pengelola()->orderBy('id')->first();
 
         if (! $admin) {
-            $this->error('Belum ada akun admin. Buat dulu lewat seeder atau halaman Kelola Akun.');
+            $this->error('Belum ada akun admin. Buat dulu lewat seeder atau halaman Akun Pengelola.');
 
             return self::FAILURE;
         }
 
         if (User::where('email', $email)->exists()) {
-            $this->error("Email {$email} sudah terdaftar. Pakai email lain, atau hapus akunnya dulu di Kelola Akun.");
+            $this->error("Email {$email} sudah terdaftar. Pakai email lain, atau hapus akunnya dulu di Akun Peserta.");
 
             return self::FAILURE;
         }
@@ -319,7 +319,7 @@ class UjiAlurMagang extends Command
         } else {
             $this->line('  Akun uji tetap tersimpan, bisa dilihat di browser:');
             $this->line("    login peserta : <options=bold>{$peserta->email}</> / <options=bold>{$password}</>");
-            $this->line('    hapus nanti   : Kelola Akun di panel admin, atau jalankan ulang dengan --hapus');
+            $this->line('    hapus nanti   : Akun Peserta di panel admin, atau jalankan ulang dengan --hapus');
         }
 
         $this->newLine();

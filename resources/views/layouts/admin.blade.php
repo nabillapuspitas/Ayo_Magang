@@ -330,7 +330,7 @@
                 </span>
 
                 <span class="nav-label">
-                    Aktivasi Akun
+                    Akun Peserta
                 </span>
 
             </a>
@@ -340,7 +340,7 @@
 
         @if(auth()->user()?->isSuperAdmin())
         {{-- =====================================================
-             KELOLA AKUN (PERBAIKAN NO. 10)
+             AKUN PENGELOLA (PERBAIKAN NO. 10)
         ====================================================== --}}
 
         <div class="nav-item">
@@ -372,7 +372,7 @@
                 </span>
 
                 <span class="nav-label">
-                    Kelola Akun
+                    Akun Pengelola
                 </span>
 
             </a>

@@ -374,7 +374,13 @@ class PerbaikanWebsiteTest extends TestCase
         $super = $this->superAdmin();
         $uji = $this->peserta(['name' => 'Akun Uji Coba']);
 
-        $this->actingAs($super)->get(route('admin.akun'))->assertOk()->assertSee('Akun Uji Coba');
+        // Akun Pengelola hanya berisi Admin & Super Admin; peserta ada di Akun Peserta
+        $this->actingAs($super)->get(route('admin.akun'))->assertOk()
+            ->assertSee('Akun Pengelola')->assertSee($super->email)->assertDontSee('Akun Uji Coba');
+        $this->actingAs($super)->get(route('admin.aktivasi'))->assertOk()
+            ->assertSee('Akun Uji Coba')->assertDontSee($super->email);
+        $this->actingAs($super)->get(route('admin.aktivasi', ['jenis' => 'siswa_smk']))->assertDontSee('Akun Uji Coba');
+        $this->actingAs($super)->get(route('admin.aktivasi', ['jenis' => 'mahasiswa']))->assertSee('Akun Uji Coba');
 
         $this->actingAs($super)->post(route('admin.akun.store'), [
             'name' => 'Admin Baru',
@@ -396,8 +402,10 @@ class PerbaikanWebsiteTest extends TestCase
         ])->assertRedirect(route('admin.akun'));
         $this->assertTrue(User::where('email', 'superbaru@example.com')->first()->isSuperAdmin());
 
-        $this->actingAs($super)->delete(route('admin.akun.destroy', $uji))->assertSessionHas('success');
-        $this->assertModelMissing($uji);
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $uji))->assertSessionHas('error');
+        $this->assertModelExists($uji);
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $baru))->assertSessionHas('success');
+        $this->assertModelMissing($baru);
 
         $this->actingAs($super)->delete(route('admin.akun.destroy', $super))->assertSessionHas('error');
         $this->assertModelExists($super);
@@ -707,8 +715,7 @@ class PerbaikanWebsiteTest extends TestCase
         $this->get(route('verification.notice'))->assertSee('Menunggu Aktivasi Akun');
         $this->assertDatabaseHas('notifications', ['user_id' => $super->id, 'type' => 'akun_menunggu_aktivasi']);
 
-        $this->actingAs($this->admin())->put(route('admin.akun.verifikasi', $manual))->assertForbidden();
-        $this->actingAs($super)->put(route('admin.akun.verifikasi', $manual))->assertSessionHas('success');
+        $this->actingAs($super)->put(route('admin.aktivasi.update', $manual))->assertSessionHas('success');
         $this->assertTrue($manual->fresh()->hasVerifiedEmail());
 
         // pengaturan: telegram tidak bisa dipilih bila token kosong
@@ -724,7 +731,7 @@ class PerbaikanWebsiteTest extends TestCase
     {
         $super = $this->superAdmin();
         $admin = $this->admin();
-        $peserta = $this->peserta(['name' => 'Peserta Dicatat']);
+        $dicatat = User::factory()->create(['role' => 'admin', 'name' => 'Admin Dicatat']);
 
         // semua pengelola bisa ganti password sendiri
         $this->actingAs($admin)->get(route('admin.akun-saya'))->assertOk()->assertSee('Ganti Password');
@@ -741,19 +748,19 @@ class PerbaikanWebsiteTest extends TestCase
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertDontSee('href="' . route('admin.riwayat') . '"', false);
 
         // aksi berhasil tercatat, aksi gagal tidak
-        $this->actingAs($super)->delete(route('admin.akun.destroy', $peserta))->assertSessionHas('success');
+        $this->actingAs($super)->delete(route('admin.akun.destroy', $dicatat))->assertSessionHas('success');
         $this->actingAs($super)->delete(route('admin.akun.destroy', $super))->assertSessionHas('error');
 
         $this->assertDatabaseHas('log_aktivitas', [
-            'user_id' => $super->id, 'kategori' => 'akun', 'aksi' => 'Menghapus akun', 'objek' => 'Peserta Dicatat',
+            'user_id' => $super->id, 'kategori' => 'akun', 'aksi' => 'Menghapus akun pengelola', 'objek' => 'Admin Dicatat',
         ]);
         $this->assertDatabaseHas('log_aktivitas', ['user_id' => $admin->id, 'aksi' => 'Mengganti password sendiri']);
         $this->assertSame(2, \App\Models\LogAktivitas::count());
 
         $this->actingAs($super)->get(route('admin.riwayat'))->assertOk()
-            ->assertSee('Menghapus akun')->assertSee('Peserta Dicatat');
+            ->assertSee('Menghapus akun')->assertSee('Admin Dicatat');
         $this->actingAs($super)->get(route('admin.riwayat', ['kategori' => 'pengaturan']))->assertOk()
-            ->assertDontSee('Peserta Dicatat');
+            ->assertDontSee('Admin Dicatat');
     }
 
     public function test_seeder_admin_tidak_memakai_password_bawaan(): void
@@ -984,14 +991,13 @@ class PerbaikanWebsiteTest extends TestCase
         $this->actingAs($this->superAdmin())->put(route('admin.aktivasi.update', $lain))->assertSessionHas('success');
         $this->assertTrue($lain->fresh()->hasVerifiedEmail());
 
-        // akun aktif dan akun pengelola ditolak; peserta tidak punya akses; Kelola Akun tetap khusus Super Admin
+        // akun aktif dan akun pengelola ditolak; peserta tidak punya akses; Akun Pengelola tetap khusus Super Admin
         $this->actingAs($admin)->put(route('admin.aktivasi.update', $aktif))->assertSessionHas('error');
         $pengelola = User::factory()->create(['role' => 'admin', 'email_verified_at' => null]);
         $this->actingAs($admin)->put(route('admin.aktivasi.update', $pengelola))->assertSessionHas('error');
         $this->assertFalse($pengelola->fresh()->hasVerifiedEmail());
         $this->actingAs($aktif)->put(route('admin.aktivasi.update', $aktif))->assertForbidden();
         $this->actingAs($admin)->get(route('admin.akun'))->assertForbidden();
-        $this->actingAs($admin)->put(route('admin.akun.verifikasi', $aktif))->assertForbidden();
     }
 
     public function test_admin_dan_super_admin_menghapus_akun_peserta(): void
@@ -1378,14 +1384,18 @@ class PerbaikanWebsiteTest extends TestCase
             \App\Models\LogAktivitas::catat($super, 'akun', 'Aksi uji ' . $i, $akun->name, '127.0.0.1');
         }
 
-        foreach (['admin.akun', 'admin.riwayat'] as $rute) {
+        for ($i = 1; $i <= 20; $i++) {
+            User::factory()->create(['role' => 'admin', 'name' => 'Pengelola ' . $i]);
+        }
+
+        foreach (['admin.akun', 'admin.aktivasi', 'admin.riwayat'] as $rute) {
             $this->actingAs($super)->get(route($rute))->assertOk()->assertSee('Berikutnya');
             $this->actingAs($super)->get(route($rute, ['page' => 2]))->assertOk()->assertSee('Sebelumnya');
         }
 
         // pencarian tetap terbawa saat pindah halaman
         $this->actingAs($super)
-            ->get(route('admin.akun', ['q' => 'Peserta', 'page' => 2]))
+            ->get(route('admin.aktivasi', ['q' => 'Peserta', 'page' => 2]))
             ->assertOk()
             ->assertSee('q=Peserta', false);
     }

@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Aktivasi Akun')
+@section('title', 'Akun Peserta')
 
-@section('page-title', 'Aktivasi Akun')
+@section('page-title', 'Akun Peserta')
 
 @section('content')
 
@@ -12,14 +12,19 @@
 <div class="ps-wrap">
 
     @include('partials.panel-banner', [
-        'kicker' => 'Aktivasi Akun',
-        'judul' => 'Bantu peserta yang gagal verifikasi',
-        'deskripsi' => 'Aktifkan akun peserta yang tidak menerima kode WhatsApp atau email verifikasi. Cocokkan dulu nama, NIM/NISN, dan nomor HP dengan peserta.',
+        'kicker' => 'Akun Peserta',
+        'judul' => 'Akun mahasiswa dan siswa SMK',
+        'deskripsi' => 'Bantu peserta yang gagal verifikasi dan hapus akun yang tidak dipakai. Cocokkan dulu nama, NIM/NISN, dan nomor HP sebelum mengaktifkan akun.',
     ])
 
     <section class="ps-card">
         <form method="GET" action="{{ route('admin.aktivasi') }}" class="ps-filter">
             <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama, email, NIM/NISN, atau nomor HP" aria-label="Cari akun">
+            <select name="jenis" aria-label="Jenis peserta">
+                <option value="">Semua jenis</option>
+                <option value="mahasiswa" @selected($jenis === 'mahasiswa')>Mahasiswa</option>
+                <option value="siswa_smk" @selected($jenis === 'siswa_smk')>Siswa SMK</option>
+            </select>
             <select name="status" aria-label="Status akun">
                 <option value="">Semua status</option>
                 <option value="belum" @selected($status === 'belum')>Belum aktif</option>
@@ -28,8 +33,10 @@
             <button type="submit" class="ps-btn">Cari</button>
         </form>
 
+        <p class="ps-ringkas">{{ $totalPeserta }} akun peserta, {{ $totalBelumAktif }} belum aktif.</p>
+
         @if($akun->isEmpty())
-            <div class="ps-kosong">{{ $q !== '' || $status === 'aktif' ? 'Tidak ada akun yang sesuai.' : ($status === 'belum' ? 'Semua akun peserta sudah aktif.' : 'Belum ada akun peserta.') }}</div>
+            <div class="ps-kosong">{{ $q !== '' || $jenis !== '' || $status === 'aktif' ? 'Tidak ada akun yang sesuai.' : ($status === 'belum' ? 'Semua akun peserta sudah aktif.' : 'Belum ada akun peserta.') }}</div>
         @else
             <div class="ps-scroll">
                 <table class="ps-tabel">
@@ -39,7 +46,8 @@
                             <th>NIM / NISN</th>
                             <th>Nomor HP</th>
                             <th>Asal Instansi</th>
-                            <th>Mendaftar</th>
+                            <th>Pendaftaran</th>
+                            <th>Akun Dibuat</th>
                             <th>Status</th>
                             <th style="text-align:right;">Aksi</th>
                         </tr>
@@ -48,9 +56,10 @@
                         @foreach($akun as $item)
                             <tr>
                                 <td class="ps-pelaku"><b>{{ $item->name }}</b><small>{{ $item->email }}</small></td>
-                                <td>{{ $item->nomorIdentitas() ?: '-' }}</td>
+                                <td class="ps-pelaku">{{ $item->nomorIdentitas() ?: '-' }}<small style="display:block;">{{ $item->jenisPesertaLabel() }}</small></td>
                                 <td>{{ $item->no_hp ?: '-' }}</td>
                                 <td>{{ $item->asal_instansi ?: '-' }}</td>
+                                <td>{{ $item->pendaftarans_count }}</td>
                                 <td>{{ $item->created_at?->format('d/m/Y H:i') ?? '-' }}</td>
                                 <td>
                                     @if($item->hasVerifiedEmail())
