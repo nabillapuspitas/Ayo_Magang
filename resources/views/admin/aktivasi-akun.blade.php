@@ -20,11 +20,16 @@
     <section class="ps-card">
         <form method="GET" action="{{ route('admin.aktivasi') }}" class="ps-filter">
             <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama, email, NIM/NISN, atau nomor HP" aria-label="Cari akun">
+            <select name="status" aria-label="Status akun">
+                <option value="">Semua status</option>
+                <option value="belum" @selected($status === 'belum')>Belum aktif</option>
+                <option value="aktif" @selected($status === 'aktif')>Aktif</option>
+            </select>
             <button type="submit" class="ps-btn">Cari</button>
         </form>
 
         @if($akun->isEmpty())
-            <div class="ps-kosong">{{ $q !== '' ? 'Tidak ada akun yang sesuai.' : 'Semua akun peserta sudah aktif.' }}</div>
+            <div class="ps-kosong">{{ $q !== '' || $status === 'aktif' ? 'Tidak ada akun yang sesuai.' : ($status === 'belum' ? 'Semua akun peserta sudah aktif.' : 'Belum ada akun peserta.') }}</div>
         @else
             <div class="ps-scroll">
                 <table class="ps-tabel">
@@ -35,6 +40,7 @@
                             <th>Nomor HP</th>
                             <th>Asal Instansi</th>
                             <th>Mendaftar</th>
+                            <th>Status</th>
                             <th style="text-align:right;">Aksi</th>
                         </tr>
                     </thead>
@@ -47,13 +53,22 @@
                                 <td>{{ $item->asal_instansi ?: '-' }}</td>
                                 <td>{{ $item->created_at?->format('d/m/Y H:i') ?? '-' }}</td>
                                 <td>
+                                    @if($item->hasVerifiedEmail())
+                                        <span class="ps-chip aktif">Aktif</span>
+                                    @else
+                                        <span class="ps-chip belum">Belum aktif</span>
+                                    @endif
+                                </td>
+                                <td>
                                     <div class="ps-baris-aksi">
+                                        @unless($item->hasVerifiedEmail())
                                         <form method="POST" action="{{ route('admin.aktivasi.update', $item) }}" onsubmit="return confirm('Aktifkan akun ini tanpa verifikasi? Pastikan data peserta sudah dicocokkan.')">
                                             @csrf
                                             @method('PUT')
                                             <button type="submit" class="ps-btn ps-btn-hijau" aria-label="Bypass verifikasi akun {{ $item->name }}">Bypass Verifikasi</button>
                                         </form>
-                                        <form method="POST" action="{{ route('admin.aktivasi.destroy', $item) }}" onsubmit="return confirm('Hapus akun ini secara permanen? Akun yang dihapus tidak dapat dikembalikan.')">
+                                        @endunless
+                                        <form method="POST" action="{{ route('admin.aktivasi.destroy', $item) }}" onsubmit="return confirm('Hapus akun ini secara permanen?{{ $item->pendaftarans_count ? ' ' . $item->pendaftarans_count . ' data pendaftaran beserta berkasnya juga ikut terhapus.' : '' }} Data yang dihapus tidak dapat dikembalikan.')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="ps-btn ps-btn-merah" aria-label="Hapus akun {{ $item->name }}">Hapus</button>

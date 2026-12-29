@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -110,29 +108,7 @@ class AkunController extends Controller
 
         $nama = $akun->name;
 
-        /*
-        | Kumpulkan file milik akun sebelum data dihapus.
-        | Data pendaftaran ikut terhapus (cascade).
-        */
-        $akun->load('pendaftarans.alumni');
-
-        $filePublik = collect([$akun->foto_profil])
-            ->merge($akun->pendaftarans->pluck('surat_pengantar'))
-            ->merge($akun->pendaftarans->pluck('alumni.photo'))
-            ->filter();
-
-        $filePrivat = $akun->pendaftarans
-            ->pluck('surat_pengantar')
-            ->merge($akun->pendaftarans->pluck('surat_balasan'))
-            ->merge($akun->pendaftarans->pluck('sertifikat'))
-            ->filter();
-
-        DB::transaction(function () use ($akun) {
-            $akun->delete();
-        });
-
-        $filePublik->each(fn ($path) => Storage::disk('public')->delete($path));
-        $filePrivat->each(fn ($path) => Storage::disk('local')->delete($path));
+        app(\App\Services\HapusAkunService::class)->hapus($akun);
 
         return redirect()
             ->route('admin.akun')

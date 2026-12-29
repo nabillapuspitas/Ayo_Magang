@@ -965,11 +965,18 @@ class PerbaikanWebsiteTest extends TestCase
         $aktif = $this->peserta(['name' => 'Peserta Lama']);
 
         $this->actingAs($admin)->get(route('admin.aktivasi'))->assertOk()
-            ->assertSee('Belum Aktif')->assertDontSee('Peserta Lama');
+            ->assertSeeInOrder(['Belum Aktif', 'Peserta Lama'])
+            ->assertDontSee('Bypass verifikasi akun Peserta Lama')->assertSee('Hapus akun Peserta Lama');
 
         $this->actingAs($admin)->put(route('admin.aktivasi.update', $belum))->assertSessionHas('success');
         $this->assertTrue($belum->fresh()->hasVerifiedEmail());
         $this->actingAs($belum->fresh())->get(route('mahasiswa.dashboard'))->assertOk();
+
+        // akun yang sudah di-bypass tetap tampil, tanpa tombol aksi
+        $this->actingAs($admin)->get(route('admin.aktivasi'))->assertSee($belum->email)
+            ->assertDontSee('Bypass verifikasi akun ' . $belum->name . '"', false);
+        $this->actingAs($admin)->get(route('admin.aktivasi', ['status' => 'aktif']))->assertSee($belum->email)->assertDontSee($lain->email);
+        $this->actingAs($admin)->get(route('admin.aktivasi', ['status' => 'belum']))->assertSee($lain->email)->assertDontSee($belum->email);
         $this->assertDatabaseHas('log_aktivitas', [
             'user_id' => $admin->id, 'kategori' => 'akun', 'aksi' => 'Mengaktifkan akun peserta secara manual', 'objek' => 'Belum Aktif',
         ]);
@@ -987,7 +994,7 @@ class PerbaikanWebsiteTest extends TestCase
         $this->actingAs($admin)->put(route('admin.akun.verifikasi', $aktif))->assertForbidden();
     }
 
-    public function test_admin_dan_super_admin_menghapus_akun_yang_belum_aktif(): void
+    public function test_admin_dan_super_admin_menghapus_akun_peserta(): void
     {
         $admin = $this->admin();
 
@@ -999,23 +1006,33 @@ class PerbaikanWebsiteTest extends TestCase
             $this->actingAs($pengelola)->delete(route('admin.aktivasi.destroy', $belum))->assertSessionHas('success');
             $this->assertModelMissing($belum);
             $this->assertDatabaseHas('log_aktivitas', [
-                'user_id' => $pengelola->id, 'aksi' => 'Menghapus akun peserta yang belum aktif', 'objek' => 'Salah Daftar ' . $i,
+                'user_id' => $pengelola->id, 'aksi' => 'Menghapus akun peserta', 'objek' => 'Salah Daftar ' . $i,
             ]);
         }
 
-        // akun aktif, akun pengelola, dan akun yang sudah punya pendaftaran tidak bisa dihapus dari sini
-        $aktif = $this->peserta();
-        $pengelolaBelum = User::factory()->create(['role' => 'admin', 'email_verified_at' => null]);
-        $terdaftar = $this->peserta();
-        $this->kirimPendaftaran($terdaftar);
-        $this->assertSame(1, $terdaftar->pendaftarans()->count());
-        $terdaftar->forceFill(['email_verified_at' => null])->save();
+        // akun yang sudah di-bypass atau aktif tetap bisa dihapus, termasuk data pendaftaran dan berkasnya
+        foreach ([$admin, $this->superAdmin()] as $pengelola) {
+            $akun = $this->peserta(['email_verified_at' => null]);
+            $this->actingAs($pengelola)->put(route('admin.aktivasi.update', $akun))->assertSessionHas('success');
+            $this->kirimPendaftaran($akun->fresh());
+            $pendaftaran = $akun->pendaftarans()->firstOrFail();
+            $berkas = $pendaftaran->surat_pengantar;
+            $ada = fn () => Storage::disk('local')->exists($berkas) || Storage::disk('public')->exists($berkas);
+            $this->assertTrue($ada());
 
-        foreach ([$aktif, $pengelolaBelum, $terdaftar] as $akun) {
-            $this->actingAs($admin)->delete(route('admin.aktivasi.destroy', $akun))->assertSessionHas('error');
-            $this->assertModelExists($akun);
+            $this->actingAs($pengelola)->get(route('admin.aktivasi'))->assertSee('1 data pendaftaran beserta berkasnya');
+            $this->actingAs($pengelola)->delete(route('admin.aktivasi.destroy', $akun))->assertSessionHas('success');
+            $this->assertModelMissing($akun);
+            $this->assertModelMissing($pendaftaran);
+            $this->assertFalse($ada());
         }
 
+        // akun pengelola tidak bisa dihapus dari sini, dan peserta tidak punya akses
+        $pengelolaLain = $this->admin();
+        $this->actingAs($admin)->delete(route('admin.aktivasi.destroy', $pengelolaLain))->assertSessionHas('error');
+        $this->assertModelExists($pengelolaLain);
+
+        $aktif = $this->peserta();
         $belum = $this->peserta(['email_verified_at' => null]);
         $this->actingAs($aktif)->delete(route('admin.aktivasi.destroy', $belum))->assertForbidden();
         $this->assertModelExists($belum);
