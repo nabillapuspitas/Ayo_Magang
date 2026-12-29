@@ -10,12 +10,12 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Aktivasi akun peserta tanpa kode OTP atau tautan email.
+ * Akun Peserta: aktivasi akun tanpa kode OTP atau tautan email, dan hapus akun.
  *
  * Dapat dipakai Admin dan Super Admin. Semua akun peserta ditampilkan beserta
  * statusnya. Bypass hanya untuk akun yang belum aktif, sedangkan hapus berlaku
- * untuk semua akun peserta. Akun pengelola, ubah level, dan reset password
- * tetap hanya di Kelola Akun (Super Admin).
+ * untuk semua akun peserta. Akun Admin dan Super Admin diatur di menu Akun
+ * Pengelola (khusus Super Admin).
  */
 class AktivasiAkunController extends Controller
 {
@@ -24,8 +24,12 @@ class AktivasiAkunController extends Controller
         $q = trim((string) $request->query('q'));
         $status = in_array($request->query('status'), ['belum', 'aktif'], true) ? $request->query('status') : '';
 
-        $akun = User::query()
-            ->whereNotIn('role', User::ROLE_PENGELOLA)
+        $jenis = in_array($request->query('jenis'), ['mahasiswa', 'siswa_smk'], true) ? $request->query('jenis') : '';
+
+        $peserta = User::query()->whereNotIn('role', User::ROLE_PENGELOLA);
+
+        $akun = (clone $peserta)
+            ->when($jenis !== '', fn ($query) => $query->where('jenis_peserta', $jenis))
             ->withCount('pendaftarans')
             ->when($status === 'belum', fn ($query) => $query->whereNull('email_verified_at'))
             ->when($status === 'aktif', fn ($query) => $query->whereNotNull('email_verified_at'))
@@ -48,6 +52,9 @@ class AktivasiAkunController extends Controller
             'akun' => $akun,
             'q' => $q,
             'status' => $status,
+            'jenis' => $jenis,
+            'totalPeserta' => (clone $peserta)->count(),
+            'totalBelumAktif' => (clone $peserta)->whereNull('email_verified_at')->count(),
         ]);
     }
 

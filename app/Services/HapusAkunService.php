@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Menghapus akun beserta data pendaftaran (cascade) dan berkas miliknya.
- * Dipakai Kelola Akun dan Aktivasi Akun.
+ * Dipakai Akun Pengelola dan Akun Peserta.
  */
 class HapusAkunService
 {

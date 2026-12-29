@@ -11,12 +11,12 @@ use Illuminate\View\View;
 
 /*
 |--------------------------------------------------------------------------
-| KELOLA AKUN PENGGUNA (PERBAIKAN NO. 10)
+| AKUN PENGELOLA (PERBAIKAN NO. 10)
 |--------------------------------------------------------------------------
 |
-| Admin dapat melihat daftar akun, menambah akun admin baru, dan
-| menghapus akun yang tidak dipakai (misalnya akun uji coba) tanpa
-| mengubah database secara langsung.
+| Akun Pengelola: Super Admin mengatur akun Admin dan Super Admin
+| (tambah, ubah level, reset password, hapus). Akun peserta dikelola
+| di menu Akun Peserta (AktivasiAkunController).
 |
 */
 
@@ -28,20 +28,16 @@ class AkunController extends Controller
         $role = $request->query('role');
 
         $akun = User::query()
-            ->withCount('pendaftarans')
+            ->pengelola()
             ->when($q !== '', function ($query) use ($q) {
                 $query->where(function ($sub) use ($q) {
                     $sub->where('name', 'like', '%' . $q . '%')
-                        ->orWhere('email', 'like', '%' . $q . '%')
-                        ->orWhere('nim', 'like', '%' . $q . '%')
-                        ->orWhere('nisn', 'like', '%' . $q . '%');
+                        ->orWhere('email', 'like', '%' . $q . '%');
                 });
             })
             ->when($role === 'superadmin', fn ($query) => $query->where('role', User::ROLE_SUPERADMIN))
             ->when($role === 'admin', fn ($query) => $query->where('role', User::ROLE_ADMIN))
-            ->when($role === 'mahasiswa', fn ($query) => $query->whereNotIn('role', User::ROLE_PENGELOLA)->where('jenis_peserta', 'mahasiswa'))
-            ->when($role === 'siswa_smk', fn ($query) => $query->whereNotIn('role', User::ROLE_PENGELOLA)->where('jenis_peserta', 'siswa_smk'))
-            ->orderByRaw("CASE WHEN role = 'superadmin' THEN 0 WHEN role = 'admin' THEN 1 ELSE 2 END")
+            ->orderByRaw("CASE WHEN role = 'superadmin' THEN 0 ELSE 1 END")
             ->orderBy('name')
             ->paginate(15)
             ->withQueryString();
@@ -54,9 +50,7 @@ class AkunController extends Controller
                 'role' => $role,
             ],
             'totalSuperAdmin' => User::where('role', User::ROLE_SUPERADMIN)->count(),
-            'totalAdmin' => User::pengelola()->count(),
-            'totalPeserta' => User::whereNotIn('role', User::ROLE_PENGELOLA)->count(),
-            'totalBelumVerifikasi' => User::whereNotIn('role', User::ROLE_PENGELOLA)->whereNull('email_verified_at')->count(),
+            'totalAdmin' => User::where('role', User::ROLE_ADMIN)->count(),
         ]);
     }
 
@@ -94,6 +88,10 @@ class AkunController extends Controller
 
     public function destroy(User $akun): RedirectResponse
     {
+        if (! $akun->isAdmin()) {
+            return back()->with('error', 'Akun peserta dihapus melalui menu Akun Peserta.');
+        }
+
         if ($akun->id === auth()->id()) {
             return back()->with('error', 'Anda tidak dapat menghapus akun yang sedang dipakai.');
         }
@@ -102,7 +100,7 @@ class AkunController extends Controller
             return back()->with('error', 'Super Admin terakhir tidak dapat dihapus.');
         }
 
-        if ($akun->isAdmin() && User::pengelola()->count() <= 1) {
+        if (User::pengelola()->count() <= 1) {
             return back()->with('error', 'Akun admin terakhir tidak dapat dihapus.');
         }
 
@@ -112,7 +110,7 @@ class AkunController extends Controller
 
         return redirect()
             ->route('admin.akun')
-            ->with('success', 'Akun ' . $nama . ' beserta data pendaftarannya berhasil dihapus.');
+            ->with('success', 'Akun ' . $nama . ' berhasil dihapus.');
     }
 
     /**
@@ -173,25 +171,5 @@ class AkunController extends Controller
         return redirect()
             ->route('admin.akun')
             ->with('success', 'Password ' . $akun->name . ' berhasil diatur ulang. Sampaikan password baru secara langsung ke yang bersangkutan.');
-    }
-
-    /**
-     * Super Admin mengaktifkan akun peserta tanpa verifikasi email/WA/Telegram.
-     */
-    public function verifikasiManual(User $akun): RedirectResponse
-    {
-        if ($akun->isAdmin()) {
-            return back()->with('error', 'Akun pengelola tidak memerlukan verifikasi.');
-        }
-
-        if ($akun->hasVerifiedEmail()) {
-            return back()->with('error', 'Akun ' . $akun->name . ' sudah terverifikasi.');
-        }
-
-        $akun->markEmailAsVerified();
-
-        return redirect()
-            ->route('admin.akun')
-            ->with('success', 'Akun ' . $akun->name . ' berhasil diaktifkan.');
     }
 }

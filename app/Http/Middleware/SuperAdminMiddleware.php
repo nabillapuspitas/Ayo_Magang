@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Hanya superadmin yang boleh lewat (mis. menu Kelola Akun).
+ * Hanya superadmin yang boleh lewat (mis. menu Akun Pengelola).
  */
 class SuperAdminMiddleware
 {

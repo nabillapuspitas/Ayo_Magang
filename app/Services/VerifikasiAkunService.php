@@ -21,7 +21,7 @@ use Throwable;
 | - email    : link verifikasi lewat email (SMTP)
 | - whatsapp : kode OTP 6 digit lewat WhatsApp (Fonnte)
 | - telegram : peserta menekan Start pada bot Telegram
-| - manual   : akun diaktifkan Super Admin dari menu Kelola Akun
+| - manual   : akun diaktifkan Admin atau Super Admin dari menu Akun Peserta
 |
 | Metode lain menjadi cadangan bila salah satu bermasalah
 | (mis. port SMTP server ditutup).
@@ -91,7 +91,7 @@ class VerifikasiAkunService
             ],
             'manual' => [
                 'siap' => true,
-                'catatan' => 'Tidak memerlukan layanan luar. Super Admin mengaktifkan akun dari menu Kelola Akun.',
+                'catatan' => 'Tidak memerlukan layanan luar. Admin atau Super Admin mengaktifkan akun dari menu Akun Peserta.',
             ],
         ];
     }
@@ -285,7 +285,7 @@ class VerifikasiAkunService
                 'user_id' => $super->id,
                 'type' => 'akun_menunggu_aktivasi',
                 'title' => 'Akun Peserta Menunggu Aktivasi',
-                'message' => $user->name . ' (' . $user->email . ') membuat akun baru dan menunggu aktivasi. Aktifkan melalui menu Kelola Akun.',
+                'message' => $user->name . ' (' . $user->email . ') membuat akun baru dan menunggu aktivasi. Aktifkan melalui menu Akun Peserta.',
             ]);
         }
 

@@ -1185,7 +1185,7 @@
 
     /* =====================================================
        BANNER HALAMAN ADMIN (Kelola Divisi, Pendaftaran, Alumni,
-       Notifikasi, Laporan, Kelola Akun)
+       Notifikasi, Laporan, Akun Pengelola)
     ====================================================== */
     .pb-hero { margin-bottom: 20px; }
     .pb-main { align-items: center !important; margin-top: 2px !important; }

@@ -66,6 +66,7 @@
 .ps-filter .ps-btn { height: 42px; padding: 0 18px; }
 .ps-kosong { padding: 40px 22px; text-align: center; color: #94A3B8; font-size: 13.5px; }
 .ps-hal { padding: 14px 22px; }
+.ps-ringkas { margin: 0; padding: 12px 22px; font-size: 13px; color: #64748B; }
 .ps-metode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ps-metode-opsi { display: flex; gap: 10px; align-items: flex-start; padding: 13px 14px; border: 1.5px solid #E2E8F0; border-radius: 14px; background: #F8FAFC; cursor: pointer; }
 .ps-metode-opsi:has(input:checked) { border-color: #2563EB; background: #EFF6FF; }

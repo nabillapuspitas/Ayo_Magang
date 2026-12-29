@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Akun')
+@section('title', 'Akun Pengelola')
 
-@section('page-title', 'Kelola Akun')
+@section('page-title', 'Akun Pengelola')
 
 @section('content')
 
@@ -51,7 +51,7 @@
 
 .akun-stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     margin-bottom: 18px;
 }
@@ -333,9 +333,9 @@
     <div class="akun-container">
 
         @include('partials.panel-banner', [
-            'kicker' => 'Kelola Akun',
-            'judul' => 'Akun pengguna portal magang',
-            'deskripsi' => 'Khusus Super Admin: kelola akun peserta, Admin, dan Super Admin, termasuk mengubah level akun pengelola.',
+            'kicker' => 'Akun Pengelola',
+            'judul' => 'Akun Admin dan Super Admin',
+            'deskripsi' => 'Khusus Super Admin: atur siapa yang boleh mengelola website, level akun, dan passwordnya. Akun mahasiswa dan siswa SMK ada di menu Akun Peserta.',
             'aksi' => [
                 ['label' => 'Tambah Akun Pengelola', 'url' => '#tambah-admin', 'utama' => true, 'ikon' => 'plus'],
             ],
@@ -343,10 +343,9 @@
 
         <section class="akun-hero">
             <div class="akun-eyebrow">Admin</div>
-            <h1 class="akun-title">Kelola Akun</h1>
+            <h1 class="akun-title">Akun Pengelola</h1>
             <p class="akun-description">
-                Lihat daftar akun, tambah akun admin baru, dan hapus akun yang tidak dipakai
-                tanpa harus mengubah database secara langsung.
+                Tambah akun pengelola, ubah level, atur ulang password, dan hapus akun yang tidak dipakai.
             </p>
         </section>
 
@@ -360,16 +359,12 @@
 
         <div class="akun-stats">
             <div class="akun-stat">
+                <div class="akun-stat-value">{{ $totalSuperAdmin }}</div>
+                <div class="akun-stat-label">Super Admin</div>
+            </div>
+            <div class="akun-stat">
                 <div class="akun-stat-value">{{ $totalAdmin }}</div>
-                <div class="akun-stat-label">Akun Pengelola ({{ $totalSuperAdmin }} Super Admin)</div>
-            </div>
-            <div class="akun-stat">
-                <div class="akun-stat-value">{{ $totalPeserta }}</div>
-                <div class="akun-stat-label">Akun Peserta</div>
-            </div>
-            <div class="akun-stat">
-                <div class="akun-stat-value">{{ $totalBelumVerifikasi }}</div>
-                <div class="akun-stat-label">Peserta Belum Verifikasi Email</div>
+                <div class="akun-stat-label">Admin</div>
             </div>
         </div>
 
@@ -379,7 +374,7 @@
             <section class="akun-card">
 
                 <div class="akun-card-header">
-                    <h2 class="akun-card-title">Daftar Akun</h2>
+                    <h2 class="akun-card-title">Daftar Akun Pengelola</h2>
                     <p class="akun-card-subtitle">
                         Menampilkan {{ $akun->total() }} akun.
                     </p>
@@ -390,15 +385,13 @@
                         type="search"
                         name="q"
                         value="{{ $filters['q'] }}"
-                        placeholder="Cari nama, email, NIM, atau NISN"
+                        placeholder="Cari nama atau email"
                     >
 
                     <select name="role">
-                        <option value="">Semua jenis akun</option>
+                        <option value="">Semua level</option>
                         <option value="superadmin" @selected($filters['role'] === 'superadmin')>Super Admin</option>
                         <option value="admin" @selected($filters['role'] === 'admin')>Admin</option>
-                        <option value="mahasiswa" @selected($filters['role'] === 'mahasiswa')>Mahasiswa</option>
-                        <option value="siswa_smk" @selected($filters['role'] === 'siswa_smk')>Siswa SMK</option>
                     </select>
 
                     <button type="submit" class="akun-btn primary">Cari</button>
@@ -423,10 +416,7 @@
                             <thead>
                                 <tr>
                                     <th>Nama</th>
-                                    <th>Jenis</th>
-                                    <th>NIM / NISN</th>
-                                    <th>Email</th>
-                                    <th>Pendaftaran</th>
+                                    <th>Level</th>
                                     <th>Dibuat</th>
                                     <th></th>
                                 </tr>
@@ -449,29 +439,16 @@
                                         </td>
 
                                         <td>
-                                            <span class="akun-chip {{ $item->isSuperAdmin() ? 'super' : ($item->isAdmin() ? 'admin' : 'peserta') }}">
+                                            <span class="akun-chip {{ $item->isSuperAdmin() ? 'super' : 'admin' }}">
                                                 {{ $item->roleLabel() }}
                                             </span>
                                         </td>
-
-                                        <td>{{ $item->isAdmin() ? '-' : ($item->nomorIdentitas() ?: '-') }}</td>
-
-                                        <td>
-                                            @if($item->email_verified_at)
-                                                <span class="akun-chip ok">Terverifikasi</span>
-                                            @else
-                                                <span class="akun-chip warn">Belum verifikasi</span>
-                                            @endif
-                                        </td>
-
-                                        <td>{{ $item->isAdmin() ? '-' : $item->pendaftarans_count }}</td>
 
                                         <td>{{ $item->created_at?->format('d/m/Y') ?? '-' }}</td>
 
                                         <td style="text-align:right;">
                                             @if($item->id !== auth()->id())
                                                 <div class="akun-row-actions">
-                                                @if($item->isAdmin())
                                                     <form method="POST" action="{{ route('admin.akun.level', $item) }}" class="akun-level-form">
                                                         @csrf
                                                         @method('PUT')
@@ -487,22 +464,11 @@
                                                     <button type="button" class="akun-btn level" data-reset-url="{{ route('admin.akun.password', $item) }}" data-reset-nama="{{ $item->name }}">
                                                         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Reset Password
                                                     </button>
-                                                @endif
-                                                @if(! $item->isAdmin() && ! $item->email_verified_at)
-                                                    <form method="POST" action="{{ route('admin.akun.verifikasi', $item) }}" class="akun-level-form">
-                                                        @csrf
-                                                        @method('PUT')
-                                                        <button type="submit" class="akun-btn level" title="Aktifkan akun tanpa verifikasi">
-                                                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> Aktifkan
-                                                        </button>
-                                                    </form>
-                                                @endif
                                                 <button
                                                     type="button"
                                                     class="akun-btn danger"
                                                     data-hapus-url="{{ route('admin.akun.destroy', $item) }}"
                                                     data-hapus-nama="{{ $item->name }}"
-                                                    data-hapus-jumlah="{{ $item->pendaftarans_count }}"
                                                 >
                                                     Hapus
                                                 </button>
@@ -597,7 +563,7 @@
                         </button>
 
                         <p class="akun-note">
-                            Akun peserta dibuat sendiri oleh peserta melalui halaman registrasi.
+                            Akun peserta dibuat sendiri oleh peserta melalui halaman registrasi dan dikelola di menu Akun Peserta.
                         </p>
                     </form>
 
@@ -670,13 +636,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('[data-hapus-url]').forEach(function (button) {
         button.addEventListener('click', function () {
-            const jumlah = parseInt(button.dataset.hapusJumlah || '0', 10);
-
             form.action = button.dataset.hapusUrl;
-            teks.textContent = 'Akun "' + button.dataset.hapusNama + '" akan dihapus permanen.' +
-                (jumlah > 0
-                    ? ' ' + jumlah + ' data pendaftaran milik akun ini juga ikut terhapus.'
-                    : '');
+            teks.textContent = 'Akun "' + button.dataset.hapusNama + '" akan dihapus permanen.';
 
             modal.classList.add('show');
         });

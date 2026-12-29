@@ -932,15 +932,15 @@ Route::middleware([
             ->name('admin.akun-saya.password');
 
         /*
-        | AKTIVASI AKUN — Admin dan Super Admin mengaktifkan akun peserta tanpa OTP
+        | AKUN PESERTA — Admin dan Super Admin mengaktifkan akun tanpa OTP dan menghapus akun
         */
-        Route::get('/aktivasi-akun', [AktivasiAkunController::class, 'index'])
+        Route::get('/akun-peserta', [AktivasiAkunController::class, 'index'])
             ->name('admin.aktivasi');
 
-        Route::put('/aktivasi-akun/{akun}', [AktivasiAkunController::class, 'update'])
+        Route::put('/akun-peserta/{akun}', [AktivasiAkunController::class, 'update'])
             ->name('admin.aktivasi.update');
 
-        Route::delete('/aktivasi-akun/{akun}', [AktivasiAkunController::class, 'destroy'])
+        Route::delete('/akun-peserta/{akun}', [AktivasiAkunController::class, 'destroy'])
             ->name('admin.aktivasi.destroy');
 
         Route::middleware('superadmin')->group(function () {
@@ -959,9 +959,6 @@ Route::middleware([
 
             Route::put('/akun/{akun}/password', [AkunController::class, 'resetPassword'])
                 ->name('admin.akun.password');
-
-            Route::put('/akun/{akun}/verifikasi', [AkunController::class, 'verifikasiManual'])
-                ->name('admin.akun.verifikasi');
 
             Route::post('/pengaturan/telegram-webhook', [PengaturanController::class, 'hubungkanTelegram'])
                 ->name('admin.pengaturan.telegram');
