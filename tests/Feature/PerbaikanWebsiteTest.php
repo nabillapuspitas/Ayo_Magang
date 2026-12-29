@@ -965,11 +965,18 @@ class PerbaikanWebsiteTest extends TestCase
         $aktif = $this->peserta(['name' => 'Peserta Lama']);
 
         $this->actingAs($admin)->get(route('admin.aktivasi'))->assertOk()
-            ->assertSee('Belum Aktif')->assertDontSee('Peserta Lama');
+            ->assertSeeInOrder(['Belum Aktif', 'Peserta Lama'])
+            ->assertDontSee('Bypass verifikasi akun Peserta Lama')->assertDontSee('Hapus akun Peserta Lama');
 
         $this->actingAs($admin)->put(route('admin.aktivasi.update', $belum))->assertSessionHas('success');
         $this->assertTrue($belum->fresh()->hasVerifiedEmail());
         $this->actingAs($belum->fresh())->get(route('mahasiswa.dashboard'))->assertOk();
+
+        // akun yang sudah di-bypass tetap tampil, tanpa tombol aksi
+        $this->actingAs($admin)->get(route('admin.aktivasi'))->assertSee($belum->email)
+            ->assertDontSee('Bypass verifikasi akun ' . $belum->name . '"', false);
+        $this->actingAs($admin)->get(route('admin.aktivasi', ['status' => 'aktif']))->assertSee($belum->email)->assertDontSee($lain->email);
+        $this->actingAs($admin)->get(route('admin.aktivasi', ['status' => 'belum']))->assertSee($lain->email)->assertDontSee($belum->email);
         $this->assertDatabaseHas('log_aktivitas', [
             'user_id' => $admin->id, 'kategori' => 'akun', 'aksi' => 'Mengaktifkan akun peserta secara manual', 'objek' => 'Belum Aktif',
         ]);

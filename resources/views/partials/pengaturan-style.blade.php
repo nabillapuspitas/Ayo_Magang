@@ -54,6 +54,8 @@
 .ps-chip.akun { background: #FFF7ED; color: #C2410C; }
 .ps-chip.pengaturan { background: #FEF2F2; color: #B91C1C; }
 .ps-chip.masuk { background: #F1F5F9; color: #475569; }
+.ps-chip.aktif { background: #DCFCE7; color: #166534; }
+.ps-chip.belum { background: #FEF3C7; color: #92400E; }
 .ps-pelaku b { display: block; color: #0F172A; }
 .ps-pelaku small { color: #94A3B8; font-size: 11.5px; }
 .ps-waktu b { display: block; color: #0F172A; font-weight: 600; white-space: nowrap; }
