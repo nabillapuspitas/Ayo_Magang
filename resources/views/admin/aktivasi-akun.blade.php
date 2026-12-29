@@ -60,20 +60,20 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @unless($item->hasVerifiedEmail())
                                     <div class="ps-baris-aksi">
+                                        @unless($item->hasVerifiedEmail())
                                         <form method="POST" action="{{ route('admin.aktivasi.update', $item) }}" onsubmit="return confirm('Aktifkan akun ini tanpa verifikasi? Pastikan data peserta sudah dicocokkan.')">
                                             @csrf
                                             @method('PUT')
                                             <button type="submit" class="ps-btn ps-btn-hijau" aria-label="Bypass verifikasi akun {{ $item->name }}">Bypass Verifikasi</button>
                                         </form>
-                                        <form method="POST" action="{{ route('admin.aktivasi.destroy', $item) }}" onsubmit="return confirm('Hapus akun ini secara permanen? Akun yang dihapus tidak dapat dikembalikan.')">
+                                        @endunless
+                                        <form method="POST" action="{{ route('admin.aktivasi.destroy', $item) }}" onsubmit="return confirm('Hapus akun ini secara permanen?{{ $item->pendaftarans_count ? ' ' . $item->pendaftarans_count . ' data pendaftaran beserta berkasnya juga ikut terhapus.' : '' }} Data yang dihapus tidak dapat dikembalikan.')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="ps-btn ps-btn-merah" aria-label="Hapus akun {{ $item->name }}">Hapus</button>
                                         </form>
                                     </div>
-                                    @endunless
                                 </td>
                             </tr>
                         @endforeach
