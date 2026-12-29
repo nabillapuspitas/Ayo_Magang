@@ -103,6 +103,7 @@ class UjiAlurMagang extends Command
                 'jurusan' => $this->option('jurusan'),
                 'semester' => 6,
                 'no_hp' => $wa,
+                'alamat' => 'Alamat uji coba, Kabupaten Grobogan',
             ]);
 
             $this->jalankan('Daftar akun peserta & kirim email verifikasi', function () use ($peserta) {

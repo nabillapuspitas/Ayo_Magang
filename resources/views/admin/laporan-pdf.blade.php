@@ -83,6 +83,7 @@
             <th>NIM / NISN</th>
             <th>Asal Instansi</th>
             <th>Jurusan</th>
+            <th>Alamat Asal</th>
             <th>Divisi</th>
             <th>Ditempatkan Oleh</th>
             <th>Status</th>
@@ -98,13 +99,14 @@
                 <td>{{ $p->nomorIdentitas() ?? '-' }}</td>
                 <td>{{ $p->user?->asal_instansi ?? '-' }}</td>
                 <td>{{ $p->user?->jurusan ?? '-' }}</td>
+                <td>{{ $p->user?->alamat ?: '-' }}</td>
                 <td>{{ $p->division?->name ?? 'Belum ditempatkan' }}</td>
                 <td>{{ $p->ditempatkanOlehLabel() }}</td>
                 <td>{{ \App\Models\Pendaftaran::labelStatus($p->status) }}</td>
             </tr>
         @empty
             <tr>
-                <td colspan="10" style="text-align:center;">Tidak ada data.</td>
+                <td colspan="11" style="text-align:center;">Tidak ada data.</td>
             </tr>
         @endforelse
     </tbody>

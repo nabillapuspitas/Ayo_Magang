@@ -110,6 +110,11 @@ class PendaftaranController extends Controller
             ->latest()
             ->first();
 
+        // akun lama belum punya alamat asal: lengkapi dulu di Profil
+        if (! $pendaftaranAktif && blank($user->alamat)) {
+            return $this->mintaAlamat();
+        }
+
         /*
          * =====================================================
          * AMBIL DIVISI AKTIF
@@ -260,6 +265,10 @@ class PendaftaranController extends Controller
                 ->withErrors([
                     'pendaftaran' => $message,
                 ]);
+        }
+
+        if (blank($user->alamat)) {
+            return $this->mintaAlamat();
         }
 
         /*
@@ -521,13 +530,16 @@ class PendaftaranController extends Controller
          * =====================================================
          */
 
+        $pendaftaran = null;
+
         try {
             DB::transaction(
                 function () use (
                     $data,
                     $user,
                     $division,
-                    $alasanSekretariat
+                    $alasanSekretariat,
+                    &$pendaftaran
                 ) {
                     $pendaftaran = Pendaftaran::create(
                         $data
@@ -595,6 +607,9 @@ class PendaftaranController extends Controller
 
             throw $e;
         }
+
+        // WhatsApp ke admin (jika diaktifkan di Pengaturan Sistem)
+        app(\App\Services\NotifikasiAdminService::class)->pendaftaranBaru($pendaftaran);
 
         /*
          * =====================================================
@@ -816,6 +831,9 @@ class PendaftaranController extends Controller
             Storage::disk('public')->delete($dokumenLama);
         }
 
+        // WhatsApp ke admin (jika diaktifkan di Pengaturan Sistem)
+        app(\App\Services\NotifikasiAdminService::class)->dokumenDiperbaiki($pendaftaran);
+
         /*
          * =====================================================
          * REDIRECT
@@ -874,5 +892,12 @@ class PendaftaranController extends Controller
             $pendaftaran,
             $jenis
         );
+    }
+
+    private function mintaAlamat(): RedirectResponse
+    {
+        return redirect()
+            ->route('mahasiswa.profile')
+            ->with('error', 'Lengkapi Alamat Asal di profil terlebih dahulu, lalu lanjutkan pendaftaran magang.');
     }
 }

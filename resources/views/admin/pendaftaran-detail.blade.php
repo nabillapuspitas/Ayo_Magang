@@ -1292,6 +1292,19 @@
                             </div>
 
 
+                            <div class="detail-data-item" style="grid-column: 1 / -1;">
+
+                                <div class="detail-data-label">
+                                    Alamat Asal
+                                </div>
+
+                                <div class="detail-data-value">
+                                    {{ $pendaftaran->user?->alamat ?: '-' }}
+                                </div>
+
+                            </div>
+
+
                             @if($pendaftaran->user?->jenis_peserta === 'siswa_smk')
 
                                 <div class="detail-data-item">

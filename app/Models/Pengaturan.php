@@ -18,6 +18,8 @@ class Pengaturan extends Model
     public const BAWAAN = [
         'pendaftaran_dibuka' => '1',
         'metode_verifikasi' => 'email',
+        'wa_admin_aktif' => '0',
+        'wa_admin_nomor' => '',
         'pesan_pendaftaran_ditutup' => 'Pendaftaran magang sedang ditutup sementara. Silakan cek kembali nanti.',
         'kontak_alamat' => 'Jl. Mayjend Sutoyo Siswomiharjo No. 48, Jetis Timur, Purwodadi',
         'kontak_alamat_sub' => 'Kabupaten Grobogan, Jawa Tengah 58111',
@@ -33,7 +35,8 @@ class Pengaturan extends Model
     /** Semua pengaturan (bawaan ditimpa nilai dari database). */
     public static function semua(): array
     {
-        return Cache::rememberForever(self::CACHE, function () {
+        // digabung lagi dengan bawaan agar cache lama tetap aman setelah ada pengaturan baru
+        return array_merge(self::BAWAAN, Cache::rememberForever(self::CACHE, function () {
             try {
                 if (! Schema::hasTable('pengaturans')) {
                     return self::BAWAAN;
@@ -45,7 +48,7 @@ class Pengaturan extends Model
             }
 
             return array_merge(self::BAWAAN, array_intersect_key($db, self::BAWAAN));
-        });
+        }));
     }
 
     public static function nilai(string $kunci, ?string $cadangan = null): ?string

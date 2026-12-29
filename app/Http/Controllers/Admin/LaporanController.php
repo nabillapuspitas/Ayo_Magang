@@ -108,14 +108,15 @@ class LaporanController extends Controller
             'Asal Instansi',
             'Jurusan',
             'No. HP',
+            'Alamat Asal',
             'Divisi',
             'Ditempatkan Oleh',
             'Status',
         ];
 
         $sheet->fromArray($header, null, 'A5');
-        $sheet->getStyle('A5:L5')->getFont()->setBold(true);
-        $sheet->getStyle('A5:L5')->getFill()
+        $sheet->getStyle('A5:M5')->getFont()->setBold(true);
+        $sheet->getStyle('A5:M5')->getFill()
             ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
             ->getStartColor()->setRGB('DBEAFE');
 
@@ -132,6 +133,7 @@ class LaporanController extends Controller
                 $p->user?->asal_instansi,
                 $p->user?->jurusan,
                 $p->no_hp,
+                $p->user?->alamat,
                 $p->division?->name ?? 'Belum ditempatkan',
                 $p->ditempatkanOlehLabel(),
                 Pendaftaran::labelStatus($p->status),
@@ -141,12 +143,18 @@ class LaporanController extends Controller
             $sheet->setCellValueExplicit('F' . $baris, (string) $p->nomorIdentitas(), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
             $sheet->setCellValueExplicit('I' . $baris, (string) $p->no_hp, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
 
+            // alamat diketik bebas: simpan sebagai teks agar tidak terbaca sebagai rumus
+            $sheet->setCellValueExplicit('J' . $baris, (string) $p->user?->alamat, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+
             $baris++;
         }
 
-        foreach (range('A', 'L') as $kolom) {
+        foreach (range('A', 'M') as $kolom) {
             $sheet->getColumnDimension($kolom)->setAutoSize(true);
         }
+
+        $sheet->getColumnDimension('J')->setAutoSize(false)->setWidth(45);
+        $sheet->getStyle('J6:J' . max(6, $baris - 1))->getAlignment()->setWrapText(true);
 
         /*
         | Sheet 2: rekap per divisi

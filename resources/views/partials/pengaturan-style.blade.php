@@ -15,6 +15,7 @@
 .ps-field input, .ps-field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #E2E8F0; border-radius: 12px; font: inherit; font-size: 13.5px; color: #0F172A; background: #F8FAFC; transition: border-color .2s, background .2s; }
 .ps-field textarea { min-height: 78px; resize: vertical; }
 .ps-field input:focus, .ps-field textarea:focus { outline: none; border-color: #2563EB; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(37, 99, 235, .12); }
+.ps-field > small { display: block; margin-top: 6px; font-size: 12px; color: #64748B; }
 .ps-field .ps-err { margin-top: 5px; font-size: 12px; color: #DC2626; }
 .ps-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 

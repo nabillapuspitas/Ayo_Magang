@@ -90,6 +90,13 @@ class AuthController extends Controller
                     'max:30',
                     'regex:/^(\+?62|0)8[0-9\s\-]{7,15}$/',
                 ],
+
+                'alamat' => [
+                    'required',
+                    'string',
+                    'min:10',
+                    'max:500',
+                ],
             ],
             [
                 'name.required' =>
@@ -143,6 +150,13 @@ class AuthController extends Controller
                     'Nomor WhatsApp wajib diisi untuk menerima konfirmasi penerimaan.',
                 'no_hp.regex' =>
                     'Nomor WhatsApp tidak valid. Contoh: 081234567890.',
+
+                'alamat.required' =>
+                    'Alamat asal wajib diisi.',
+                'alamat.min' =>
+                    'Tulis alamat asal dengan lengkap, minimal 10 karakter.',
+                'alamat.max' =>
+                    'Alamat asal maksimal 500 karakter.',
             ]
         );
 
@@ -350,6 +364,9 @@ class AuthController extends Controller
              */
             'no_hp' =>
                 $validated['no_hp'] ?? null,
+
+            'alamat' =>
+                $validated['alamat'],
         ]);
 
 
@@ -718,6 +735,15 @@ class AuthController extends Controller
                     'max:30',
                 ],
 
+                // akun lama boleh menyimpan profil dulu, tetapi alamat yang sudah ada tidak bisa dikosongkan
+                'alamat' => [
+                    Rule::requiredIf(filled($user->alamat)),
+                    'nullable',
+                    'string',
+                    'min:10',
+                    'max:500',
+                ],
+
                 'foto_profil' => [
                     'nullable',
                     'image',
@@ -749,6 +775,15 @@ class AuthController extends Controller
 
                 'no_hp.max' =>
                     'Nomor HP maksimal 30 karakter.',
+
+                'alamat.required' =>
+                    'Alamat asal wajib diisi.',
+
+                'alamat.min' =>
+                    'Tulis alamat asal dengan lengkap, minimal 10 karakter.',
+
+                'alamat.max' =>
+                    'Alamat asal maksimal 500 karakter.',
 
                 'foto_profil.image' =>
                     'File yang dipilih harus berupa gambar.',
@@ -782,6 +817,9 @@ class AuthController extends Controller
 
         $user->no_hp =
             $validated['no_hp'] ?? null;
+
+        $user->alamat =
+            $validated['alamat'] ?? $user->alamat;
 
 
         /*
