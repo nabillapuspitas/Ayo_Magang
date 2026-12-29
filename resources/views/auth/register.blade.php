@@ -74,6 +74,7 @@
 
     button,
     input,
+    textarea,
     select {
         font: inherit;
     }
@@ -419,6 +420,7 @@
     }
 
     input,
+    textarea,
     select {
         display: block;
         width: 100%;
@@ -437,16 +439,24 @@
             background .2s ease;
     }
 
+    textarea {
+        min-height: 78px;
+        resize: vertical;
+    }
+
+    textarea::placeholder,
     input::placeholder {
         color: #64748B;
     }
 
     input:hover,
+    textarea:hover,
     select:hover {
         border-color: #b9c9dc;
     }
 
     input:focus,
+    textarea:focus,
     select:focus {
         border-color: #60a5fa;
         box-shadow: 0 0 0 4px rgba(37,99,235,.08);
@@ -1343,6 +1353,31 @@
                             <div class="info">
                                 Pastikan nomor aktif di WhatsApp. Konfirmasi penerimaan,
                                 surat balasan, dan sertifikat juga dikirim ke nomor ini.
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="alamat">
+                                Alamat Asal
+                                <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                id="alamat"
+                                name="alamat"
+                                rows="3"
+                                minlength="10"
+                                maxlength="500"
+                                placeholder="Contoh: Jl. Melati No. 5, RT 01/RW 02, Desa Getasrejo, Kec. Grobogan, Kab. Grobogan"
+                                autocomplete="street-address"
+                                required
+                            >{{ old('alamat') }}</textarea>
+
+                            <div class="info">
+                                Alamat tempat tinggal asal, bukan alamat selama magang.
+                                Hanya dapat dilihat oleh Anda dan admin.
                             </div>
 
                         </div>

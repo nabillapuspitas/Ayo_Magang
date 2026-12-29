@@ -1700,10 +1700,10 @@ select.profile-control {
         @php
             $smk = $user->isSiswaSMK();
             $kolomProfil = $smk
-                ? ['name', 'email', 'no_hp', 'nisn', 'asal_instansi', 'jurusan', 'kelas', 'foto_profil']
-                : ['name', 'email', 'no_hp', 'nim', 'asal_instansi', 'jenjang', 'jurusan', 'semester', 'foto_profil'];
+                ? ['name', 'email', 'no_hp', 'alamat', 'nisn', 'asal_instansi', 'jurusan', 'kelas', 'foto_profil']
+                : ['name', 'email', 'no_hp', 'alamat', 'nim', 'asal_instansi', 'jenjang', 'jurusan', 'semester', 'foto_profil'];
             $labelKolom = [
-                'no_hp' => 'Nomor HP/WhatsApp', 'nisn' => 'NISN', 'nim' => 'NIM', 'asal_instansi' => $smk ? 'Asal sekolah' : 'Asal perguruan tinggi',
+                'no_hp' => 'Nomor HP/WhatsApp', 'alamat' => 'Alamat asal', 'nisn' => 'NISN', 'nim' => 'NIM', 'asal_instansi' => $smk ? 'Asal sekolah' : 'Asal perguruan tinggi',
                 'jurusan' => 'Jurusan', 'kelas' => 'Kelas', 'jenjang' => 'Jenjang', 'semester' => 'Semester', 'foto_profil' => 'Foto profil',
                 'name' => 'Nama', 'email' => 'Email',
             ];
@@ -2321,6 +2321,41 @@ select.profile-control {
 
 
                                 @error('no_hp')
+
+                                    <p class="profile-error">
+                                        {{ $message }}
+                                    </p>
+
+                                @enderror
+
+                            </div>
+
+
+
+                            {{-- ALAMAT ASAL --}}
+
+                            <div class="profile-field full">
+
+                                <label
+                                    for="alamat"
+                                    class="profile-label"
+                                >
+                                    Alamat Asal
+                                </label>
+
+
+                                <textarea
+                                    id="alamat"
+                                    name="alamat"
+                                    rows="3"
+                                    maxlength="500"
+                                    class="profile-control"
+                                    style="height:auto; min-height:84px; padding-top:10px; padding-bottom:10px; resize:vertical;"
+                                    placeholder="Jalan, RT/RW, desa/kelurahan, kecamatan, kabupaten/kota"
+                                >{{ old('alamat', $user->alamat) }}</textarea>
+
+
+                                @error('alamat')
 
                                     <p class="profile-error">
                                         {{ $message }}

@@ -69,6 +69,7 @@ class PerbaikanWebsiteTest extends TestCase
             'jurusan' => 'S1 Informatika',
             'semester' => 7,
             'no_hp' => '081234567890',
+            'alamat' => 'Jl. Melati No. 5, Purwodadi, Grobogan',
         ], $atribut));
     }
 
@@ -344,6 +345,7 @@ class PerbaikanWebsiteTest extends TestCase
             'asal_instansi' => 'UMS',
             'jurusan' => 'Informatika',
             'no_hp' => '081234567890',
+            'alamat' => 'Jl. Mawar No. 1, Purwodadi',
             'nim' => 'L200210001',
             'jenjang' => 'S1',
             'semester' => 5,
@@ -418,6 +420,7 @@ class PerbaikanWebsiteTest extends TestCase
             'jurusan' => 'Informatika',
             'semester' => 5,
             'no_hp' => '081234567890',
+            'alamat' => 'Jl. Mawar No. 1, Purwodadi, Grobogan',
             'password' => 'Rahasia123',
             'password_confirmation' => 'Rahasia123',
         ])->assertRedirect(route('verification.notice'));
@@ -698,7 +701,7 @@ class PerbaikanWebsiteTest extends TestCase
         $this->post(route('register'), [
             'jenis_peserta' => 'mahasiswa', 'name' => 'Peserta Manual', 'email' => 'manual@example.com',
             'nim' => 'L200999002', 'asal_instansi' => 'UMS', 'jenjang' => 'S1', 'jurusan' => 'Informatika',
-            'semester' => 5, 'no_hp' => '081234567891', 'password' => 'Rahasia123', 'password_confirmation' => 'Rahasia123',
+            'semester' => 5, 'no_hp' => '081234567891', 'alamat' => 'Jl. Mawar No. 1, Purwodadi', 'password' => 'Rahasia123', 'password_confirmation' => 'Rahasia123',
         ]);
         $manual = User::where('email', 'manual@example.com')->firstOrFail();
         $this->get(route('verification.notice'))->assertSee('Menunggu Aktivasi Akun');
@@ -843,6 +846,145 @@ class PerbaikanWebsiteTest extends TestCase
         $this->actingAs($super)->put(route('admin.akun.password', $admin), [
             'password' => 'pendek', 'password_confirmation' => 'pendek',
         ])->assertSessionHasErrors('password', null, 'resetPassword');
+    }
+
+    private function simpanPengaturan(User $super, array $tambahan)
+    {
+        return $this->actingAs($super)->put(route('admin.pengaturan.update'), array_merge([
+            'pendaftaran_dibuka' => '1', 'metode_verifikasi' => 'email', 'kontak_alamat' => 'Jl. A', 'kontak_telepon' => '0292 1',
+            'kontak_email' => 'a@b.id', 'jam_layanan_hari' => 'Senin', 'jam_layanan_jam' => '08.00',
+        ], $tambahan));
+    }
+
+    private function pesanKe(string $nomor): \Illuminate\Support\Collection
+    {
+        return \Illuminate\Support\Facades\Http::recorded(fn ($r) => str_contains($r->url(), 'fonnte') && $r['target'] === $nomor)
+            ->map(fn ($x) => $x[0]['message'])->values();
+    }
+
+    public function test_whatsapp_admin_saat_pendaftaran_baru_dan_perbaikan(): void
+    {
+        $super = $this->superAdmin();
+        $this->divisi();
+
+        // bawaan nonaktif: tidak ada pesan ke admin
+        $this->kirimPendaftaran($this->peserta())->assertSessionHas('success');
+        \Illuminate\Support\Facades\Http::assertNothingSent();
+
+        // nomor wajib dan harus valid bila diaktifkan
+        $this->simpanPengaturan($super, ['wa_admin_aktif' => '1', 'wa_admin_nomor' => ''])->assertSessionHasErrors('wa_admin_nomor');
+        $this->simpanPengaturan($super, ['wa_admin_aktif' => '1', 'wa_admin_nomor' => '12345'])->assertSessionHasErrors('wa_admin_nomor');
+        $this->simpanPengaturan($super, ['wa_admin_aktif' => '1', 'wa_admin_nomor' => '0899-1111-2222'])->assertSessionHas('success');
+        $this->actingAs($super)->get(route('admin.pengaturan'))->assertOk()->assertSee('089911112222')->assertSee('Saat ini AKTIF');
+
+        // pendaftaran baru
+        $peserta = $this->peserta(['name' => 'Peserta Wa']);
+        $this->kirimPendaftaran($peserta)->assertSessionHas('success');
+        $pendaftaran = Pendaftaran::where('user_id', $peserta->id)->first();
+
+        $pesan = $this->pesanKe('6289911112222');
+        $this->assertCount(1, $pesan);
+        $this->assertStringContainsString('Pendaftaran Magang Baru', $pesan[0]);
+        $this->assertStringContainsString('Peserta Wa', $pesan[0]);
+        $this->assertStringContainsString(route('admin.pendaftaran.detail', $pendaftaran), $pesan[0]);
+        $this->assertStringNotContainsString($peserta->nim, $pesan[0]);
+        $this->assertStringNotContainsString($peserta->no_hp, $pesan[0]);
+
+        // unggah ulang perbaikan
+        $pendaftaran->update(['status' => 'perlu_perbaikan', 'catatan_admin' => 'Lengkapi']);
+        $this->actingAs($peserta)->put(route('mahasiswa.pendaftaran.perbaikan', $pendaftaran), [
+            'surat_pengantar' => UploadedFile::fake()->create('baru.pdf', 100, 'application/pdf'),
+        ])->assertSessionHas('success');
+        $this->assertStringContainsString('Dokumen Pendaftaran Diperbarui', $this->pesanKe('6289911112222')->last());
+
+        // dimatikan lagi
+        $this->simpanPengaturan($super, ['wa_admin_nomor' => '089911112222'])->assertSessionHas('success');
+        $this->kirimPendaftaran($this->peserta(['name' => 'Peserta Tanpa Wa']))->assertSessionHas('success');
+        // unique(): dalam tes, callback afterResponse permintaan sebelumnya ikut dijalankan ulang
+        $semua = $this->pesanKe('6289911112222')->unique();
+        $this->assertCount(2, $semua);
+        $this->assertStringNotContainsString('Peserta Tanpa Wa', $semua->implode(' '));
+    }
+
+    public function test_pendaftaran_tetap_tersimpan_saat_whatsapp_admin_gagal(): void
+    {
+        \App\Models\Pengaturan::simpan(['wa_admin_aktif' => '1', 'wa_admin_nomor' => '089911112222']);
+        $this->mock(\App\Services\WhatsAppService::class)->shouldReceive('kirim')->once()->andThrow(new \RuntimeException('putus'));
+        $this->divisi();
+        $peserta = $this->peserta();
+
+        $this->kirimPendaftaran($peserta)->assertRedirect(route('mahasiswa.status'))->assertSessionHas('success');
+        $this->assertDatabaseHas('pendaftarans', ['user_id' => $peserta->id, 'status' => 'verifikasi']);
+    }
+
+    public function test_alamat_asal_di_registrasi_profil_detail_dan_laporan(): void
+    {
+        // wajib saat registrasi
+        $data = [
+            'name' => 'Tanpa Alamat', 'email' => 'tanpa@example.com', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
+            'jenis_peserta' => 'siswa_smk', 'asal_instansi' => 'SMK 1', 'jurusan' => 'RPL', 'no_hp' => '081234567890', 'nisn' => '0011', 'kelas' => 'XI',
+        ];
+        $this->get(route('register'))->assertOk()->assertSee('Alamat Asal');
+        $this->post(route('register.post'), $data)->assertSessionHasErrors('alamat');
+        $this->post(route('register.post'), $data + ['alamat' => 'Desa Getasrejo, Kec. Grobogan'])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('users', ['email' => 'tanpa@example.com', 'alamat' => 'Desa Getasrejo, Kec. Grobogan']);
+
+        // akun lama tanpa alamat diarahkan ke profil dulu
+        $this->divisi();
+        $lama = $this->peserta(['alamat' => null]);
+        $this->actingAs($lama)->get(route('mahasiswa.pendaftaran'))->assertRedirect(route('mahasiswa.profile'))->assertSessionHas('error');
+        $this->kirimPendaftaran($lama)->assertRedirect(route('mahasiswa.profile'));
+        $this->assertSame(0, Pendaftaran::count());
+
+        $profil = ['name' => $lama->name, 'email' => $lama->email, 'asal_instansi' => 'UMS', 'jurusan' => 'Informatika', 'no_hp' => '081234567890', 'nim' => $lama->nim];
+        $this->actingAs($lama)->put(route('mahasiswa.profile.update'), $profil + ['alamat' => '=Jl. Kenanga No. 9, Purwodadi'])->assertSessionHasNoErrors();
+        $lama->refresh();
+        $this->assertSame('=Jl. Kenanga No. 9, Purwodadi', $lama->alamat);
+        $this->actingAs($lama)->get(route('mahasiswa.profile'))->assertOk()->assertSee('Jl. Kenanga No. 9');
+        $this->actingAs($lama)->put(route('mahasiswa.profile.update'), $profil + ['alamat' => ''])->assertSessionHasErrors('alamat');
+
+        $this->kirimPendaftaran($lama)->assertRedirect(route('mahasiswa.status'));
+        $admin = $this->admin();
+        $this->actingAs($admin)->get(route('admin.pendaftaran.detail', Pendaftaran::first()))->assertOk()->assertSee('Jl. Kenanga No. 9');
+
+        if (class_exists(\PhpOffice\PhpSpreadsheet\Spreadsheet::class)) {
+            $berkas = tempnam(sys_get_temp_dir(), 'xls');
+            file_put_contents($berkas, $this->actingAs($admin)->get(route('admin.laporan.excel'))->assertOk()->getContent());
+            $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx')->load($berkas)->getSheet(0);
+            $this->assertSame(['No. HP', 'Alamat Asal', 'Divisi'], [$sheet->getCell('I5')->getValue(), $sheet->getCell('J5')->getValue(), $sheet->getCell('K5')->getValue()]);
+            $this->assertSame('=Jl. Kenanga No. 9, Purwodadi', $sheet->getCell('J6')->getValue());
+            $this->assertSame('s', $sheet->getCell('J6')->getDataType());
+        }
+    }
+
+    public function test_admin_dan_super_admin_mengaktifkan_akun_tanpa_otp(): void
+    {
+        $admin = $this->admin();
+        $belum = $this->peserta(['name' => 'Belum Aktif', 'email_verified_at' => null]);
+        $lain = $this->peserta(['name' => 'Belum Aktif Dua', 'email_verified_at' => null]);
+        $aktif = $this->peserta(['name' => 'Peserta Lama']);
+
+        $this->actingAs($admin)->get(route('admin.aktivasi'))->assertOk()
+            ->assertSee('Belum Aktif')->assertDontSee('Peserta Lama');
+
+        $this->actingAs($admin)->put(route('admin.aktivasi.update', $belum))->assertSessionHas('success');
+        $this->assertTrue($belum->fresh()->hasVerifiedEmail());
+        $this->actingAs($belum->fresh())->get(route('mahasiswa.dashboard'))->assertOk();
+        $this->assertDatabaseHas('log_aktivitas', [
+            'user_id' => $admin->id, 'kategori' => 'akun', 'aksi' => 'Mengaktifkan akun peserta secara manual', 'objek' => 'Belum Aktif',
+        ]);
+
+        $this->actingAs($this->superAdmin())->put(route('admin.aktivasi.update', $lain))->assertSessionHas('success');
+        $this->assertTrue($lain->fresh()->hasVerifiedEmail());
+
+        // akun aktif dan akun pengelola ditolak; peserta tidak punya akses; Kelola Akun tetap khusus Super Admin
+        $this->actingAs($admin)->put(route('admin.aktivasi.update', $aktif))->assertSessionHas('error');
+        $pengelola = User::factory()->create(['role' => 'admin', 'email_verified_at' => null]);
+        $this->actingAs($admin)->put(route('admin.aktivasi.update', $pengelola))->assertSessionHas('error');
+        $this->assertFalse($pengelola->fresh()->hasVerifiedEmail());
+        $this->actingAs($aktif)->put(route('admin.aktivasi.update', $aktif))->assertForbidden();
+        $this->actingAs($admin)->get(route('admin.akun'))->assertForbidden();
+        $this->actingAs($admin)->put(route('admin.akun.verifikasi', $aktif))->assertForbidden();
     }
 
     public function test_level_superadmin(): void

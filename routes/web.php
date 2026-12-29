@@ -49,6 +49,7 @@ use App\Http\Controllers\Admin\NotificationController as AdminNotificationContro
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\AkunController;
+use App\Http\Controllers\Admin\AktivasiAkunController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\AkunSayaController;
 use App\Http\Controllers\Admin\RiwayatAktivitasController;
@@ -929,6 +930,15 @@ Route::middleware([
 
         Route::put('/akun-saya/password', [AkunSayaController::class, 'updatePassword'])
             ->name('admin.akun-saya.password');
+
+        /*
+        | AKTIVASI AKUN — Admin dan Super Admin mengaktifkan akun peserta tanpa OTP
+        */
+        Route::get('/aktivasi-akun', [AktivasiAkunController::class, 'index'])
+            ->name('admin.aktivasi');
+
+        Route::put('/aktivasi-akun/{akun}', [AktivasiAkunController::class, 'update'])
+            ->name('admin.aktivasi.update');
 
         Route::middleware('superadmin')->group(function () {
 

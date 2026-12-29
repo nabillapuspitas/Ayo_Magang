@@ -98,6 +98,40 @@
                 </div>
             </section>
 
+            {{-- WHATSAPP ADMIN --}}
+            <section class="ps-card lebar">
+                <div class="ps-head">
+                    <span class="ps-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
+                    <div>
+                        <h2 class="ps-judul">Notifikasi WhatsApp Admin</h2>
+                        <p class="ps-sub">Admin menerima WhatsApp saat ada pendaftaran baru atau dokumen perbaikan yang perlu diperiksa.</p>
+                    </div>
+                </div>
+                <div class="ps-body">
+                    @php($waAktif = old('wa_admin_aktif', $errors->any() ? null : $p['wa_admin_aktif']) === '1')
+                    <div class="ps-saklar">
+                        <div>
+                            <b>Kirim WhatsApp ke admin</b>
+                            <small>{{ $waSiap ? 'Layanan WhatsApp (Fonnte) sudah aktif di server.' : 'Layanan WhatsApp (Fonnte) belum aktif di server, sehingga pesan belum bisa terkirim.' }}</small>
+                            <span class="ps-status {{ $p['wa_admin_aktif'] === '1' ? 'buka' : 'tutup' }}">
+                                <i></i>{{ $p['wa_admin_aktif'] === '1' ? 'Saat ini AKTIF' : 'Saat ini NONAKTIF' }}
+                            </span>
+                        </div>
+                        <label class="ps-toggle" aria-label="Kirim WhatsApp ke admin">
+                            <input type="checkbox" name="wa_admin_aktif" value="1" @checked($waAktif)>
+                            <span></span>
+                        </label>
+                    </div>
+
+                    <div class="ps-field">
+                        <label for="wa_admin_nomor">Nomor WhatsApp admin (penerima)</label>
+                        <input type="tel" id="wa_admin_nomor" name="wa_admin_nomor" value="{{ old('wa_admin_nomor', $p['wa_admin_nomor']) }}" maxlength="20" placeholder="Contoh: 081234567890">
+                        <small>Gunakan nomor yang berbeda dari nomor pengirim di Fonnte.</small>
+                        @error('wa_admin_nomor') <div class="ps-err">{{ $message }}</div> @enderror
+                    </div>
+                </div>
+            </section>
+
             {{-- KONTAK --}}
             <section class="ps-card">
                 <div class="ps-head">
