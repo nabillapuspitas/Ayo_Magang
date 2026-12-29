@@ -38,6 +38,7 @@ class CatatAktivitasAdmin
         'admin.akun.password' => ['akun', 'Mengatur ulang password akun'],
         'admin.akun.verifikasi' => ['akun', 'Mengaktifkan akun peserta secara manual'],
         'admin.aktivasi.update' => ['akun', 'Mengaktifkan akun peserta secara manual'],
+        'admin.aktivasi.destroy' => ['akun', 'Menghapus akun peserta yang belum aktif'],
         'admin.pengaturan.telegram' => ['pengaturan', 'Menghubungkan webhook Telegram'],
         'admin.akun-saya.password' => ['akun', 'Mengganti password sendiri'],
         'admin.pengaturan.update' => ['pengaturan', 'Mengubah pengaturan sistem'],

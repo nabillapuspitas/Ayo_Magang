@@ -6,14 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
  * Aktivasi akun peserta tanpa kode OTP atau tautan email.
  *
  * Dapat dipakai Admin dan Super Admin, khusus akun peserta yang belum
- * terverifikasi. Hapus akun, ubah level, dan reset password tetap
- * hanya di Kelola Akun (Super Admin).
+ * terverifikasi. Akun yang salah daftar juga bisa dihapus dari sini selama
+ * belum aktif dan belum punya pendaftaran. Hapus akun lain, ubah level, dan
+ * reset password tetap hanya di Kelola Akun (Super Admin).
  */
 class AktivasiAkunController extends Controller
 {
@@ -57,5 +59,33 @@ class AktivasiAkunController extends Controller
         return redirect()
             ->route('admin.aktivasi')
             ->with('success', 'Akun ' . $akun->name . ' berhasil diaktifkan. Peserta sudah bisa login.');
+    }
+
+    public function destroy(User $akun): RedirectResponse
+    {
+        if ($akun->isAdmin()) {
+            return redirect()->route('admin.aktivasi')->with('error', 'Akun pengelola tidak dapat dihapus dari halaman ini.');
+        }
+
+        if ($akun->hasVerifiedEmail()) {
+            return redirect()->route('admin.aktivasi')->with('error', 'Akun ' . $akun->name . ' sudah aktif, sehingga hanya dapat dihapus Super Admin di Kelola Akun.');
+        }
+
+        if ($akun->pendaftarans()->exists()) {
+            return redirect()->route('admin.aktivasi')->with('error', 'Akun ' . $akun->name . ' sudah memiliki pendaftaran, sehingga hanya dapat dihapus Super Admin di Kelola Akun.');
+        }
+
+        $nama = $akun->name;
+        $foto = $akun->foto_profil;
+
+        $akun->delete();
+
+        if ($foto) {
+            Storage::disk('public')->delete($foto);
+        }
+
+        return redirect()
+            ->route('admin.aktivasi')
+            ->with('success', 'Akun ' . $nama . ' berhasil dihapus.');
     }
 }

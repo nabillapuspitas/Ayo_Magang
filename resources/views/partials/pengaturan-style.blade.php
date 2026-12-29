@@ -75,6 +75,12 @@
 .ps-siap.tidak { background: #FEF3C7; color: #B45309; }
 .ps-btn.ps-btn-light { background: #EFF6FF; color: #1D4ED8; box-shadow: none; border: 1px solid #DBEAFE; height: 40px; font-size: 13px; }
 .ps-btn.ps-btn-light:hover { background: #DBEAFE; }
+.ps-baris-aksi { display: flex; justify-content: flex-end; gap: 8px; }
+.ps-btn.ps-btn-hijau, .ps-btn.ps-btn-merah { height: 38px; padding: 0 14px; border-radius: 10px; font-size: 13px; white-space: nowrap; box-shadow: none; }
+.ps-btn.ps-btn-hijau { background: #15803D; }
+.ps-btn.ps-btn-hijau:hover { background: #166534; }
+.ps-btn.ps-btn-merah { background: #DC2626; }
+.ps-btn.ps-btn-merah:hover { background: #B91C1C; }
 @media (max-width: 760px) { .ps-metode { grid-template-columns: 1fr; } }
 .ps-flash.err { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
 .ps-tips { margin: 0; padding-left: 18px; list-style: disc; color: #475569; font-size: 13px; line-height: 1.7; }
