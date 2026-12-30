@@ -26,6 +26,9 @@ return Application::configure(
             'superadmin' => \App\Http\Middleware\SuperAdminMiddleware::class,
             'catat.aktivitas' => \App\Http\Middleware\CatatAktivitasAdmin::class,
 
+            // Soal hitungan di login, registrasi, dan lupa password.
+            'captcha' => \App\Http\Middleware\PeriksaCaptcha::class,
+
             // Hanya user dengan role mahasiswa
             // yang boleh mengakses area mahasiswa.
             'mahasiswa' => \App\Http\Middleware\MahasiswaMiddleware::class,

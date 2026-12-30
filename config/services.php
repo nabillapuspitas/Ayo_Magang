@@ -43,6 +43,11 @@ return [
         'fonnte_token' => env('FONNTE_TOKEN'),
     ],
 
+    // Soal hitungan di login, registrasi, dan lupa password
+    'captcha' => [
+        'aktif' => env('CAPTCHA_AKTIF', true),
+    ],
+
     // Bot Telegram untuk verifikasi akun (token dari @BotFather)
     'telegram' => [
         'token' => env('TELEGRAM_BOT_TOKEN'),
