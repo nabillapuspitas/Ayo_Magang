@@ -1292,6 +1292,19 @@
                             </div>
 
 
+                            <div class="detail-data-item">
+
+                                <div class="detail-data-label">
+                                    Rencana Periode Magang
+                                </div>
+
+                                <div class="detail-data-value">
+                                    {{ $pendaftaran->periodeMagang() }}
+                                </div>
+
+                            </div>
+
+
                             <div class="detail-data-item" style="grid-column: 1 / -1;">
 
                                 <div class="detail-data-label">

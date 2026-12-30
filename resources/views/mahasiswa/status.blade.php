@@ -2924,6 +2924,21 @@
                                 <div class="status-detail-item">
 
                                     <div class="status-detail-label">
+                                        Rencana Periode Magang
+                                    </div>
+
+
+                                    <div class="status-detail-value">
+                                        {{ $pendaftaran->periodeMagang() }}
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="status-detail-item">
+
+                                    <div class="status-detail-label">
                                         Divisi
                                     </div>
 

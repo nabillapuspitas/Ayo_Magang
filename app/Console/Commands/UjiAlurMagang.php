@@ -129,6 +129,8 @@ class UjiAlurMagang extends Command
                     'nim' => $peserta->nim,
                     'semester' => $peserta->semester,
                     'no_hp' => $peserta->no_hp,
+                    'tanggal_mulai' => now()->addWeek()->toDateString(),
+                    'tanggal_selesai' => now()->addWeeks(9)->toDateString(),
                 ], [
                     'surat_pengantar' => $this->pdfContoh('Surat Pengantar Magang (contoh uji coba)'),
                 ]);

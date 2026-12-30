@@ -86,6 +86,7 @@
             <th>Alamat Asal</th>
             <th>Divisi</th>
             <th>Ditempatkan Oleh</th>
+            <th>Periode Magang</th>
             <th>Status</th>
         </tr>
     </thead>
@@ -102,11 +103,12 @@
                 <td>{{ $p->user?->alamat ?: '-' }}</td>
                 <td>{{ $p->division?->name ?? 'Belum ditempatkan' }}</td>
                 <td>{{ $p->ditempatkanOlehLabel() }}</td>
+                <td>{{ $p->periodeMagang() }}</td>
                 <td>{{ \App\Models\Pendaftaran::labelStatus($p->status) }}</td>
             </tr>
         @empty
             <tr>
-                <td colspan="11" style="text-align:center;">Tidak ada data.</td>
+                <td colspan="12" style="text-align:center;">Tidak ada data.</td>
             </tr>
         @endforelse
     </tbody>

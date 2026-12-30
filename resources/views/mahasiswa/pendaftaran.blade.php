@@ -2225,6 +2225,68 @@
                             </div>
 
 
+                            {{-- TANGGAL MULAI MAGANG --}}
+
+                            <div class="registration-field">
+
+                                <label
+                                    for="tanggal_mulai"
+                                    class="registration-field-label"
+                                >
+
+                                    Tanggal Mulai Magang
+
+                                    <span class="registration-required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    id="tanggal_mulai"
+                                    name="tanggal_mulai"
+                                    value="{{ old('tanggal_mulai') }}"
+                                    min="{{ now()->toDateString() }}"
+                                    required
+                                    class="registration-input"
+                                >
+
+                            </div>
+
+
+                            {{-- TANGGAL SELESAI MAGANG --}}
+
+                            <div class="registration-field">
+
+                                <label
+                                    for="tanggal_selesai"
+                                    class="registration-field-label"
+                                >
+
+                                    Tanggal Selesai Magang
+
+                                    <span class="registration-required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    id="tanggal_selesai"
+                                    name="tanggal_selesai"
+                                    value="{{ old('tanggal_selesai') }}"
+                                    min="{{ now()->addDay()->toDateString() }}"
+                                    required
+                                    class="registration-input"
+                                >
+
+                            </div>
+
+
                         </div>
 
                     </section>
