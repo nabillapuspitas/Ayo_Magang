@@ -108,6 +108,10 @@ class Pendaftaran extends Model
 
         'surat_pengantar',
 
+        // rencana periode magang
+        'tanggal_mulai',
+        'tanggal_selesai',
+
 
         /*
          * =================================================
@@ -177,6 +181,8 @@ class Pendaftaran extends Model
         return [
 
             'semester' => 'integer',
+            'tanggal_mulai' => 'date',
+            'tanggal_selesai' => 'date',
             'konfirmasi_terkirim_at' => 'datetime',
             'surat_balasan_dikirim_at' => 'datetime',
             'sertifikat_dikirim_at' => 'datetime',
@@ -842,5 +848,20 @@ class Pendaftaran extends Model
         }
 
         return null;
+    }
+
+
+    /**
+     * Rencana periode magang, contoh: 05/01/2027 s.d. 05/03/2027.
+     */
+    public function periodeMagang(): string
+    {
+        if (! $this->tanggal_mulai || ! $this->tanggal_selesai) {
+            return '-';
+        }
+
+        return $this->tanggal_mulai->format('d/m/Y')
+            . ' s.d. '
+            . $this->tanggal_selesai->format('d/m/Y');
     }
 }

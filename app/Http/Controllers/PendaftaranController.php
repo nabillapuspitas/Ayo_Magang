@@ -305,6 +305,22 @@ class PendaftaranController extends Controller
             ],
 
             /*
+             * RENCANA PERIODE MAGANG
+             */
+
+            'tanggal_mulai' => [
+                'required',
+                'date',
+                'after_or_equal:today',
+            ],
+
+            'tanggal_selesai' => [
+                'required',
+                'date',
+                'after:tanggal_mulai',
+            ],
+
+            /*
              * DOKUMEN WAJIB DIISI
              *
              * Format: PDF (sesuai rancangan perbaikan)
@@ -416,6 +432,24 @@ class PendaftaranController extends Controller
             'no_hp.max' =>
                 'Nomor HP maksimal 30 karakter.',
 
+            'tanggal_mulai.required' =>
+                'Tanggal mulai magang wajib diisi.',
+
+            'tanggal_mulai.date' =>
+                'Tanggal mulai magang tidak valid.',
+
+            'tanggal_mulai.after_or_equal' =>
+                'Tanggal mulai magang tidak boleh sebelum hari ini.',
+
+            'tanggal_selesai.required' =>
+                'Tanggal selesai magang wajib diisi.',
+
+            'tanggal_selesai.date' =>
+                'Tanggal selesai magang tidak valid.',
+
+            'tanggal_selesai.after' =>
+                'Tanggal selesai magang harus setelah tanggal mulai.',
+
             'surat_pengantar.required' =>
                 'Dokumen pendaftaran wajib diunggah.',
 
@@ -475,6 +509,12 @@ class PendaftaranController extends Controller
 
             'surat_pengantar' =>
                 $suratPengantarPath,
+
+            'tanggal_mulai' =>
+                $validated['tanggal_mulai'],
+
+            'tanggal_selesai' =>
+                $validated['tanggal_selesai'],
 
             'status' =>
                 'verifikasi',

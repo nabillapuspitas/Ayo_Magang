@@ -111,12 +111,14 @@ class LaporanController extends Controller
             'Alamat Asal',
             'Divisi',
             'Ditempatkan Oleh',
+            'Tanggal Mulai',
+            'Tanggal Selesai',
             'Status',
         ];
 
         $sheet->fromArray($header, null, 'A5');
-        $sheet->getStyle('A5:M5')->getFont()->setBold(true);
-        $sheet->getStyle('A5:M5')->getFill()
+        $sheet->getStyle('A5:O5')->getFont()->setBold(true);
+        $sheet->getStyle('A5:O5')->getFill()
             ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
             ->getStartColor()->setRGB('DBEAFE');
 
@@ -136,6 +138,8 @@ class LaporanController extends Controller
                 $p->user?->alamat,
                 $p->division?->name ?? 'Belum ditempatkan',
                 $p->ditempatkanOlehLabel(),
+                $p->tanggal_mulai?->format('d/m/Y'),
+                $p->tanggal_selesai?->format('d/m/Y'),
                 Pendaftaran::labelStatus($p->status),
             ], null, 'A' . $baris);
 
@@ -149,7 +153,7 @@ class LaporanController extends Controller
             $baris++;
         }
 
-        foreach (range('A', 'M') as $kolom) {
+        foreach (range('A', 'O') as $kolom) {
             $sheet->getColumnDimension($kolom)->setAutoSize(true);
         }
 

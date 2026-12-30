@@ -93,6 +93,8 @@ class PerbaikanWebsiteTest extends TestCase
             'nim' => $peserta->nim,
             'semester' => 7,
             'no_hp' => $peserta->no_hp,
+            'tanggal_mulai' => now()->addWeek()->toDateString(),
+            'tanggal_selesai' => now()->addWeeks(9)->toDateString(),
             'surat_pengantar' => UploadedFile::fake()->create('surat.pdf', 100, 'application/pdf'),
         ]);
     }
@@ -1516,5 +1518,43 @@ class PerbaikanWebsiteTest extends TestCase
         $this->actingAs($peserta)
             ->get(route('mahasiswa.status'))
             ->assertSee('Menunggu Sekretariat');
+    }
+
+    /* ---------------------------------------------------------------
+     | Rencana tanggal mulai dan selesai magang
+     * --------------------------------------------------------------- */
+
+    public function test_tanggal_magang_wajib_dan_tersimpan(): void
+    {
+        $peserta = $this->peserta();
+        $data = [
+            'nim' => $peserta->nim, 'semester' => 7, 'no_hp' => $peserta->no_hp,
+            'surat_pengantar' => UploadedFile::fake()->create('surat.pdf', 100, 'application/pdf'),
+        ];
+        $kirim = fn (array $tanggal) => $this->actingAs($peserta)
+            ->post(route('mahasiswa.pendaftaran.store'), array_merge($data, $tanggal));
+
+        $this->actingAs($peserta)->get(route('mahasiswa.pendaftaran'))
+            ->assertOk()->assertSee('name="tanggal_mulai"', false)->assertSee('name="tanggal_selesai"', false);
+
+        $kirim([])->assertSessionHasErrors(['tanggal_mulai', 'tanggal_selesai']);
+        $kirim(['tanggal_mulai' => now()->subDay()->toDateString(), 'tanggal_selesai' => now()->addMonth()->toDateString()])
+            ->assertSessionHasErrors('tanggal_mulai');
+        $kirim(['tanggal_mulai' => now()->addWeek()->toDateString(), 'tanggal_selesai' => now()->addDay()->toDateString()])
+            ->assertSessionHasErrors('tanggal_selesai');
+        $this->assertSame(0, Pendaftaran::count());
+
+        $this->kirimPendaftaran($peserta)->assertRedirect(route('mahasiswa.status'));
+
+        $p = Pendaftaran::first();
+        $periode = now()->addWeek()->format('d/m/Y') . ' s.d. ' . now()->addWeeks(9)->format('d/m/Y');
+        $this->assertSame($periode, $p->periodeMagang());
+
+        $this->actingAs($peserta)->get(route('mahasiswa.status'))->assertOk()->assertSee($periode);
+        $this->actingAs($this->admin())->get(route('admin.pendaftaran.detail', $p))->assertOk()->assertSee($periode);
+
+        // pendaftaran lama tanpa tanggal tetap dapat dibuka
+        $p->update(['tanggal_mulai' => null, 'tanggal_selesai' => null]);
+        $this->actingAs($this->admin())->get(route('admin.pendaftaran.detail', $p))->assertOk()->assertSee('Rencana Periode Magang');
     }
 }
