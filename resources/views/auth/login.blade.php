@@ -1104,6 +1104,8 @@
                         </div>
 
 
+                        @include('partials.captcha')
+
                         {{-- SUBMIT --}}
                         <button
                             type="submit"

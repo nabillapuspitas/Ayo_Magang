@@ -1557,4 +1557,62 @@ class PerbaikanWebsiteTest extends TestCase
         $p->update(['tanggal_mulai' => null, 'tanggal_selesai' => null]);
         $this->actingAs($this->admin())->get(route('admin.pendaftaran.detail', $p))->assertOk()->assertSee('Rencana Periode Magang');
     }
+
+    /* ---------------------------------------------------------------
+     | Captcha hitungan
+     * --------------------------------------------------------------- */
+
+    public function test_captcha_hitungan_di_login_registrasi_dan_lupa_password(): void
+    {
+        config(['services.captcha.aktif' => true]);
+        $peserta = $this->peserta(['password' => bcrypt('Benar12345')]);
+
+        $soal = function (string $rute): array {
+            $html = $this->get(route($rute))->assertOk()->getContent();
+            $this->assertSame(1, preg_match('/(\d) \+ (\d) =/', $html, $angka));
+            $this->assertSame(1, preg_match('/name="captcha_token" value="([^"]+)"/', $html, $token));
+
+            return ['captcha' => (string) ($angka[1] + $angka[2]), 'captcha_token' => $token[1]];
+        };
+        $masuk = fn (array $captcha) => $this->from(route('login'))
+            ->post(route('login.post'), ['email' => $peserta->email, 'password' => 'Benar12345'] + $captcha);
+
+        // kosong, salah, dan token palsu ditolak walaupun password benar
+        $masuk([])->assertRedirect(route('login'))->assertSessionHasErrors('captcha')
+            ->assertSessionHasInput('email', $peserta->email)->assertSessionMissing('_old_input.password');
+        $masuk(['captcha' => '99'] + $soal('login'))->assertSessionHasErrors('captcha');
+        $masuk(['captcha' => '5', 'captcha_token' => 'palsu'])->assertSessionHasErrors('captcha');
+        $masuk(['captcha' => ['5'], 'captcha_token' => ['x']])->assertSessionHasErrors('captcha');
+
+        // soal kedaluwarsa
+        $lama = $soal('login');
+        $this->travel(31)->minutes();
+        $masuk($lama)->assertSessionHasErrors('captcha');
+        $this->travelBack();
+        $this->assertGuest();
+
+        // dua tab: soal pertama tetap berlaku, tetapi hanya sekali
+        $pertama = $soal('login');
+        $soal('login');
+        $masuk($pertama)->assertSessionHasNoErrors();
+        $this->assertAuthenticatedAs($peserta);
+        $this->post(route('logout'));
+        $masuk($pertama)->assertSessionHasErrors('captcha');
+        $this->assertGuest();
+
+        // registrasi dan lupa password
+        $this->post(route('register.post'), ['name' => 'Tanpa Captcha'])->assertSessionHasErrors('captcha');
+        $this->post(route('register.post'), ['name' => 'Dengan Captcha'] + $soal('register'))
+            ->assertSessionDoesntHaveErrors('captcha')->assertSessionHasErrors('email');
+        $this->post(route('password.email'), ['email' => $peserta->email])->assertSessionHasErrors('captcha');
+        $this->post(route('password.email'), ['email' => $peserta->email] + $soal('password.request'))
+            ->assertSessionHasNoErrors()->assertSessionHas('status');
+    }
+
+    public function test_captcha_dapat_dimatikan(): void
+    {
+        config(['services.captcha.aktif' => false]);
+
+        $this->get(route('login'))->assertOk()->assertDontSee('captcha_token');
+    }
 }

@@ -110,7 +110,9 @@ Route::get(
 Route::post(
     '/login',
     [AuthController::class, 'login']
-)->name('login.post');
+)
+    ->middleware('captcha')
+    ->name('login.post');
 
 
 /*
@@ -130,7 +132,9 @@ Route::get(
 Route::post(
     '/register',
     [AuthController::class, 'register']
-)->name('register.post');
+)
+    ->middleware('captcha')
+    ->name('register.post');
 
 
 /*
@@ -150,7 +154,7 @@ Route::middleware('guest')->group(function () {
         '/lupa-password',
         [PasswordResetController::class, 'store']
     )
-        ->middleware('throttle:6,1')
+        ->middleware(['throttle:6,1', 'captcha'])
         ->name('password.email');
 
     Route::get(
